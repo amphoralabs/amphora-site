@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amphora · AI security gate for Kubernetes</title>
   <meta name="description" content="AI security gate for Kubernetes: only signed models load, model servers cannot open outbound connections, callers reach only their own models, models stay in their allowed regions, new versions are tested before they serve, and every decision is recorded." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏺</text></svg>">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -98,10 +99,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 5.5rem;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
       user-select: none;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .logo-container img {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
     }
 
     .logo-container:hover {
@@ -174,8 +180,8 @@
 <body>
   <div class="bg-glow"></div>
   <main class="container">
-    <div class="logo-container" aria-label="Amphora Logo">
-      🏺
+    <div class="logo-container">
+      <img src="/logo.png" alt="Amphora logo" width="104" height="104">
     </div>
     <h1 class="title">Amphora</h1>
     <p class="description">
