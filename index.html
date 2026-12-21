@@ -5,194 +5,229 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amphora · Security and release gate for AI models on Kubernetes</title>
   <meta name="description" content="A security and release gate for the AI models you run on your own Kubernetes GPU clusters." />
+  <link rel="canonical" href="https://amphora.sh/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/">
+  <meta property="og:title" content="Amphora · Security and release gate for AI models on Kubernetes">
+  <meta property="og:description" content="A security and release gate for the AI models you run on your own Kubernetes GPU clusters.">
+  <meta property="og:image" content="https://amphora.sh/logo.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #fafaf9;
-      --card-bg: rgba(255, 255, 255, 0.85);
-      --card-border: rgba(228, 228, 231, 0.8);
-      --text-primary: #18181b;
-      --text-secondary: #71717a;
-      --accent: #27272a;
-      --accent-hover: #09090b;
-      --accent-text: #ffffff;
-      --ring: rgba(0, 0, 0, 0.05);
-      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      position: relative;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle background ambient mesh */
-    .bg-glow {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(234, 179, 8, 0.08) 0%, rgba(245, 158, 11, 0.03) 40%, transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 560px;
-      width: 100%;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 3.5rem 2.5rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.75rem;
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .logo-container {
-      width: 140px;
-      height: 140px;
-      border-radius: 36px;
-      background: #ffffff;
-      border: 1px solid rgba(228, 228, 231, 0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-      user-select: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .logo-container img {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-    }
-
-    .logo-container:hover {
-      transform: scale(1.06);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
-    }
-
-    .title {
-      font-family: "Cinzel", serif;
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-    }
-
-    .description {
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      font-weight: 400;
-      max-width: 440px;
-    }
-
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background-color: var(--accent);
-      color: var(--accent-text);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      padding: 0.8rem 1.4rem;
-      border-radius: 9999px;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      margin-top: 0.5rem;
-    }
-
-    .cta-btn:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    .cta-btn:active {
-      transform: translateY(0);
-    }
-
-    .cta-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 2.5rem 1.5rem;
-      }
-      .title {
-        font-size: 1.625rem;
-      }
-      .description {
-        font-size: 1rem;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <main class="container">
-    <div class="logo-container">
-      <img src="/logo.png" alt="Amphora logo" width="104" height="104">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#checks">How it works</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="badges">
+        <span class="badge beta">Beta</span>
+        <span class="badge">Open source</span>
+        <span class="badge">Apache 2.0</span>
+      </div>
+      <h1>Prove which AI model ran, where and for whom. <span class="second">Stop anything unsigned, untested or out of region before it serves.</span></h1>
+      <p class="lead">A security and release gate for the AI models you run on your own Kubernetes GPU clusters.</p>
+      <div class="actions">
+        <a class="btn primary" href="#try">Try it locally</a>
+        <a class="btn" href="mailto:hello@amphora.sh">Talk to us</a>
+      </div>
     </div>
-    <h1 class="title">Amphora</h1>
-    <p class="description">
-      A security and release gate for the AI models you run on your own Kubernetes GPU clusters.
-    </p>
-    <a href="https://github.com/amphoralabs/amphora" target="_blank" rel="noopener noreferrer" class="cta-btn">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-      </svg>
-      View on GitHub
-    </a>
-  </main>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Who it is for</p>
+      <p class="for"><strong>Platform and security teams that serve their own models on Kubernetes</strong>, especially
+        when several teams or customers share the GPUs, or when a regulator, customer or internal policy asks
+        where models ran, who used them and what was released.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <h2>Running an open model on your own GPUs is easy. Trusting what runs there is not.</h2>
+      <div class="grid three">
+        <div class="card">
+          <h3>Model files can run code</h3>
+          <p>Pickle weights and remote-code settings let a model folder execute code when the server loads it.
+            A model you did not sign is software you did not check.</p>
+        </div>
+        <div class="card">
+          <h3>Shared GPUs mix tenants</h3>
+          <p>When teams or customers share a cluster, one must never reach another's model, or land on a GPU it
+            should not share.</p>
+        </div>
+        <div class="card">
+          <h3>Auditors ask for proof</h3>
+          <p>Settings show what should happen. An auditor asks what did happen: which model, where, for whom, and
+            who approved the release.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>One gate, five checks, one record</h2>
+      <p class="intro">Amphora sits between your users and your model servers and checks five things before a model
+        may serve. Every decision goes into a tamper-evident record.</p>
+      <div class="grid three">
+        <div class="card">
+          <h3><span class="tag">Load</span>Only signed models run</h3>
+          <p>Images must be signed and are pinned to their digest. Model files are checked against an OpenSSF Model
+            Signing signature before the server starts.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">Connect</span>Model pods cannot call out</h3>
+          <p>Shipped network policies block all outbound traffic from model pods and let only Amphora reach them.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">Access</span>Callers reach only their own models</h3>
+          <p>Client certificates or OpenID Connect tokens, at Amphora's proxy or behind your inference gateway.
+            Tenancy classes decide which models may share a GPU, down to MIG slices.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">Location</span>Models stay in their regions</h3>
+          <p>Models are placed only on nodes in their allowed regions. One that drifts out of region is stopped and
+            moved.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">Release</span>A bad version never takes over</h3>
+          <p>A new version starts beside the serving one and must pass a health probe, canary prompts and,
+            optionally, your own tests. It can take traffic step by step and is rolled back automatically.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">Record</span>Every decision is on record</h3>
+          <p>Signed, hash-chained entries in S3 Object Lock storage, verified by <code>amphora-audit</code>
+            independently of the components that wrote them.</p>
+        </div>
+      </div>
+      <p class="note"><strong>When Amphora cannot decide, it says no:</strong> every check fails closed.</p>
+      <div class="diagram">
+        <img src="/how-it-works.svg" width="1230" height="640" loading="lazy"
+             alt="Platform teams deploy through the admission webhooks and the controller; apps and users go through the proxy; models run on network-locked GPU nodes in allowed regions; every decision and request goes to a signed audit record that amphora-audit verifies.">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Proof</p>
+      <h2>What you hand an auditor</h2>
+      <p class="intro"><code>amphora-audit</code> verifies the record first, then reports per deployment what was
+        promoted, what was rolled back or refused and who approved it. It also writes a CycloneDX inventory of what
+        ran: models, model file signers, images, regions and tenants.</p>
+      <div class="report">
+        <div class="report-head">
+          <span class="verified">Verified. Every chain is intact.</span>
+          <code>amphora-audit report -namespace team-a</code>
+        </div>
+        <table>
+          <thead><tr><th>Decision</th><th>Version</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="d-ok">verified</td><td>generation 1</td><td>image signature: SignatureVerified</td></tr>
+            <tr><td class="d-ok">promoted</td><td>generation 1</td><td>pod llm-serve took traffic; quality: CanariesPassed</td></tr>
+            <tr><td>traffic share</td><td>generation 2</td><td>new version llm-serve-2 receives 10% of requests; llm-serve serves the rest</td></tr>
+            <tr><td class="d-no">rolled back</td><td>generation 2</td><td>new version llm-serve-2 removed (RolloutErrors: 3 of 20 requests failed); llm-serve kept serving</td></tr>
+            <tr><td class="d-no">refused</td><td>pod team-a/rogue</td><td>requested by alice: image is not signed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Excerpt of a report from the project's test record, shortened.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Neutral</p>
+      <h2>Works with what you already run</h2>
+      <p class="intro">Amphora runs stock model server images and works behind your inference gateway; it replaces
+        neither. Servers deployed through KServe or OpenShift AI can be gated per namespace.</p>
+      <div class="chips">
+        <span class="chip">vLLM</span>
+        <span class="chip">Istio</span>
+        <span class="chip">agentgateway</span>
+        <span class="chip">OpenSSF Model Signing</span>
+        <span class="chip">Sigstore</span>
+        <span class="chip">NVIDIA NGC signatures</span>
+        <span class="chip">cert-manager</span>
+        <span class="chip">Helm</span>
+        <span class="chip">S3 Object Lock</span>
+        <span class="chip">CycloneDX</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap two">
+      <div>
+        <p class="kicker">Status</p>
+        <h2>Beta, and honest about it</h2>
+        <p class="intro">Every check runs end to end in CI on a real Kubernetes cluster with a stub model server, and
+          has passed the GPU validation suite with vLLM: on one NVIDIA L4 (time-sliced), on one NVIDIA RTX PRO 6000
+          split into MIG slices, and on two nodes with one L4 each. It has not had an independent security review,
+          and larger clusters, A100/H100 MIG and other GPUs are not validated: try it on a non-critical cluster
+          first.</p>
+        <div class="links">
+          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">Known limitations</a>
+          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>
+          <a href="https://github.com/amphoralabs/amphora/security/policy">Security policy</a>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Try it</p>
+        <h2>On a laptop, no GPU needed</h2>
+        <p class="intro">A throwaway kind cluster with a published release and a stand-in model. About 20 minutes,
+          most of it reading.</p>
+        <pre><code>git clone https://github.com/amphoralabs/amphora && cd amphora
+make demo   <span class="c"># ends with "ready"</span>
+export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
+        <div class="links">
+          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">Walk-through</a>
+          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">Install on your cluster</a>
+          <a href="https://artifacthub.io/packages/helm/amphora/amphora">Helm chart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <p class="kicker">Talk to us</p>
+      <h2>Serving models for several teams or customers?</h2>
+      <p class="intro">Tell us what you need to enforce, or what you need to prove.</p>
+      <a class="mail" href="mailto:hello@amphora.sh">hello@amphora.sh</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Amphora is open source under the Apache 2.0 license.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
