@@ -26,7 +26,19 @@
       <a href="#checks">How it works</a>
       <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
       <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="social" href="https://www.linkedin.com/company/amphora-hq" aria-label="Amphora on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="social" href="https://x.com/amphoralabs" aria-label="Amphora on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
       <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="#checks">How it works</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+          <a href="https://www.linkedin.com/company/amphora-hq">LinkedIn</a>
+          <a href="https://x.com/amphoralabs">X</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -37,10 +49,10 @@
       <div class="badges">
         <span class="badge beta">Beta</span>
         <span class="badge">Open source</span>
-        <span class="badge">Apache 2.0</span>
       </div>
-      <h1>Prove which AI model ran, where and for whom. <span class="second">Stop anything unsigned, untested or out of region before it serves.</span></h1>
-      <p class="lead">A security and release gate for the AI models you run on your own Kubernetes GPU clusters.</p>
+      <h1>Prove which AI model ran, where and for whom.</h1>
+      <p class="lead">A security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops
+        anything unsigned, untested or out of region before it serves.</p>
       <div class="actions">
         <a class="btn primary" href="#try">Try it locally</a>
         <a class="btn" href="mailto:hello@amphora.sh">Talk to us</a>
@@ -119,10 +131,11 @@
         </div>
       </div>
       <p class="note"><strong>When Amphora cannot decide, it says no:</strong> every check fails closed.</p>
-      <div class="diagram">
+      <div class="diagram" tabindex="0" aria-label="How it works diagram; scrolls sideways on small screens">
         <img src="/how-it-works.svg" width="1230" height="640" loading="lazy"
              alt="Platform teams deploy through the admission webhooks and the controller; apps and users go through the proxy; models run on network-locked GPU nodes in allowed regions; every decision and request goes to a signed audit record that amphora-audit verifies.">
       </div>
+      <p class="diagram-hint">Scroll sideways to see the whole diagram.</p>
     </div>
   </section>
 
@@ -136,16 +149,16 @@
       <div class="report">
         <div class="report-head">
           <span class="verified">Verified. Every chain is intact.</span>
-          <code>amphora-audit report -namespace team-a</code>
+          <code><span>amphora-audit</span> <span>report</span> <span>-namespace</span> <span>team-a</span></code>
         </div>
         <table>
           <thead><tr><th>Decision</th><th>Version</th><th>Details</th></tr></thead>
           <tbody>
-            <tr><td class="d-ok">verified</td><td>generation 1</td><td>image signature: SignatureVerified</td></tr>
-            <tr><td class="d-ok">promoted</td><td>generation 1</td><td>pod llm-serve took traffic; quality: CanariesPassed</td></tr>
-            <tr><td>traffic share</td><td>generation 2</td><td>new version llm-serve-2 receives 10% of requests; llm-serve serves the rest</td></tr>
-            <tr><td class="d-no">rolled back</td><td>generation 2</td><td>new version llm-serve-2 removed (RolloutErrors: 3 of 20 requests failed); llm-serve kept serving</td></tr>
-            <tr><td class="d-no">refused</td><td>pod team-a/rogue</td><td>requested by alice: image is not signed</td></tr>
+            <tr><td class="d-ok" data-label="Decision">verified</td><td data-label="Version">generation 1</td><td data-label="Details">image signature: SignatureVerified</td></tr>
+            <tr><td class="d-ok" data-label="Decision">promoted</td><td data-label="Version">generation 1</td><td data-label="Details">pod llm-serve took traffic; quality: CanariesPassed</td></tr>
+            <tr><td data-label="Decision">traffic share</td><td data-label="Version">generation 2</td><td data-label="Details">new version llm-serve-2 receives 10% of requests; llm-serve serves the rest</td></tr>
+            <tr><td class="d-no" data-label="Decision">rolled back</td><td data-label="Version">generation 2</td><td data-label="Details">new version llm-serve-2 removed (RolloutErrors: 3 of 20 requests failed); llm-serve kept serving</td></tr>
+            <tr><td class="d-no" data-label="Decision">refused</td><td data-label="Version">pod team-a/rogue</td><td data-label="Details">requested by alice: image is not signed</td></tr>
           </tbody>
         </table>
       </div>
@@ -213,18 +226,24 @@ export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
       <h2>Serving models for several teams or customers?</h2>
       <p class="intro">Tell us what you need to enforce, or what you need to prove.</p>
       <a class="mail" href="mailto:hello@amphora.sh">hello@amphora.sh</a>
+      <div class="socials">
+        <a class="social" href="https://www.linkedin.com/company/amphora-hq" aria-label="Amphora on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="social" href="https://x.com/amphoralabs" aria-label="Amphora on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Amphora is open source under the Apache 2.0 license.</span>
+    <span>© Amphora</span>
     <nav aria-label="Footer">
       <a href="https://github.com/amphoralabs/amphora">GitHub</a>
       <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
       <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
       <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="https://www.linkedin.com/company/amphora-hq">LinkedIn</a>
+      <a href="https://x.com/amphoralabs">X</a>
       <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>
     </nav>
   </div>
