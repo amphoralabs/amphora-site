@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amphora is in beta · Amphora</title>
+  <meta name="description" content="Amphora v0.1.0-beta.1 is out: what it does, what beta means for it, and what changed since the last alpha." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-21-amphora-beta/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-21-amphora-beta/">
+  <meta property="og:title" content="Amphora is in beta">
+  <meta property="og:description" content="Amphora v0.1.0-beta.1 is out: what it does, what beta means for it, and what changed since the last alpha.">
+  <meta property="og:image" content="https://amphora.sh/logo.png">
+  <meta property="article:published_time" content="2026-12-21">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=bb25d2d9">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-21">21 December 2026</time></p>
+    <h1>Amphora is in beta</h1>
+    <p class="intro">Amphora v0.1.0-beta.1, a security and release gate for the AI models you run on your own
+      Kubernetes GPU clusters, is out. Here is what it does, what "beta" means for it, and what changed.</p>
+
+    <h2>What Amphora does</h2>
+    <p>Running an open model on your own GPUs is easy now. Trusting what runs there is not. Amphora sits between
+      your users and your model servers (for example vLLM) and checks five things before a model may serve:</p>
+    <ul>
+      <li><strong>Load:</strong> the image is signed and pinned to its digest, and the model files carry a valid
+        <a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> signature, from your own
+        key, a publisher's certificate such as NVIDIA's for NGC models, or a keyless Sigstore identity. A signed
+        folder that holds code a server would run, such as Python files or pickle weights beside safetensors, is
+        refused.</li>
+      <li><strong>Connect:</strong> shipped network policies stop model pods from opening outbound connections,
+        and only Amphora can reach them.</li>
+      <li><strong>Access:</strong> callers identify with a client certificate or an OpenID Connect token and reach
+        only their own namespace's models. Tenancy classes decide which models may share a node or a GPU.</li>
+      <li><strong>Location:</strong> models run only on nodes in their allowed regions. One that drifts out of
+        region is stopped and moved.</li>
+      <li><strong>Release:</strong> a new version starts beside the serving one and must pass a health probe,
+        canary prompts with expected answers and, optionally, your own test service. It can take traffic step by
+        step, and is rolled back if its requests start failing.</li>
+    </ul>
+    <p>Every request allowed or refused, and every decision above, goes into a signed, hash-chained record in
+      S3 Object Lock storage. <code>amphora-audit</code> verifies that record and turns it into a report and a
+      CycloneDX inventory of what ran. When Amphora cannot decide, it says no: every check fails closed.</p>
+
+    <h2>What "beta" means here</h2>
+    <p>Every check runs end to end in CI on a real Kubernetes cluster with a stub model server. On GPU hardware,
+      the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">validation suite</a>
+      has passed with vLLM on three setups: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 split
+      into MIG slices, and two nodes with one L4 each.</p>
+    <p>It has not had an independent security review. Larger clusters, A100 and H100 MIG and other GPUs are not
+      validated. Try it on a non-critical cluster first, and read the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.
+      Only the latest release receives security fixes.</p>
+
+    <h2>What changed since the last alpha</h2>
+    <p>Most of this release hardens <em>gateway mode</em>, where Amphora works behind an Envoy-based inference
+      gateway (Istio or agentgateway) instead of its own proxy and answers the gateway's access check for every
+      request:</p>
+    <ul>
+      <li>The check refuses a request whose path names another tenant
+        (<a href="https://github.com/amphoralabs/amphora/pull/168">#168</a>), or whose
+        <code>X-Gateway-Model-Name</code> and <code>X-Gateway-Base-Model-Name</code> headers name a model the tenant
+        may not use (<a href="https://github.com/amphoralabs/amphora/pull/171">#171</a>).</li>
+      <li>Callers without a client certificate can identify with an OpenID Connect token at the gateway's check
+        (<a href="https://github.com/amphoralabs/amphora/pull/172">#172</a>).</li>
+      <li>Model servers Amphora does not run, such as a vLLM Deployment or KServe, can be approved at the gateway
+        when every pod in their inference pool went through the pod gate
+        (<a href="https://github.com/amphoralabs/amphora/pull/170">#170</a>). To make that safe, each gated
+        namespace now carries a <code>gated-since</code> stamp: only pods created after it count as checked
+        (<a href="https://github.com/amphoralabs/amphora/pull/169">#169</a>).</li>
+    </ul>
+    <p>Two packaging changes: the manager image is now <code>ghcr.io/amphoralabs/amphora-manager</code>
+      (<a href="https://github.com/amphoralabs/amphora/pull/176">#176</a>), and the Helm chart has its own page on
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>.</p>
+    <p>Upgrading from an alpha? Read the upgrade notes at the top of the
+      <a href="https://github.com/amphoralabs/amphora/releases/tag/v0.1.0-beta.1">release notes</a> first: the image
+      name, the gateway configuration and the pod gate stamp each need a step.</p>
+
+    <h2>Try it</h2>
+    <p>On a laptop with no GPU, the demo creates a throwaway kind cluster, installs this release and walks you
+      through a refused spec, a bad release held back and a model kept in its region:</p>
+    <pre><code>git clone https://github.com/amphoralabs/amphora && cd amphora
+make demo   <span class="c"># ends with "ready"</span>
+export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
+    <p>On your own cluster (Kubernetes 1.34 or later, with cert-manager), follow the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>, or install the
+      chart:</p>
+    <pre><code>helm install amphora oci://ghcr.io/amphoralabs/charts/amphora \
+  --version 0.1.0-beta.1 -n amphora-system --create-namespace</code></pre>
+    <p>The release's images, chart and <code>amphora-audit</code> binaries are signed and come with SBOMs and build
+      provenance. The install guide shows how to verify them.</p>
+
+    <div class="post-end">
+      <p>Running models for several teams or customers, or asked to prove where your models ran? Tell us what you
+        need: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>. Found a problem? Open an
+        <a href="https://github.com/amphoralabs/amphora/issues">issue</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

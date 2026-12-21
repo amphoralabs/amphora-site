@@ -19,5 +19,3 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
    summary, date, URL in `canonical` and `og:url`). Remove its `<meta name="robots" content="noindex">` line.
 2. Add an `<li>` at the top of the list in `blog/index.html` and an `<entry>` at the top of `blog/feed.xml`
    (also set the feed's `<updated>`), following the commented example in each.
-3. With the first post: remove the `noindex` line from `blog/index.html` and add a Blog link to the menu,
-   both copies, and the footer of `index.html`.
