@@ -182,6 +182,34 @@ footer a:hover { color: var(--text); }
 .menu-panel a { padding: 0.6rem 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; }
 .menu-panel a:hover { background: var(--code-bg); }
 
+/* Blog */
+.wrap.narrow { max-width: 720px; }
+.blog { padding: 4rem 0 5rem; }
+.blog h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0.5rem 0 1rem; }
+.blog .intro a { color: var(--text); text-underline-offset: 3px; }
+.posts { list-style: none; margin-top: 2.5rem; border-top: 1px solid var(--border); }
+.posts li { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+.posts time { display: block; font-size: 0.8125rem; color: var(--muted); }
+.posts a { display: inline-block; font-size: 1.1875rem; font-weight: 600; text-decoration: none; margin: 0.2rem 0 0.3rem; }
+.posts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.posts p { color: var(--muted); }
+.posts:has(li) + .empty { display: none; }
+.empty { color: var(--muted); padding: 1.5rem 0; }
+.post-meta { font-size: 0.875rem; color: var(--muted); }
+.post-meta a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.post h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+.post h3 { font-size: 1.125rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.post p, .post ul, .post ol { margin-top: 1rem; font-size: 1.0625rem; }
+.post ul, .post ol { padding-left: 1.5rem; }
+.post li { margin-top: 0.35rem; }
+.post a { text-underline-offset: 3px; }
+.post :not(pre) > code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.1em 0.35em; }
+.post pre { margin-top: 1.25rem; }
+.post blockquote { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--gold); color: var(--muted); }
+.post img { max-width: 100%; height: auto; }
+.post-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); }
+.post-end p { font-size: 1rem; }
+
 /* Tablet */
 @media (max-width: 960px) {
   .grid.three { grid-template-columns: 1fr 1fr; }
@@ -215,6 +243,8 @@ footer a:hover { color: var(--text); }
   .report td[data-label="Version"]::before { content: "Version: "; }
   .mail { font-size: 1.125rem; word-break: break-all; }
   footer .wrap { flex-direction: column; }
+  .blog { padding: 2.5rem 0 3.5rem; }
+  .post p, .post ul, .post ol { font-size: 1rem; }
 }
 
 /* Very small phones */
