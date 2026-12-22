@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When config.json runs code · Amphora</title>
+  <meta name="description" content="A model's config.json can tell the server to import Python files shipped with the weights. How that works, how to check a model yourself, and how Amphora refuses it." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-22-config-json-runs-code/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-22-config-json-runs-code/">
+  <meta property="og:title" content="When config.json runs code">
+  <meta property="og:description" content="A model's config.json can tell the server to import Python files shipped with the weights. How that works, how to check a model yourself, and how Amphora refuses it.">
+  <meta property="og:image" content="https://amphora.sh/logo.png">
+  <meta property="article:published_time" content="2026-12-22">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=bb25d2d9">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-22">22 December 2026</time></p>
+    <h1>When config.json runs code</h1>
+    <p class="intro">Most people treat a model folder as data: weights, a tokenizer, a small JSON file that describes
+      the architecture. One setting turns that JSON file into an instruction to run Python. Here is how it works,
+      how to check a model yourself, and how Amphora refuses it.</p>
+
+    <h2>How a JSON file ends up running code</h2>
+    <p>Hugging Face Transformers, which vLLM, SGLang and TGI use to read model configurations, supports models
+      whose architecture it does not ship. For those, <code>config.json</code> carries an <code>auto_map</code>
+      entry that names a Python module and class:</p>
+    <pre><code>{
+  "architectures": ["ExampleForCausalLM"],
+  "auto_map": {
+    "AutoConfig": "configuration_example.ExampleConfig",
+    "AutoModelForCausalLM": "modeling_example.ExampleForCausalLM"
+  },
+  ...
+}</code></pre>
+    <p>When the server starts with remote code turned on (<code>--trust-remote-code</code> in vLLM, SGLang and TGI,
+      or <code>TRUST_REMOTE_CODE=true</code> in TGI), Transformers imports <code>modeling_example.py</code> from
+      the model folder and runs it. An <code>auto_map</code> entry can also name a module in another Hugging Face
+      repository (<code>other-org/other-repo--modeling_example.ExampleForCausalLM</code>), which is then
+      downloaded and run.</p>
+    <p>Importing a Python module runs everything at its top level. That code runs inside the model server
+      process, with everything the server has: the GPU, the files on its volumes, the pod's service account
+      token, and whatever network the pod can reach. It does not have to break anything visible. The model can
+      load and answer normally while the code does something else.</p>
+    <p>Remote code exists for a good reason: new architectures often appear on the Hub before the libraries
+      support them. The problem is that the switch is one flag, it is often copied from a model card into a
+      deployment and left on, and nothing at deploy time shows which code it ran.</p>
+
+    <h2>Check a model yourself</h2>
+    <p>Before you serve a downloaded model, look for code and for the setting that would run it:</p>
+    <pre><code>cd models/llm
+grep -n '"auto_map"' config.json tokenizer_config.json   <span class="c"># names a module to import</span>
+find . -name '*.py' -o -name '*.pyc'                      <span class="c"># the code it would import</span>
+find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name '*.ckpt'</code></pre>
+    <p>The last line finds pickle-format weights, the other way a model folder runs code: loading a pickle file
+      can execute code. If a folder has both <code>.safetensors</code> and pickle copies, delete the pickle copies,
+      so a server that picks a format by itself cannot load them. Then search your deployments for the flag:</p>
+    <pre><code>kubectl get deploy,statefulset -A -o yaml | grep -n -i 'trust.remote.code'</code></pre>
+    <p>This finds the problem once. It does not stop the next deployment, and it does not tell you whether the
+      folder a server loads today is the folder you looked at.</p>
+
+    <h2>How Amphora refuses it</h2>
+    <p>Amphora's load check verifies model files on a volume against an
+      <a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> signature before the
+      model server starts. A signature says who published the files, not that they are safe to run, so the same
+      check also looks at what is in the folder. Sign the folder you reviewed:</p>
+    <pre><code>pip install model-signing
+model_signing sign key models/llm --private_key model.key --signature models/llm.sig</code></pre>
+    <p>and point the deployment at it:</p>
+    <pre><code>apiVersion: amphora.amphora.sh/v1beta1
+kind: ModelDeployment
+metadata: {name: llm, namespace: team-a}
+spec:
+  image: registry.example/vllm-openai@sha256:&lt;digest&gt;
+  tenancyClass: SingleTenant
+  args: ["--model", "/models"]
+  modelFiles:
+    persistentVolumeClaim: model-store
+    path: models/llm
+    signaturePath: models/llm.sig
+    mountPath: /models</code></pre>
+    <p>Three things are then refused:</p>
+    <ul>
+      <li><strong>The setting.</strong> A deployment whose <code>spec.args</code> or inline <code>spec.env</code>
+        turns on remote code (<code>--trust-remote-code</code>, <code>TRUST_REMOTE_CODE=true</code>,
+        <code>"trust_remote_code": true</code>) is refused when it is applied. Only an explicit off value, such as
+        <code>--no-trust-remote-code</code>, is accepted. Adding <code>"--trust-remote-code"</code> to the
+        <code>args</code> above gives:
+        <pre><code>admission webhook "vmodeldeployment.kb.io" denied the request: spec.args[2] ("--trust-remote-code")
+turns on remote code; with spec.modelFiles the server may not run code from the model folder unless
+the operator allows it (--allow-model-remote-code)</code></pre></li>
+      <li><strong>The code.</strong> A folder holding <code>.py</code> or <code>.pyc</code> files fails the check,
+        even if the signature is valid, and even for files the signature leaves out. The deployment becomes
+        <code>Rejected</code> and its pod never starts the server.</li>
+      <li><strong>Pickle beside safetensors.</strong> A folder with pickle weights next to safetensors ones fails
+        the check too, with a message to remove the pickle copies before signing.</li>
+    </ul>
+    <p>The check fails closed: if it cannot read the files, nothing starts. Model servers Amphora does not run,
+      such as a vLLM Deployment or KServe predictor, get the same checks from the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#pod-gate-for-model-servers-amphora-does-not-run-opt-in">pod gate</a>
+      in namespaces you label. Every decision, allowed or refused, goes into the signed audit record.</p>
+    <p>A model that really needs its own code can still run. The cluster operator gives the manager
+      <code>--allow-model-remote-code</code>, and the audit record then notes for every verified folder how many
+      Python files it held, so you can see later which models ran code shipped with them.</p>
+
+    <h2>What it does not catch</h2>
+    <p>The folder check recognises code by file name. It does not read file contents, so code under another name,
+      or a file whose parser can be made to run code, is caught only by the signature: you signed what you
+      reviewed. Remote-code settings are found in a deployment's args and inline env values, not in values read
+      from a ConfigMap, a Secret or a file. Without Python files in the folder, such a setting finds no local code
+      to run, and the shipped network policies, where your network plugin enforces them, block downloading it from another repository.
+      <code>--allow-model-remote-code</code> applies to the whole cluster, not to one deployment. The full list is
+      in the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Setting up signed model files, including NVIDIA NGC and keyless Sigstore signatures:
+        <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>. Try Amphora
+        without a GPU: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it
+        locally</a>. Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
