@@ -352,3 +352,7 @@ section.tint { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
   .brand span { display: none; }
   .nav .btn { padding: 0.45rem 0.8rem; font-size: 0.875rem; }
 }
+.demo { margin: 2.5rem 0 0; }
+.demo img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0b0b0d;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.demo figcaption { font-size: 0.8rem; color: var(--muted, #71717a); margin-top: 0.6rem; text-align: center; }

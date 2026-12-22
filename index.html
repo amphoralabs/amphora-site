@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=260949bb">
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
   <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
   <script type="application/ld+json">
 {
@@ -84,7 +84,7 @@
           "name": "Do I need a GPU to try Amphora?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. make demo creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, kubectl, git, curl and Go. It takes about 20 minutes, most of it reading: walk-through."
+            "text": "No. make demo creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, kubectl, git and curl. It takes about 20 minutes, most of it reading: walk-through."
           }
         },
         {
@@ -386,6 +386,13 @@ cd amphora && make demo</code></pre>
         </div>
       </div>
     </div>
+    <div class="wrap">
+      <figure class="demo">
+        <img src="media/demo.gif" width="960" height="540" loading="lazy" decoding="async"
+          alt="The demo in a terminal: an unsafe spec refused, a model promoted only after passing its test, a bad release held back, and a model kept in its region">
+        <figcaption>The demo, shortened: real output from <code>make demo</code> and the walk-through.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="faq">
@@ -395,7 +402,7 @@ cd amphora && make demo</code></pre>
       <div class="faq">
         <details>
           <summary>Do I need a GPU to try Amphora?</summary>
-          <p>No. <code>make demo</code> creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, <code>kubectl</code>, <code>git</code>, <code>curl</code> and Go. It takes about 20 minutes, most of it reading: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">walk-through</a>.</p>
+          <p>No. <code>make demo</code> creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, <code>kubectl</code>, <code>git</code> and <code>curl</code>. It takes about 20 minutes, most of it reading: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">walk-through</a>.</p>
         </details>
         <details>
           <summary>Does Amphora replace vLLM, KServe or my inference gateway?</summary>
