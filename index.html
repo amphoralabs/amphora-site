@@ -196,7 +196,7 @@
         </div>
         <p class="trust"><a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md#verifying-a-release">Signed releases</a> ·
           <a href="https://artifacthub.io/packages/helm/amphora/amphora">Verified on Artifact Hub</a> ·
-          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">Validated with vLLM on NVIDIA GPUs</a></p>
+          <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">Validated with vLLM on NVIDIA L4 and RTX PRO 6000</a></p>
       </div>
       <figure class="terminal" aria-label="Example: Amphora refuses a deployment, then verifies its record">
         <div class="term-bar"><span></span><span></span><span></span></div>
@@ -210,7 +210,7 @@ turns on remote code</span>
 <span class="ok">promoted</span>    llm-serve    CanariesPassed
 <span class="no">rolled back</span> llm-serve-2  3/20 failed
 <span class="no">refused</span>     team-a/rogue unsigned image</code></pre>
-        <figcaption>Shortened and reformatted output.</figcaption>
+        <figcaption>Shortened and reformatted output. The first refusal is for a deployment with signed model files.</figcaption>
       </figure>
     </div>
   </div>
@@ -363,9 +363,10 @@ cd amphora && make demo</code></pre>
       <div>
         <p class="kicker">Status</p>
         <h2>Beta, and honest about it</h2>
-        <p class="intro">Every check runs end to end in CI, and has passed the GPU validation suite with vLLM on one
-          NVIDIA L4 (time-sliced), one RTX PRO 6000 (MIG) and two nodes with one L4 each. It has not had an
-          independent security review: try it on a non-critical cluster first.</p>
+        <p class="intro">Every check runs end to end in CI with a stub model server, and has passed the GPU validation
+          suite with vLLM on one NVIDIA L4 (time-sliced), one RTX PRO 6000 (MIG) and two nodes with one L4 each.
+          A100/H100 MIG, larger clusters and other GPUs are not validated, and it has not had an independent
+          security review: try it on a non-critical cluster first.</p>
         <div class="links">
           <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">Known limitations</a>
           <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>
