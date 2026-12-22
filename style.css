@@ -208,6 +208,9 @@ footer a:hover { color: var(--text); }
 .post pre { margin-top: 1.25rem; }
 .post blockquote { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--gold); color: var(--muted); }
 .post img { max-width: 100%; height: auto; }
+.post table.spec { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.9375rem; }
+.post table.spec th, .post table.spec td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.post table.spec th { font-weight: 500; color: var(--muted); font-size: 0.8125rem; }
 .post-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); }
 .post-end p { font-size: 1rem; }
 

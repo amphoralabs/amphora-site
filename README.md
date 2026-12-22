@@ -6,6 +6,8 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 
 - `index.html` — landing page
 - `404.html` — not-found page
+- `guides/` — evergreen guides, one question each: `index.html` (list) and one folder per guide (TechArticle
+  JSON-LD with breadcrumbs, `card.png`); a new guide also goes into `sitemap.xml`, `llms.txt` and the list's JSON-LD
 - `blog/` — blog: `index.html` (post list), `feed.xml` (Atom feed), `post-template.html` (copy for each post)
 - `style.css` — styles for the landing page. Browsers cache it for hours: after changing it, update the
   `?v=` in every page's stylesheet link (first 8 characters of `sha256sum style.css`; `index.html` and `blog/`).

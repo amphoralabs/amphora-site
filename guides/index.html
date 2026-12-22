@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guides · Amphora</title>
+  <meta name="description" content="Practical guides to running AI models safely on your own Kubernetes GPU clusters: model signing, vLLM security, tenant isolation on shared GPUs and audit trails." />
+  <link rel="canonical" href="https://amphora.sh/guides/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/guides/">
+  <meta property="og:title" content="Amphora guides">
+  <meta property="og:description" content="Practical guides to running AI models safely on your own Kubernetes GPU clusters: model signing, vLLM security, tenant isolation on shared GPUs and audit trails.">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora guides">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3caaa74e">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://amphora.sh/guides/#page",
+      "url": "https://amphora.sh/guides/",
+      "name": "Amphora guides",
+      "description": "Practical guides to running AI models safely on your own Kubernetes GPU clusters: model signing, vLLM security, tenant isolation on shared GPUs and audit trails.",
+      "hasPart": [
+        {
+          "@type": "TechArticle",
+          "headline": "How to sign AI models and verify them on Kubernetes",
+          "url": "https://amphora.sh/guides/sign-models-kubernetes/"
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Securing vLLM on Kubernetes: a checklist",
+          "url": "https://amphora.sh/guides/secure-vllm-kubernetes/"
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Isolating tenants on shared GPUs: MIG, time-slicing and who may share",
+          "url": "https://amphora.sh/guides/multi-tenant-gpu-isolation/"
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "An audit trail for AI models on Kubernetes",
+          "url": "https://amphora.sh/guides/ai-model-audit-trail/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amphora",
+          "item": "https://amphora.sh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://amphora.sh/guides/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <div class="wrap narrow">
+    <p class="kicker">Guides</p>
+    <h1>Run AI models safely on your own GPUs</h1>
+    <p class="intro">Practical guides to running AI models safely on your own Kubernetes GPU clusters: model signing, vLLM security, tenant isolation on shared GPUs and audit trails.</p>
+    <ul class="posts">
+      <li>
+        <a href="/guides/sign-models-kubernetes/">How to sign AI models and verify them on Kubernetes</a>
+        <p>Sign model files with OpenSSF Model Signing (your own key, NVIDIA NGC certificates or keyless Sigstore) and refuse any model whose files do not verify before the server starts.</p>
+      </li>
+      <li>
+        <a href="/guides/secure-vllm-kubernetes/">Securing vLLM on Kubernetes: a checklist</a>
+        <p>Seven steps to run vLLM safely on a shared Kubernetes cluster: signed images, signed model files without code, no outbound connections, caller identity, encryption, tested releases and an audit record.</p>
+      </li>
+      <li>
+        <a href="/guides/multi-tenant-gpu-isolation/">Isolating tenants on shared GPUs: MIG, time-slicing and who may share</a>
+        <p>What MIG, time-slicing and whole nodes isolate, how tenancy classes decide which models may share a node or GPU, and how to keep tenants from reaching each other&#x27;s models.</p>
+      </li>
+      <li>
+        <a href="/guides/ai-model-audit-trail/">An audit trail for AI models on Kubernetes</a>
+        <p>What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory.</p>
+      </li>
+      <li>
+        <a href="/blog/2026-12-22-config-json-runs-code/">When config.json runs code</a>
+        <p>How remote code lets a model folder run Python when the server loads it, how to check a model yourself, and how Amphora refuses it.</p>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

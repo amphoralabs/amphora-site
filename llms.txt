@@ -24,6 +24,13 @@ Works with vLLM, Istio, agentgateway, KServe and OpenShift AI (per-namespace pod
 - [GPU validation](https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md)
 - [Helm chart on Artifact Hub](https://artifacthub.io/packages/helm/amphora/amphora)
 
+## Guides
+
+- [How to sign AI models and verify them on Kubernetes](https://amphora.sh/guides/sign-models-kubernetes/): OpenSSF Model Signing with your own key, NVIDIA NGC certificates or keyless Sigstore, verified before the server starts
+- [Securing vLLM on Kubernetes: a checklist](https://amphora.sh/guides/secure-vllm-kubernetes/): signed images and model files, no remote code, no egress, caller identity, TLS, tested releases, audit record
+- [Isolating tenants on shared GPUs](https://amphora.sh/guides/multi-tenant-gpu-isolation/): MIG, time-slicing, tenancy classes and keeping tenants from reaching each other's models
+- [An audit trail for AI models on Kubernetes](https://amphora.sh/guides/ai-model-audit-trail/): signed, hash-chained record in S3 Object Lock; verify, report, CycloneDX inventory
+
 ## Blog
 
 - [When config.json runs code](https://amphora.sh/blog/2026-12-22-config-json-runs-code/): how `trust_remote_code` makes a model folder run Python, and how Amphora refuses it

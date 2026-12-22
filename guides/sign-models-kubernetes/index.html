@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to sign AI models and verify them on Kubernetes · Amphora</title>
+  <meta name="description" content="Sign model files with OpenSSF Model Signing (your own key, NVIDIA NGC certificates or keyless Sigstore) and refuse any model whose files do not verify before the server starts." />
+  <link rel="canonical" href="https://amphora.sh/guides/sign-models-kubernetes/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/guides/sign-models-kubernetes/">
+  <meta property="og:title" content="How to sign AI models and verify them on Kubernetes">
+  <meta property="og:description" content="Sign model files with OpenSSF Model Signing (your own key, NVIDIA NGC certificates or keyless Sigstore) and refuse any model whose files do not verify before the server starts.">
+  <meta property="og:image" content="https://amphora.sh/guides/sign-models-kubernetes/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to sign AI models and verify them on Kubernetes">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-22">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3caaa74e">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://amphora.sh/guides/sign-models-kubernetes/#article",
+      "headline": "How to sign AI models and verify them on Kubernetes",
+      "description": "Sign model files with OpenSSF Model Signing (your own key, NVIDIA NGC certificates or keyless Sigstore) and refuse any model whose files do not verify before the server starts.",
+      "url": "https://amphora.sh/guides/sign-models-kubernetes/",
+      "mainEntityOfPage": "https://amphora.sh/guides/sign-models-kubernetes/",
+      "image": "https://amphora.sh/guides/sign-models-kubernetes/card.png",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Amphora",
+        "url": "https://amphora.sh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amphora",
+          "item": "https://amphora.sh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://amphora.sh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to sign AI models and verify them on Kubernetes",
+          "item": "https://amphora.sh/guides/sign-models-kubernetes/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/guides/">Guide</a> · <time datetime="2026-12-22">22 December 2026</time> · <span class="author">Ramin Fazli</span></p>
+    <h1>How to sign AI models and verify them on Kubernetes</h1>
+    <p class="intro">Sign model files with OpenSSF Model Signing (your own key, NVIDIA NGC certificates or keyless Sigstore) and refuse any model whose files do not verify before the server starts.</p>
+
+    <h2>Why sign a model</h2>
+    <p>A model folder is software. Its weights, tokenizer and configuration decide what the server does, and some
+      formats run code when they are loaded. A signature ties the exact files to whoever published them: if one
+      byte changes, or a file is added, verification fails. Checking it right before the model server starts
+      closes the gap between "the model we reviewed" and "the model that is running".</p>
+    <p><a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> (OMS) is the open
+      standard for this. It hashes every file in the folder, signs the list of hashes, and stores the result as a
+      Sigstore bundle next to the model. You can sign with your own key, with a certificate (as NVIDIA does for
+      NGC models), or keylessly with a Sigstore identity, for example a CI workflow.</p>
+
+    <h2>Sign with your own key</h2>
+    <p>The simplest setup: an ECDSA key pair, the private key kept secret, the public key given to the cluster.</p>
+    <pre><code>pip install model-signing
+openssl ecparam -name prime256v1 -genkey -noout -out model.key     <span class="c"># keep model.key secret</span>
+openssl ec -in model.key -pubout -out model.pub
+model_signing sign key models/llm --private_key model.key --signature models/llm.sig</code></pre>
+    <p>Sign only what the server needs to load. Delete pickle copies of the weights (<code>.bin</code>,
+      <code>.pt</code>, <code>.pth</code>, <code>.ckpt</code>) if safetensors are there, and do not ship Python
+      files unless the model really needs its own code (see
+      <a href="/blog/2026-12-22-config-json-runs-code/">When config.json runs code</a>).</p>
+
+    <h2>Use the publisher's signature: NVIDIA NGC</h2>
+    <p>NVIDIA signs NGC models with a certificate. You need no key of your own: trust NVIDIA's model signing root
+      and fetch each model's signature next to its files.</p>
+    <pre><code>curl -fsS https://api.ngc.nvidia.com/v2/catalog/models/public-key -o nvidia-model-signing-root.pem
+ngc registry model download-version-signature nvidia/tao/dashcamnet:pruned_onnx_v1.0.5 --dest signatures</code></pre>
+
+    <h2>Sign keylessly in CI</h2>
+    <p>With <code>model_signing sign sigstore</code>, the signature is bound to an identity from an OpenID Connect
+      provider, such as a GitHub Actions workflow, instead of a long-lived key. The verifier then checks the
+      identity and its issuer against the Sigstore trusted root.</p>
+
+    <h2>Verify before the model server starts, on Kubernetes</h2>
+    <p>Signing is only half of it: something has to refuse a model whose signature does not verify, every time a
+      server starts. Amphora does this with an init container that runs before the model server. Give the manager
+      the trusted signer (a public key, certificate roots such as NVIDIA's, or a keyless identity) and point each
+      deployment at the folder and its signature on a volume:</p>
+    <pre><code>apiVersion: amphora.amphora.sh/v1beta1
+kind: ModelDeployment
+metadata: {name: llm, namespace: team-a}
+spec:
+  image: registry.example/vllm-openai@sha256:&lt;digest&gt;
+  tenancyClass: SingleTenant
+  args: ["--model", "/models"]
+  modelFiles:
+    persistentVolumeClaim: model-store
+    path: models/llm
+    signaturePath: models/llm.sig     <span class="c"># outside path</span>
+    mountPath: /models</code></pre>
+    <p>What happens then:</p>
+    <ul>
+      <li>The check runs in a newly created pod before the server. If the files do not match the signature, the
+        server never starts: the deployment becomes <code>Rejected</code> and the check is retried after 5
+        minutes. If the check cannot run at all, nothing starts.</li>
+      <li>The folder is also refused if it holds Python files or pickle weights beside safetensors, even with a
+        valid signature, and so is a setting that turns on remote code.</li>
+      <li>So the server cannot be pointed past the verified files, a deployment that names object storage
+        (<code>s3://</code>, <code>gs://</code> and similar) in its args or env is refused.</li>
+      <li>The result is the <code>ModelFilesVerified</code> condition and <code>status.modelFilesDigest</code>.
+        With the audit record on, every pass names the files' digest and who signed them.</li>
+    </ul>
+    <p>Model servers Amphora does not create, such as a vLLM Deployment or a KServe predictor, get the same check
+      through the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#pod-gate-for-model-servers-amphora-does-not-run-opt-in">pod gate</a>.
+      The check runs after every other init container, so files a storage initializer fetched are checked too.
+      With the namespace annotation <code>amphora.amphora.sh/require-model-files: "true"</code>, every pod there
+      must declare its files.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Only the files in the declared folder are checked. Weights fetched from anywhere else at run time, such as
+        a model hub name, are not; the shipped network policies block those connections where your network plugin
+        enforces them.</li>
+      <li>Certificate signatures are not checked for revocation, and the Sigstore trusted root is not refreshed
+        automatically: refresh it when Sigstore rotates its keys.</li>
+      <li>A signature says who published the files, not that they are safe. It is still your review that decides
+        what you sign.</li>
+    </ul>
+    <p>Full setup, including the manager flags for each kind of signer:
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>.</p>
+
+    <div class="post-end">
+      <p>Try Amphora without a GPU: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it locally</a>.
+        More guides: <a href="/guides/">all guides</a>. Questions: <a href="mailto:hello@amphora.sh?subject=Amphora%3A%20Model%20signing">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
