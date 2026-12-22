@@ -1,0 +1,34 @@
+# Amphora
+
+> Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops anything unsigned, untested or out of region before it serves, and records every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.1); not independently security-reviewed yet.
+
+Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks five things, and every check fails closed:
+
+- Load: container images must be signed and pinned to a digest; model files are verified against an OpenSSF Model Signing signature (your own key, a publisher certificate such as NVIDIA NGC's, or keyless Sigstore). Folders holding Python files or pickle weights beside safetensors, and settings that turn on remote code (`--trust-remote-code`), are refused unless the operator allows remote code.
+- Connect: shipped network policies stop model pods from opening outbound connections.
+- Access: callers identify with a client certificate or an OpenID Connect token and reach only their own namespace's models; tenancy classes decide which models may share a node or GPU.
+- Location: models run only on nodes in their allowed regions.
+- Release: a new version must pass a health probe, canary prompts and optional custom tests; it can take traffic gradually and is rolled back automatically.
+
+Every decision goes into a hash-chained, signed record in S3 Object Lock storage. `amphora-audit` verifies it and produces reports and a CycloneDX inventory.
+
+Works with vLLM, Istio, agentgateway, KServe and OpenShift AI (per-namespace pod gate), cert-manager and Helm. Validated on GPUs with vLLM on one NVIDIA L4 (time-sliced), one NVIDIA RTX PRO 6000 (MIG) and two nodes with one L4 each.
+
+## Docs
+
+- [README](https://github.com/amphoralabs/amphora/blob/main/README.md): overview
+- [Try it locally](https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md): demo on a laptop, no GPU
+- [Install](https://github.com/amphoralabs/amphora/blob/main/docs/install.md): install on your cluster, signing images and model files
+- [Security controls](https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md): what each check does
+- [Known limitations](https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md)
+- [GPU validation](https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md)
+- [Helm chart on Artifact Hub](https://artifacthub.io/packages/helm/amphora/amphora)
+
+## Blog
+
+- [When config.json runs code](https://amphora.sh/blog/2026-12-22-config-json-runs-code/): how `trust_remote_code` makes a model folder run Python, and how Amphora refuses it
+- [Amphora is in beta](https://amphora.sh/blog/2026-12-21-amphora-beta/): what v0.1.0-beta.1 does
+
+## Contact
+
+- hello@amphora.sh
