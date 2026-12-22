@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=f8847eab">
+  <link rel="stylesheet" href="/style.css?v=3caaa74e">
   <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
   <script type="application/ld+json">
 {
@@ -163,6 +163,7 @@
     <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#checks">How it works</a>
+      <a href="/guides/">Guides</a>
       <a href="/blog/">Blog</a>
       <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
       <a href="https://github.com/amphoralabs/amphora">GitHub</a>
@@ -171,6 +172,7 @@
         <summary aria-label="Menu"><span></span><span></span><span></span></summary>
         <div class="menu-panel">
           <a href="#checks">How it works</a>
+          <a href="/guides/">Guides</a>
           <a href="/blog/">Blog</a>
           <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
           <a href="https://github.com/amphoralabs/amphora">GitHub</a>
@@ -226,7 +228,7 @@ cd amphora && make demo   <span class="c"># no GPU needed</span></code></pre>
             its own namespace's models. Tenancy classes decide which models may share a node or a GPU, and model pods
             cannot open outbound connections.</p>
           <div class="links">
-            <a href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#tenant-isolation-on-shared-gpus">How tenants are kept apart</a>
+            <a href="/guides/multi-tenant-gpu-isolation/">How tenants are kept apart</a>
             <a href="mailto:hello@amphora.sh?subject=Amphora%3A%20shared%20GPUs">Talk to us about shared GPUs</a>
           </div>
         </div>
@@ -259,13 +261,13 @@ cd amphora && make demo   <span class="c"># no GPU needed</span></code></pre>
           <h3>Shared GPUs mix tenants</h3>
           <p>When teams or customers share a cluster, one must never reach another's model, or land on a GPU it
             should not share.</p>
-          <a class="more" href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#tenant-isolation-on-shared-gpus">Tenant isolation</a>
+          <a class="more" href="/guides/multi-tenant-gpu-isolation/">Isolating tenants on shared GPUs</a>
         </div>
         <div class="card">
           <h3>Auditors ask for proof</h3>
           <p>Settings show what should happen. An auditor asks what did happen: which model, where, for whom, and
             who approved the release.</p>
-          <a class="more" href="#proof">What the record shows</a>
+          <a class="more" href="/guides/ai-model-audit-trail/">An audit trail for AI models</a>
         </div>
       </div>
     </div>
@@ -476,6 +478,7 @@ export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
     <nav aria-label="Footer">
       <a href="https://github.com/amphoralabs/amphora">GitHub</a>
       <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
       <a href="/blog/">Blog</a>
       <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
       <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
