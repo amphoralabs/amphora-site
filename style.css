@@ -122,7 +122,12 @@ pre code { font-size: inherit; }
 .strip { border-top: 1px solid var(--border); padding: 1.5rem 0; }
 .strip .wrap { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
 .strip-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.strip ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+.strip ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.75rem; font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+.strip li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.strip img { width: 20px; height: 20px; object-fit: contain; }
+@media (prefers-color-scheme: dark) {
+  .strip img { background: #f4f4f5; border-radius: 6px; padding: 2px; width: 24px; height: 24px; }
+}
 
 /* Sections */
 section { padding: 4.5rem 0; border-top: 1px solid var(--border); }
