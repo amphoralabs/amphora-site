@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=9da3943e">
+  <link rel="stylesheet" href="/style.css?v=f8847eab">
   <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
   <script type="application/ld+json">
 {
@@ -74,6 +74,84 @@
       "publisher": {
         "@id": "https://amphora.sh/#org"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://amphora.sh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a GPU to try Amphora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. make demo creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, kubectl, git, curl and Go. It takes about 20 minutes, most of it reading: walk-through."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Amphora replace vLLM, KServe or my inference gateway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Amphora runs stock model server images and works behind an Envoy-based inference gateway (Istio or agentgateway). Model servers it does not run, such as a vLLM Deployment, KServe or OpenShift AI predictors, can be gated per namespace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it different from an admission policy engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Amphora is open source under the Apache 2.0 license and free to use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it ready for production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is in beta. Every check runs end to end in CI and has passed the GPU validation suite, but it has not had an independent security review. Try it on a non-critical cluster first and read the known limitations. Only the latest release receives security fixes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need to run it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kubernetes 1.34 or newer (OpenShift 4.21 or newer), cert-manager, GPU nodes labelled with their memory and region, and an nvidia RuntimeClass. Install with the Helm chart or the manifests: install guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which GPUs has it been tested on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 split into MIG slices, and two nodes with one L4 each. MIG on A100 or H100, other GPUs, several GPUs per node and three or more nodes are not validated: GPU validation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the audit record kept, and can it be changed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In an S3 bucket with Object Lock that you provide. Entries are signed and hash-chained, segments locked in the bucket cannot be changed, and amphora-audit verifies the record independently of the components that wrote it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when Amphora cannot decide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused."
+          }
+        }
+      ]
     }
   ]
 }
@@ -88,7 +166,7 @@
       <a href="/blog/">Blog</a>
       <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
       <a href="https://github.com/amphoralabs/amphora">GitHub</a>
-      <a class="btn primary" href="mailto:hello@amphora.sh">Talk to us</a>
+      <a class="btn primary" href="mailto:hello@amphora.sh?subject=Amphora%3A%20talk%20to%20us">Talk to us</a>
       <details class="menu">
         <summary aria-label="Menu"><span></span><span></span><span></span></summary>
         <div class="menu-panel">
@@ -107,24 +185,62 @@
     <div class="wrap">
       <div class="badges">
         <span class="badge beta">Beta</span>
-        <span class="badge">Open source</span>
+        <span class="badge">Open source · Apache 2.0</span>
       </div>
       <h1>Trust what runs on your GPUs.</h1>
       <p class="lead">A security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops
         anything unsigned, untested or out of region before it serves, and records every decision.</p>
+      <ul class="refused" aria-label="Refused before it serves">
+        <li>An unsigned image or model</li>
+        <li>A model folder that would run its own code</li>
+        <li>A release that fails its tests</li>
+        <li>A model outside its allowed regions</li>
+      </ul>
       <div class="actions">
-        <a class="btn primary" href="#try">Try it locally</a>
-        <a class="btn" href="mailto:hello@amphora.sh">Talk to us</a>
+        <a class="btn primary" href="#try">Try it on a laptop</a>
+        <a class="btn" href="mailto:hello@amphora.sh?subject=Amphora%3A%20talk%20to%20us">Talk to us</a>
       </div>
+      <div class="hero-code">
+        <pre><code>git clone https://github.com/amphoralabs/amphora
+cd amphora && make demo   <span class="c"># no GPU needed</span></code></pre>
+        <button class="copy" type="button" data-copy="git clone https://github.com/amphoralabs/amphora && cd amphora && make demo" hidden>Copy</button>
+      </div>
+      <ul class="trust" aria-label="Facts you can check">
+        <li><a href="https://github.com/amphoralabs/amphora/blob/main/LICENSE">Apache 2.0 license</a></li>
+        <li><a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md#verifying-a-release">Signed releases with SBOMs and build provenance</a></li>
+        <li><a href="https://artifacthub.io/packages/helm/amphora/amphora">Verified publisher on Artifact Hub</a></li>
+        <li><a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">Validated with vLLM on NVIDIA L4 and RTX PRO 6000</a></li>
+        <li><a href="https://github.com/amphoralabs/amphora">Source on GitHub</a></li>
+      </ul>
     </div>
   </div>
 
   <section>
     <div class="wrap">
       <p class="kicker">Who it is for</p>
-      <p class="for"><strong>Platform and security teams that serve their own models on Kubernetes</strong>, especially
-        when several teams or customers share the GPUs, or when a regulator, customer or internal policy asks
-        where models ran, who used them and what was released.</p>
+      <h2>Platform and security teams that serve their own models on Kubernetes</h2>
+      <div class="grid two-up">
+        <div class="card path">
+          <h3>You run GPUs for several teams or customers</h3>
+          <p>Each caller is identified at the proxy by a client certificate or an OpenID Connect token and reaches only
+            its own namespace's models. Tenancy classes decide which models may share a node or a GPU, and model pods
+            cannot open outbound connections.</p>
+          <div class="links">
+            <a href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#tenant-isolation-on-shared-gpus">How tenants are kept apart</a>
+            <a href="mailto:hello@amphora.sh?subject=Amphora%3A%20shared%20GPUs">Talk to us about shared GPUs</a>
+          </div>
+        </div>
+        <div class="card path">
+          <h3>You have to show what ran</h3>
+          <p>A regulator, customer or internal policy asks where models ran, who used them and what was released. Every
+            decision is a signed, hash-chained entry in your own S3 Object Lock bucket, and <code>amphora-audit</code>
+            turns the record into a report and a CycloneDX inventory.</p>
+          <div class="links">
+            <a href="#proof">See a report</a>
+            <a href="mailto:hello@amphora.sh?subject=Amphora%3A%20audit%20evidence">Talk to us about audit evidence</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -137,16 +253,19 @@
           <h3>Model files can run code</h3>
           <p>Pickle weights and remote-code settings let a model folder execute code when the server loads it.
             A model you did not sign is software you did not check.</p>
+          <a class="more" href="/blog/2026-12-22-config-json-runs-code/">When config.json runs code</a>
         </div>
         <div class="card">
           <h3>Shared GPUs mix tenants</h3>
           <p>When teams or customers share a cluster, one must never reach another's model, or land on a GPU it
             should not share.</p>
+          <a class="more" href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#tenant-isolation-on-shared-gpus">Tenant isolation</a>
         </div>
         <div class="card">
           <h3>Auditors ask for proof</h3>
           <p>Settings show what should happen. An auditor asks what did happen: which model, where, for whom, and
             who approved the release.</p>
+          <a class="more" href="#proof">What the record shows</a>
         </div>
       </div>
     </div>
@@ -194,11 +313,24 @@
         <img src="/how-it-works.svg" width="1230" height="640" loading="lazy"
              alt="Platform teams deploy through the admission webhooks and the controller; apps and users go through the proxy; models run on network-locked GPU nodes in allowed regions; every decision and request goes to a signed audit record that amphora-audit verifies.">
       </div>
-      <p class="diagram-hint">Scroll sideways to see the whole diagram.</p>
+      <ol class="flow" aria-label="How it works, step by step">
+        <li><strong>Platform team deploys</strong> a ModelDeployment, or pods in a gated namespace.
+          <span>Admission webhooks refuse unsafe specs and unsigned or unpinned images. <em>Load, Location</em></span></li>
+        <li><strong>The controller places and tests it</strong> in an allowed region, checks model files before the
+          server starts, tests the new version beside the serving one, then promotes or rolls back.
+          <span><em>Load, Location, Release</em></span></li>
+        <li><strong>Apps and users send requests</strong> with a certificate or token. The proxy verifies each caller
+          and routes only to their team's models. <span><em>Access</em></span></li>
+        <li><strong>Models run on GPU nodes in allowed regions</strong> with no outbound connections.
+          <span><em>Connect</em></span></li>
+        <li><strong>Every decision and request goes to the audit record</strong>: signed, hash-chained, locked against
+          edits (S3 Object Lock). <code>amphora-audit</code> verifies it and writes a report and an inventory for an
+          auditor or customer.</li>
+      </ol>
     </div>
   </section>
 
-  <section>
+  <section id="proof">
     <div class="wrap">
       <p class="kicker">Proof</p>
       <h2>What you hand an auditor</h2>
@@ -279,12 +411,57 @@ export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
     </div>
   </section>
 
+  <section id="faq">
+    <div class="wrap narrow">
+      <p class="kicker">Questions</p>
+      <h2>Frequently asked</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need a GPU to try Amphora?</summary>
+          <p>No. <code>make demo</code> creates a throwaway kind cluster on your laptop, installs a published release and a stand-in model, and walks you through a refused spec, a bad release held back and a model kept in its region. You need Docker, <code>kubectl</code>, <code>git</code>, <code>curl</code> and Go. It takes about 20 minutes, most of it reading: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">walk-through</a>.</p>
+        </details>
+        <details>
+          <summary>Does Amphora replace vLLM, KServe or my inference gateway?</summary>
+          <p>No. Amphora runs stock model server images and works behind an Envoy-based inference gateway (Istio or agentgateway). Model servers it does not run, such as a vLLM Deployment, KServe or OpenShift AI predictors, can be gated per namespace.</p>
+        </details>
+        <details>
+          <summary>How is it different from an admission policy engine?</summary>
+          <p>Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Amphora is open source under the Apache 2.0 license and free to use.</p>
+        </details>
+        <details>
+          <summary>Is it ready for production?</summary>
+          <p>It is in beta. Every check runs end to end in CI and has passed the GPU validation suite, but it has not had an independent security review. Try it on a non-critical cluster first and read the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>. Only the latest release receives security fixes.</p>
+        </details>
+        <details>
+          <summary>What do I need to run it?</summary>
+          <p>Kubernetes 1.34 or newer (OpenShift 4.21 or newer), cert-manager, GPU nodes labelled with their memory and region, and an <code>nvidia</code> RuntimeClass. Install with the Helm chart or the manifests: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>.</p>
+        </details>
+        <details>
+          <summary>Which GPUs has it been tested on?</summary>
+          <p>With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 split into MIG slices, and two nodes with one L4 each. MIG on A100 or H100, other GPUs, several GPUs per node and three or more nodes are not validated: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>.</p>
+        </details>
+        <details>
+          <summary>Where is the audit record kept, and can it be changed?</summary>
+          <p>In an S3 bucket with Object Lock that you provide. Entries are signed and hash-chained, segments locked in the bucket cannot be changed, and <code>amphora-audit</code> verifies the record independently of the components that wrote it.</p>
+        </details>
+        <details>
+          <summary>What happens when Amphora cannot decide?</summary>
+          <p>It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="contact">
     <div class="wrap">
       <p class="kicker">Talk to us</p>
       <h2>Serving models for several teams or customers?</h2>
       <p class="intro">Tell us what you need to enforce, or what you need to prove.</p>
-      <a class="mail" href="mailto:hello@amphora.sh">hello@amphora.sh</a>
+      <a class="mail" href="mailto:hello@amphora.sh?subject=Amphora">hello@amphora.sh</a>
       <div class="socials">
         <a class="social" href="https://www.linkedin.com/company/amphora-hq" target="_blank" rel="noopener noreferrer" aria-label="Amphora on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
       <a class="social" href="https://x.com/amphoralabs" target="_blank" rel="noopener noreferrer" aria-label="Amphora on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
@@ -305,5 +482,18 @@ export KUBECONFIG=$PWD/bin/demo-kubeconfig</code></pre>
     </nav>
   </div>
 </footer>
+<script>
+  // Copy buttons: shown only when the clipboard is available.
+  document.querySelectorAll("button.copy").forEach(function (b) {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 1500);
+      });
+    });
+  });
+</script>
 </body>
 </html>
