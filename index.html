@@ -4,19 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amphora · Security and release gate for AI models on Kubernetes</title>
-  <meta name="description" content="A security and release gate for the AI models you run on your own Kubernetes GPU clusters." />
+  <meta name="description" content="Open-source security and release gate for AI models on your own Kubernetes GPU clusters: only signed models run, tenants stay apart, bad releases roll back, every decision is on a signed record." />
   <link rel="canonical" href="https://amphora.sh/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amphora.sh/">
   <meta property="og:title" content="Amphora · Security and release gate for AI models on Kubernetes">
-  <meta property="og:description" content="A security and release gate for the AI models you run on your own Kubernetes GPU clusters.">
-  <meta property="og:image" content="https://amphora.sh/logo.png">
+  <meta property="og:description" content="Open-source security and release gate for AI models on your own Kubernetes GPU clusters: only signed models run, tenants stay apart, bad releases roll back, every decision is on a signed record.">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora: Trust what runs on your GPUs.">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=bb25d2d9">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=9da3943e">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://amphora.sh/#website",
+      "url": "https://amphora.sh/",
+      "name": "Amphora",
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://amphora.sh/#software",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "description": "A security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops anything unsigned, untested or out of region before it serves, and records every decision.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Kubernetes",
+      "softwareVersion": "0.1.0-beta.1",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://artifacthub.io/packages/helm/amphora/amphora",
+      "softwareHelp": "https://github.com/amphoralabs/amphora/tree/main/docs",
+      "sameAs": [
+        "https://github.com/amphoralabs/amphora",
+        "https://artifacthub.io/packages/helm/amphora/amphora"
+      ],
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <header class="top">

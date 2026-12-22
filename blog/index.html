@@ -10,13 +10,77 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amphora.sh/blog/">
   <meta property="og:title" content="Blog · Amphora">
-  <meta property="og:image" content="https://amphora.sh/logo.png">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora blog">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=bb25d2d9">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=9da3943e">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://amphora.sh/blog/#blog",
+      "url": "https://amphora.sh/blog/",
+      "name": "Amphora blog",
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "When config.json runs code",
+          "url": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/",
+          "datePublished": "2026-12-22",
+          "author": {
+            "@type": "Person",
+            "@id": "https://amphora.sh/#ramin-fazli",
+            "name": "Ramin Fazli",
+            "worksFor": {
+              "@id": "https://amphora.sh/#org"
+            }
+          }
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Amphora is in beta",
+          "url": "https://amphora.sh/blog/2026-12-21-amphora-beta/",
+          "datePublished": "2026-12-21",
+          "author": {
+            "@type": "Person",
+            "@id": "https://amphora.sh/#ramin-fazli",
+            "name": "Ramin Fazli",
+            "worksFor": {
+              "@id": "https://amphora.sh/#org"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <header class="top">

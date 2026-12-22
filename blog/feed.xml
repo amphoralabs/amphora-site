@@ -14,6 +14,7 @@
     <link rel="alternate" type="text/html" href="https://amphora.sh/blog/YYYY-MM-DD-slug/"/>
     <published>YYYY-MM-DDT00:00:00Z</published>
     <updated>YYYY-MM-DDT00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
     <summary>One-sentence summary.</summary>
   </entry>
   -->
@@ -23,6 +24,7 @@
     <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-22-config-json-runs-code/"/>
     <published>2026-12-22T00:00:00Z</published>
     <updated>2026-12-22T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
     <summary>A model's config.json can tell the server to import Python files shipped with the weights. How that works, how to check a model yourself, and how Amphora refuses it.</summary>
   </entry>
   <entry>
@@ -31,6 +33,7 @@
     <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-21-amphora-beta/"/>
     <published>2026-12-21T00:00:00Z</published>
     <updated>2026-12-21T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
     <summary>Amphora v0.1.0-beta.1 is out: what it does, what beta means for it, and what changed since the last alpha.</summary>
   </entry>
 </feed>

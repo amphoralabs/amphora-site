@@ -9,6 +9,10 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 - `blog/` — blog: `index.html` (post list), `feed.xml` (Atom feed), `post-template.html` (copy for each post)
 - `style.css` — styles for the landing page. Browsers cache it for hours: after changing it, update the
   `?v=` in every page's stylesheet link (first 8 characters of `sha256sum style.css`; `index.html` and `blog/`).
+- `fonts/` — Inter and Cinzel (Latin subset, SIL Open Font License), served from this site; no Google Fonts
+- `social/` — `card.html` (source of the 1200x630 share images), `card.png` (the site's share image) and
+  `render.sh` (renders a card with headless Chrome: `social/render.sh <out.png> [title] [kicker]`)
+- `sitemap.xml`, `robots.txt`, `llms.txt` — for search and AI engines: update them when a page is added
 - `how-it-works.svg` — the diagram from the amphora README (`docs/images/how-it-works.svg`)
 - `CNAME` — custom domain (`amphora.sh`)
 - `.nojekyll` — disables Jekyll processing of the static HTML
@@ -16,6 +20,12 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 ## Adding a blog post
 
 1. Copy `blog/post-template.html` to `blog/YYYY-MM-DD-slug/index.html` and replace every placeholder (title,
-   summary, date, URL in `canonical` and `og:url`). Remove its `<meta name="robots" content="noindex">` line.
+   summary, date, URL in `canonical`, `og:url`, `og:image` and the JSON-LD block). Remove its
+   `<meta name="robots" content="noindex">` line.
+   Render its share image: `social/render.sh blog/YYYY-MM-DD-slug/card.png "Post title" "Blog · Topic"`.
 2. Add an `<li>` at the top of the list in `blog/index.html` and an `<entry>` at the top of `blog/feed.xml`
    (also set the feed's `<updated>`), following the commented example in each.
+3. Add the post to `sitemap.xml` (and set the blog page's `<lastmod>`), to the blog list in `llms.txt`, and
+   to the `blogPost` list in the JSON-LD of `blog/index.html`.
+
+The landing page's JSON-LD carries `softwareVersion`: update it with each release.
