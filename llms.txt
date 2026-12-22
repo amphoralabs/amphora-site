@@ -18,6 +18,7 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 
 - [README](https://github.com/amphoralabs/amphora/blob/main/README.md): overview
 - [Try it locally](https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md): demo on a laptop, no GPU
+- [Quick start](https://github.com/amphoralabs/amphora/blob/main/docs/quickstart.md): Helm install on a test cluster with one NVIDIA GPU, a vLLM model behind the release gate
 - [Install](https://github.com/amphoralabs/amphora/blob/main/docs/install.md): install on your cluster, signing images and model files
 - [Security controls](https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md): what each check does
 - [Known limitations](https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md)
