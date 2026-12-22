@@ -5,6 +5,7 @@ strip to name each project. Each belongs to its project; using it here implies n
 
 | File | Source |
 |---|---|
+| `kubernetes.svg` | cncf/artwork `projects/kubernetes/icon/color/kubernetes-icon-color.svg` |
 | `vllm.png` | vllm-project/vllm `docs/assets/logos/vllm-logo-only-light.png` (cropped, resized to 96 px, white background made transparent) |
 | `kserve.svg` | cncf/artwork `projects/kserve/icon/color/k-serve-icon-color.svg` |
 | `istio.svg` | cncf/artwork `projects/istio/icon/color/istio-icon-color.svg` |
