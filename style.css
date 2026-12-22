@@ -155,7 +155,10 @@ pre .c { color: var(--muted); }
 
 .contact { text-align: center; }
 .contact .intro { margin: 0 auto 2rem; }
-.mail { font-size: 1.375rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold); }
+.or-mail { margin-top: 1.5rem; color: var(--muted); }
+.post-meta a.author { color: inherit; font-weight: inherit; }
+.post-meta a.author:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.mail { font-size: 1.125rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold); }
 
 footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; font-size: 0.875rem; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }

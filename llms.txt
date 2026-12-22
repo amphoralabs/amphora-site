@@ -39,3 +39,4 @@ Works with vLLM, Istio, agentgateway, KServe and OpenShift AI (per-namespace pod
 ## Contact
 
 - hello@amphora.sh
+- Book a call: https://calendly.com/raminfazli/amphora-meeting
