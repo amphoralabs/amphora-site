@@ -193,8 +193,9 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
     <ul>
       <li>Incident classification and reporting, the register of contracts with ICT providers, resilience testing
         and recovery plans. They need other tools and processes.</li>
-      <li>Whether a model's answers are right or fair. The release checks compare answers with the ones you expect,
-        for the prompts you choose.</li>
+      <li>Whether a model's answers are right or fair. Release checks compare answers with the ones you expect
+        only if you give them prompts and expected answers; without those, a new version only has to pass a health
+        probe.</li>
       <li>Models or servers that Amphora does not manage or check.</li>
       <li>Entries that were still queued when a component crashed: they can be lost, and <code>verify</code> says that
         the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served while the store is
