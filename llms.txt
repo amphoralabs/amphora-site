@@ -1,6 +1,6 @@
 # Amphora
 
-> Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops anything unsigned, untested or out of region before it serves, and records every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.1); not independently security-reviewed yet.
+> Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It can stop anything unsigned, untested or out of region before it serves, and record every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.1); not independently security-reviewed yet.
 
 Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks five things, and every check you turn on fails closed. Placement, tenancy and release checks work out of the box; signature checks, caller identity, the network policies and the audit record need setting up first:
 
