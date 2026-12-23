@@ -154,11 +154,14 @@ kubectl get httproute -A   <span class="c"># only if the Gateway API is installe
       list tells you what to test, not what is open.</p>
 
     <h2>Step 3: test it</h2>
-    <p>Test only servers you are responsible for. First from outside, on a machine that is not on your network
-      or VPN:</p>
-    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:8000/v1/models</code></pre>
+    <p>Test only servers you are responsible for, and use the port you found in step 2: a refused connection on
+      the wrong port says nothing. A Service may use another port than the server's own (by default 8000 for vLLM,
+      11434 for Ollama, 30000 for SGLang), and a <code>NodePort</code> Service is reached on its node port, which
+      <code>kubectl get svc</code> shows after the colon. First from outside, on a machine that is not on your
+      network or VPN:</p>
+    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:&lt;port&gt;/v1/models</code></pre>
     <p>Then from another namespace inside the cluster, here for a Service <code>vllm</code> in
-      <code>team-a</code>:</p>
+      <code>team-a</code> on port 8000:</p>
     <pre><code>kubectl run probe -n default --restart=Never --image=curlimages/curl -- \
   curl -sS -m 5 -w '%{http_code}\n' http://vllm.team-a.svc:8000/v1/models
 kubectl logs -n default probe     <span class="c"># once the pod has finished</span>
@@ -166,7 +169,7 @@ kubectl delete pod -n default probe</code></pre>
     <ul>
       <li><strong><code>200</code> and a model list:</strong> open to anyone who can reach that address.</li>
       <li><strong><code>401</code>:</strong> a key is required on this path. For vLLM, read the next section.</li>
-      <li><strong>A timeout or a refused connection:</strong> closed from where you tested. Test from the other
+      <li><strong>A timeout or a refused connection:</strong> closed on that port from where you tested. Test from the other
         place too.</li>
     </ul>
 
@@ -176,13 +179,14 @@ kubectl delete pod -n default probe</code></pre>
       <a href="https://docs.vllm.ai/en/latest/usage/security.html">security guide</a> lists what stays open with a
       key set, including <code>/invocations</code>, which runs the same inference as the protected paths, and
       <code>/metrics</code>, <code>/tokenize</code> and <code>/version</code>. See it on your own server:</p>
-    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:8000/version   <span class="c"># no key sent</span></code></pre>
+    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:&lt;port&gt;/version   <span class="c"># no key sent</span></code></pre>
     <p>The guide says not to rely on the key alone, and to put a reverse proxy in front that allows only the paths
       your users need. It also says never to set <code>VLLM_SERVER_DEV_MODE=1</code> in production, because that adds
       endpoints that can run arbitrary internal calls.</p>
 
     <h2>How to close it</h2>
-    <p><strong>1. Remove the public address.</strong> Make the Service internal, and delete any
+    <p><strong>1. Remove the public address.</strong> Make the Service internal, remove any
+      <code>externalIPs</code> from it, and delete any
       <code>hostPort</code>, <code>hostNetwork</code>, Ingress or HTTPRoute that leads straight to the server.
       Clients using that address lose access, so move them to your gateway first:</p>
     <pre><code>kubectl patch svc vllm -n team-a -p '{"spec":{"type":"ClusterIP"}}'</code></pre>
@@ -215,14 +219,18 @@ spec:
       interface of the machine. Use <code>-p 127.0.0.1:8000:8000</code> and put a reverse proxy in front.</p>
 
     <h2>How Amphora does this</h2>
-    <p>For the model servers it runs, Amphora puts a proxy in front that identifies each caller by a client certificate or an
-      OpenID Connect token. A caller reaches only its own namespace's models. It ships a policy that lets
-      only Amphora's own namespace connect to those model pods, so nobody can skip the proxy by calling a pod's IP, and
-      one that blocks their outbound connections:</p>
+    <p>For the model servers it runs, Amphora puts a proxy in front that can identify each caller by a client
+      certificate or an OpenID Connect token. Turn one of them on
+      (<a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>): without it,
+      the proxy trusts the tenant name the caller sends. With it, a caller reaches only its own namespace's models.
+      The <a href="https://github.com/amphoralabs/amphora">repository</a> also has a policy that lets only Amphora's
+      own namespace connect to those model pods, so other pods cannot skip the proxy by calling a pod's IP, and one that
+      blocks the model pods' outbound connections. From a clone of it:</p>
     <pre><code>kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml
 kubectl apply -n team-a -f config/networkpolicy/model-pod-egress.yaml</code></pre>
     <p>With the TLS sidecar turned on, use <code>config/podtls/tenant/model-pod-ingress-tls.yaml</code> instead of
-      the first one. A model pod then also refuses any caller without an allowed certificate.</p>
+      the first one. The sidecar refuses any caller without an allowed certificate, and that policy leaves only the
+      sidecar's port reachable.</p>
     <p>What it does not do: Amphora does not search your cluster for exposed servers, does not apply these
       policies for you, and they work only with a network plugin that enforces them. For model servers it does not
       run, write the inbound policy yourself, as above. Amphora is in beta and has not had an independent security
