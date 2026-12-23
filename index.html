@@ -100,7 +100,7 @@
           "name": "How is it different from an admission policy engine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision."
+            "text": "Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, can check the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision."
           }
         },
         {
@@ -148,7 +148,7 @@
           "name": "What happens when Amphora cannot decide?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused."
+            "text": "It says no. A check you have turned on fails closed: with model signing on, a model whose files cannot be checked does not start, and with caller identity on, a request whose caller cannot be verified is refused."
           }
         }
       ]
@@ -268,7 +268,7 @@ turns on remote code</span>
       <p class="kicker">How it works</p>
       <h2>One gate, five checks, one record</h2>
       <p class="intro">Amphora sits between your users and your model servers. When it cannot decide, it says no:
-        every check fails closed.</p>
+        every check you turn on fails closed.</p>
       <div class="checks">
         <div><span class="tag">Load</span><h3>Only signed models run</h3>
           <p>Signed images pinned to their digest; model files checked against an OpenSSF Model Signing signature
@@ -276,7 +276,7 @@ turns on remote code</span>
         <div><span class="tag">Connect</span><h3>Model pods cannot call out</h3>
           <p>Shipped network policies block outbound traffic from model pods and let only Amphora reach them.</p></div>
         <div><span class="tag">Access</span><h3>Callers reach only their own models</h3>
-          <p>Client certificates or OpenID Connect tokens; tenancy classes decide who may share a GPU, down to MIG
+          <p>Client certificates or OpenID Connect tokens, once you set one up; tenancy classes decide who may share a GPU, down to MIG
             slices.</p></div>
         <div><span class="tag">Location</span><h3>Models stay in their regions</h3>
           <p>Placed only on nodes in allowed regions; one that drifts out is stopped and moved.</p></div>
@@ -296,7 +296,7 @@ turns on remote code</span>
         <li><strong>The controller places and tests it</strong> in an allowed region, checks model files before the
           server starts, tests the new version beside the serving one, then promotes or rolls back.
           <span><em>Load, Location, Release</em></span></li>
-        <li><strong>Apps and users send requests</strong> with a certificate or token. The proxy verifies each caller
+        <li><strong>Apps and users send requests</strong> with a certificate or token, once you turn that check on. The proxy verifies each caller
           and routes only to their team's models. <span><em>Access</em></span></li>
         <li><strong>Models run on GPU nodes in allowed regions</strong> with no outbound connections.
           <span><em>Connect</em></span></li>
@@ -340,7 +340,8 @@ turns on remote code</span>
       <div class="paths">
         <div>
           <h3>You run GPUs for several teams or customers</h3>
-          <p>Each caller is identified and reaches only its own namespace's models. Tenancy classes decide which
+          <p>With client certificates or tokens set up, each caller is identified and reaches only its own
+            namespace's models. Tenancy classes decide which
             models may share a node or a GPU, and model pods cannot call out.</p>
           <a class="more" href="/guides/multi-tenant-gpu-isolation/">How tenants are kept apart</a>
         </div>
@@ -411,7 +412,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>How is it different from an admission policy engine?</summary>
-          <p>Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision.</p>
+          <p>Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, can check the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>
@@ -435,7 +436,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>What happens when Amphora cannot decide?</summary>
-          <p>It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused.</p>
+          <p>It says no. A check you have turned on fails closed: with model signing on, a model whose files cannot be checked does not start, and with caller identity on, a request whose caller cannot be verified is refused.</p>
         </details>
       </div>
     </div>

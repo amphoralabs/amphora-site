@@ -164,8 +164,8 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
 
     <h2>4. Know who is calling</h2>
     <p>Do not expose vLLM's port directly (<a href="/blog/2026-12-23-exposed-model-server/">how to check</a>). Put an identity check in front of it, so each caller is known and reaches
-      only the models it may use. Amphora's proxy identifies each caller by a client certificate or an OpenID
-      Connect token; a caller reaches only its own namespace's models, and a spoofed header, another tenant's model
+      only the models it may use. Amphora's proxy can identify each caller by a client certificate or an OpenID
+      Connect token. <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">Turn one of them on</a>: without it, the proxy does not check who is calling, and any caller can reach any model. With it, a caller reaches only its own namespace's models, and a spoofed header, another tenant's model
       and a model that does not exist all get the same refusal. Behind an Envoy-based inference gateway (Istio or
       agentgateway), Amphora answers the gateway's access check for each request instead.</p>
 

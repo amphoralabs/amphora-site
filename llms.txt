@@ -2,11 +2,11 @@
 
 > Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It stops anything unsigned, untested or out of region before it serves, and records every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.1); not independently security-reviewed yet.
 
-Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks five things, and every check fails closed:
+Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks five things, and every check you turn on fails closed:
 
 - Load: container images must be signed and pinned to a digest; model files are verified against an OpenSSF Model Signing signature (your own key, a publisher certificate such as NVIDIA NGC's, or keyless Sigstore). Folders holding Python files or pickle weights beside safetensors, and settings that turn on remote code (`--trust-remote-code`), are refused unless the operator allows remote code.
 - Connect: shipped network policies stop model pods from opening outbound connections.
-- Access: callers identify with a client certificate or an OpenID Connect token and reach only their own namespace's models; tenancy classes decide which models may share a node or GPU.
+- Access: once the operator turns on client certificates or OpenID Connect tokens, callers are identified and reach only their own namespace's models (without either, the proxy does not check who is calling, and any caller can reach any model); tenancy classes decide which models may share a node or GPU.
 - Location: models run only on nodes in their allowed regions.
 - Release: a new version must pass a health probe, canary prompts and optional custom tests; it can take traffic gradually and is rolled back automatically.
 
