@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/secure-vllm-kubernetes/",
       "image": "https://amphora.sh/guides/secure-vllm-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -163,7 +163,7 @@ cosign sign --key cosign.key registry.example/vllm-openai@sha256:&lt;digest&gt;<
 kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></pre>
 
     <h2>4. Know who is calling</h2>
-    <p>Do not expose vLLM's port directly. Put an identity check in front of it, so each caller is known and reaches
+    <p>Do not expose vLLM's port directly (<a href="/blog/2026-12-23-exposed-model-server/">how to check</a>). Put an identity check in front of it, so each caller is known and reaches
       only the models it may use. Amphora's proxy identifies each caller by a client certificate or an OpenID
       Connect token; a caller reaches only its own namespace's models, and a spoofed header, another tenant's model
       and a model that does not exist all get the same refusal. Behind an Envoy-based inference gateway (Istio or

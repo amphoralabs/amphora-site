@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is your AI model server exposed? How to check and close it · Amphora</title>
+  <meta name="description" content="How to find vLLM, SGLang and Ollama servers that anyone can reach on Kubernetes, why an API key is not enough for vLLM, and how to close them." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-23-exposed-model-server/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-23-exposed-model-server/">
+  <meta property="og:title" content="Is your AI model server exposed? How to check and close it">
+  <meta property="og:description" content="How to find vLLM, SGLang and Ollama servers that anyone can reach on Kubernetes, why an API key is not enough for vLLM, and how to close them.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-23-exposed-model-server/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Is your AI model server exposed? How to check and close it">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-23">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-23-exposed-model-server/#post",
+      "headline": "Is your AI model server exposed? How to check and close it",
+      "description": "How to find vLLM, SGLang and Ollama servers that anyone can reach on Kubernetes, why an API key is not enough for vLLM, and how to close them.",
+      "url": "https://amphora.sh/blog/2026-12-23-exposed-model-server/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-23-exposed-model-server/",
+      "image": "https://amphora.sh/blog/2026-12-23-exposed-model-server/card.png",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-23-exposed-model-server">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">23 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>Is your AI model server exposed? How to check and close it</h1>
+    <p class="intro">A model server is exposed if someone who should not use it can open a connection to its port.
+      To check, call <code>/v1/models</code> without credentials from outside your network and from another
+      namespace in the cluster. If a model list comes back, it is open. To close it, remove the public address, allow only your
+      gateway to connect, and check each caller's identity there.</p>
+
+    <h2>Why model servers end up open</h2>
+    <p>The defaults are made for getting started, and they differ:</p>
+    <ul>
+      <li><strong>vLLM</strong> listens on port 8000 on every network interface unless you set <code>--host</code>,
+        and asks for no key unless you set one.</li>
+      <li><strong>Ollama</strong> listens on <code>127.0.0.1:11434</code>, but its container image sets
+        <code>OLLAMA_HOST=0.0.0.0:11434</code>, which is every interface. Its local API
+        <a href="https://docs.ollama.com/api/authentication">does not require authentication</a>.</li>
+      <li><strong>SGLang</strong> listens on <code>127.0.0.1:30000</code>. In a container it has to be started with
+        <code>--host 0.0.0.0</code> to be reachable, and its docs say to
+        <a href="https://docs.sglang.io/advanced_features/server_arguments.html">set <code>--api-key</code>
+        before you do</a>.</li>
+    </ul>
+    <p>Kubernetes adds a second layer. If no NetworkPolicy selects a pod, it
+      <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">accepts every inbound
+      connection</a>, so a server with no public address can still be open to every other pod in the cluster.
+      Whoever reaches it can use your GPUs, and can load the server until your own users
+      wait.</p>
+
+    <h2>Step 1: find your model servers</h2>
+    <p>List the pods whose image name looks like a model server (these commands need <code>jq</code>):</p>
+    <pre><code>kubectl get pods -A -o json | jq -r '.items[] | . as $p | .spec.containers[]
+  | select(.image | test("vllm|sglang|ollama|text-generation-inference"; "i"))
+  | "\($p.metadata.namespace)/\($p.metadata.name)  \(.image)"'</code></pre>
+    <p>A renamed image will not match, so add the names your teams use.</p>
+
+    <h2>Step 2: see which ones have a way in from outside</h2>
+    <pre><code><span class="c"># Services with an address outside the cluster</span>
+kubectl get svc -A -o json | jq -r '.items[]
+  | select(.spec.type == "LoadBalancer" or .spec.type == "NodePort" or .spec.externalIPs)
+  | "\(.metadata.namespace)/\(.metadata.name)  \(.spec.type)  ports \([.spec.ports[].port])"'
+
+<span class="c"># pods that open a port on the node itself</span>
+kubectl get pods -A -o json | jq -r '.items[] | select(.metadata.namespace != "kube-system")
+  | select(.spec.hostNetwork or any(.spec.containers[].ports[]?; .hostPort))
+  | "\(.metadata.namespace)/\(.metadata.name)"'
+
+<span class="c"># HTTP routes</span>
+kubectl get ingress -A
+kubectl get httproute -A   <span class="c"># only if the Gateway API is installed</span></code></pre>
+    <p>A load balancer may be internal to your cloud network, and a node port may sit behind a firewall. The
+      list tells you what to test, not what is open.</p>
+
+    <h2>Step 3: test it</h2>
+    <p>Test only servers you are responsible for. First from outside, on a machine that is not on your network
+      or VPN:</p>
+    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:8000/v1/models</code></pre>
+    <p>Then from another namespace inside the cluster, here for a Service <code>vllm</code> in
+      <code>team-a</code>:</p>
+    <pre><code>kubectl run probe -n default --restart=Never --image=curlimages/curl -- \
+  curl -sS -m 5 -w '%{http_code}\n' http://vllm.team-a.svc:8000/v1/models
+kubectl logs -n default probe     <span class="c"># once the pod has finished</span>
+kubectl delete pod -n default probe</code></pre>
+    <ul>
+      <li><strong><code>200</code> and a model list:</strong> open to anyone who can reach that address.</li>
+      <li><strong><code>401</code>:</strong> a key is required on this path. For vLLM, read the next section.</li>
+      <li><strong>A timeout or a refused connection:</strong> closed from where you tested. Test from the other
+        place too.</li>
+    </ul>
+
+    <h2>Why an API key is not enough for vLLM</h2>
+    <p>vLLM's <code>--api-key</code> protects only paths under <code>/v1</code>, <code>/v2</code>,
+      <code>/inference</code> and <code>/cohere</code>. Its
+      <a href="https://docs.vllm.ai/en/latest/usage/security.html">security guide</a> lists what stays open with a
+      key set, including <code>/invocations</code>, which runs the same inference as the protected paths, and
+      <code>/metrics</code>, <code>/tokenize</code> and <code>/version</code>. See it on your own server:</p>
+    <pre><code>curl -sS -m 5 -w '%{http_code}\n' http://&lt;address&gt;:8000/version   <span class="c"># no key sent</span></code></pre>
+    <p>The guide says not to rely on the key alone, and to put a reverse proxy in front that allows only the paths
+      your users need. It also says never to set <code>VLLM_SERVER_DEV_MODE=1</code> in production, because that adds
+      endpoints that can run arbitrary internal calls.</p>
+
+    <h2>How to close it</h2>
+    <p><strong>1. Remove the public address.</strong> Make the Service internal, and delete any
+      <code>hostPort</code>, <code>hostNetwork</code>, Ingress or HTTPRoute that leads straight to the server.
+      Clients using that address lose access, so move them to your gateway first:</p>
+    <pre><code>kubectl patch svc vllm -n team-a -p '{"spec":{"type":"ClusterIP"}}'</code></pre>
+    <p><strong>2. Let only your gateway connect.</strong> This policy accepts connections to the server from one
+      namespace and refuses other pods. Change the label and the namespace names to yours:</p>
+    <pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vllm-only-from-gateway
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels: {app: vllm}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: gateway}
+    ports:
+    - {port: 8000, protocol: TCP}</code></pre>
+    <p>If Prometheus scrapes the server from another namespace, add that namespace too. A NetworkPolicy does
+      nothing if your network plugin does not enforce it, and Kubernetes gives no error, so run the test from
+      step 3 again. We ran it on a local kind cluster with a stand-in server: before the policy, a pod in
+      <code>default</code> got <code>200</code>; after it, the connection timed out, and a pod in
+      <code>gateway</code> still got <code>200</code>.</p>
+    <p><strong>3. Check who is calling at the gateway.</strong> Give each caller its own identity, such as a client
+      certificate or a token from your identity provider, not one key shared by everyone. Then you can remove
+      one caller and see who sent what. Use TLS, and forward only the paths you need.</p>
+    <p><strong>Not on Kubernetes?</strong> With Docker, <code>-p 8000:8000</code> publishes the port on every
+      interface of the machine. Use <code>-p 127.0.0.1:8000:8000</code> and put a reverse proxy in front.</p>
+
+    <h2>How Amphora does this</h2>
+    <p>For the model servers it runs, Amphora puts a proxy in front that identifies each caller by a client certificate or an
+      OpenID Connect token. A caller reaches only its own namespace's models. It ships a policy that lets
+      only Amphora's own namespace connect to those model pods, so nobody can skip the proxy by calling a pod's IP, and
+      one that blocks their outbound connections:</p>
+    <pre><code>kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml
+kubectl apply -n team-a -f config/networkpolicy/model-pod-egress.yaml</code></pre>
+    <p>With the TLS sidecar turned on, use <code>config/podtls/tenant/model-pod-ingress-tls.yaml</code> instead of
+      the first one. A model pod then also refuses any caller without an allowed certificate.</p>
+    <p>What it does not do: Amphora does not search your cluster for exposed servers, does not apply these
+      policies for you, and they work only with a network plugin that enforces them. For model servers it does not
+      run, write the inbound policy yourself, as above. Amphora is in beta and has not had an independent security
+      review; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Next: <a href="/guides/secure-vllm-kubernetes/">Securing vLLM on Kubernetes: a checklist</a>. Try Amphora
+        without a GPU: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it
+        locally</a>. Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
