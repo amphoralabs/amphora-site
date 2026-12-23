@@ -4,10 +4,11 @@
   <url><loc>https://amphora.sh/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2026-12-23-exposed-model-server/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-22-config-json-runs-code/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-21-amphora-beta/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
