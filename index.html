@@ -268,11 +268,11 @@ turns on remote code</span>
       <p class="kicker">How it works</p>
       <h2>One gate, five checks, one record</h2>
       <p class="intro">Amphora sits between your users and your model servers. When it cannot decide, it says no:
-        every check you turn on fails closed.</p>
+        every check you turn on fails closed. Placement, tenancy and release checks work out of the box. Signature checks, caller identity, the network policies and the record need <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">setting up</a> first.</p>
       <div class="checks">
         <div><span class="tag">Load</span><h3>Only signed models run</h3>
-          <p>Signed images pinned to their digest; model files checked against an OpenSSF Model Signing signature
-            before the server starts.</p></div>
+          <p>Once you add the signers you trust, images must be signed and pinned to their digest, and the model files a
+            deployment declares are checked against an OpenSSF Model Signing signature before the server starts.</p></div>
         <div><span class="tag">Connect</span><h3>Model pods cannot call out</h3>
           <p>Shipped network policies block outbound traffic from model pods and let only Amphora reach them.</p></div>
         <div><span class="tag">Access</span><h3>Callers reach only their own models</h3>
@@ -292,7 +292,7 @@ turns on remote code</span>
       </div>
       <ol class="flow" aria-label="How it works, step by step">
         <li><strong>Platform team deploys</strong> a ModelDeployment, or pods in a gated namespace.
-          <span>Admission webhooks refuse unsafe specs and unsigned or unpinned images. <em>Load, Location</em></span></li>
+          <span>Admission webhooks refuse unsafe specs and, with signing set up, unsigned or unpinned images. <em>Load, Location</em></span></li>
         <li><strong>The controller places and tests it</strong> in an allowed region, checks model files before the
           server starts, tests the new version beside the serving one, then promotes or rolls back.
           <span><em>Load, Location, Release</em></span></li>
