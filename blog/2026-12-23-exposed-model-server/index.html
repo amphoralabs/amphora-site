@@ -222,7 +222,7 @@ spec:
     <p>For the model servers it runs, Amphora puts a proxy in front that can identify each caller by a client
       certificate or an OpenID Connect token. Turn one of them on
       (<a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>): without it,
-      the proxy trusts the tenant name the caller sends. With it, a caller reaches only its own namespace's models.
+      the proxy does not check who is calling, and any caller can reach any model. With it, a caller reaches only its own namespace's models.
       The <a href="https://github.com/amphoralabs/amphora">repository</a> also has a policy that lets only Amphora's
       own namespace connect to those model pods, so other pods cannot skip the proxy by calling a pod's IP, and one that
       blocks the model pods' outbound connections. From a clone of it:</p>
