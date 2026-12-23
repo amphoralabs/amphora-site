@@ -143,7 +143,7 @@
       For each asset, keep among other things a unique identifier, its location, classification, owner and the
       business functions it supports (2024/1774, Article 4).</p>
     <p><strong>What the record shows:</strong> each period in which a version of a model deployment served, with its image, node,
-      region, the tenants allowed to call it, and, where you turned on model file checks, the files' digest and
+      region, the tenants whose requests it let through, and, where you turned on model file checks, the files' digest and
       signer. <code>amphora-audit inventory</code> exports this as a <a href="https://cyclonedx.org">CycloneDX</a>
       ML-BOM.</p>
     <p><strong>What you add:</strong> the owner, the classification, the business function, recovery objectives and
@@ -193,13 +193,13 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
     <ul>
       <li>Incident classification and reporting, the register of contracts with ICT providers, resilience testing
         and recovery plans. They need other tools and processes.</li>
-      <li>Whether a model's answers are right or fair. Release checks compare answers with the ones you expect
-        only if you give them prompts and expected answers; without those, a new version only has to pass a health
-        probe.</li>
+      <li>Whether a model's answers are right or fair. Release checks test answers only if you give them
+        prompts with expected answers or name your own checker; without either, a new version only has to pass a
+        health probe before it goes live.</li>
       <li>Models or servers that Amphora does not manage or check.</li>
       <li>Entries that were still queued when a component crashed: they can be lost, and <code>verify</code> says that
-        the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served while the store is
-        down are counted but not recorded.</li>
+        the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served after the store
+        has been down for longer than the limit above are counted but not recorded.</li>
       <li>Anything from before you turned the record on: it is off until you set it up.</li>
     </ul>
     <p>Amphora is beta software and has not had an independent security review, which belongs in your own risk assessment
