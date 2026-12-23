@@ -129,7 +129,7 @@
     </ul>
     <p>Every request allowed or refused, and every decision above, goes into a signed, hash-chained record in
       S3 Object Lock storage. <code>amphora-audit</code> verifies that record and turns it into a report and a
-      CycloneDX inventory of what ran. When Amphora cannot decide, it says no: every check fails closed.</p>
+      CycloneDX inventory of what ran. When Amphora cannot decide, it says no: every check you turn on fails closed.</p>
 
     <h2>What "beta" means here</h2>
     <p>Every check runs end to end in CI on a real Kubernetes cluster with a stub model server. On GPU hardware,
