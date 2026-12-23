@@ -119,7 +119,7 @@
         refused.</li>
       <li><strong>Connect:</strong> shipped network policies stop model pods from opening outbound connections,
         and only Amphora can reach them.</li>
-      <li><strong>Access:</strong> callers identify with a client certificate or an OpenID Connect token and reach
+      <li><strong>Access:</strong> once you turn on client certificates or OpenID Connect tokens, callers are identified and reach
         only their own namespace's models. Tenancy classes decide which models may share a node or a GPU.</li>
       <li><strong>Location:</strong> models run only on nodes in their allowed regions. One that drifts out of
         region is stopped and moved.</li>

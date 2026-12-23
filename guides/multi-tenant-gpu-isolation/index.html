@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/multi-tenant-gpu-isolation/",
       "image": "https://amphora.sh/guides/multi-tenant-gpu-isolation/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -172,8 +172,9 @@ spec.allowedRegions is required for RegulatedMultiTenant: it must declare where 
     <h2>Keep tenants from reaching each other's models</h2>
     <p>Placement is half of isolation. The other half is the network and the request path:</p>
     <ul>
-      <li><strong>Identity on every request.</strong> Amphora's proxy identifies each caller by a client
-        certificate or an OpenID Connect token. A tenant reaches only models in its own namespace.</li>
+      <li><strong>Identity on every request.</strong> Amphora's proxy can identify each caller by a client
+        certificate or an OpenID Connect token. <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">Turn one of them on</a>: without it, the proxy trusts
+        the tenant name the caller sends. With it, a tenant reaches only models in its own namespace.</li>
       <li><strong>No way around the proxy.</strong> A shipped NetworkPolicy lets only Amphora's namespace connect
         to model pods, so a pod cannot call another tenant's model by its IP. Another blocks outbound connections
         from model pods.</li>

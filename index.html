@@ -276,7 +276,7 @@ turns on remote code</span>
         <div><span class="tag">Connect</span><h3>Model pods cannot call out</h3>
           <p>Shipped network policies block outbound traffic from model pods and let only Amphora reach them.</p></div>
         <div><span class="tag">Access</span><h3>Callers reach only their own models</h3>
-          <p>Client certificates or OpenID Connect tokens; tenancy classes decide who may share a GPU, down to MIG
+          <p>Client certificates or OpenID Connect tokens, once you set one up; tenancy classes decide who may share a GPU, down to MIG
             slices.</p></div>
         <div><span class="tag">Location</span><h3>Models stay in their regions</h3>
           <p>Placed only on nodes in allowed regions; one that drifts out is stopped and moved.</p></div>
@@ -296,7 +296,7 @@ turns on remote code</span>
         <li><strong>The controller places and tests it</strong> in an allowed region, checks model files before the
           server starts, tests the new version beside the serving one, then promotes or rolls back.
           <span><em>Load, Location, Release</em></span></li>
-        <li><strong>Apps and users send requests</strong> with a certificate or token. The proxy verifies each caller
+        <li><strong>Apps and users send requests</strong> with a certificate or token, once you turn that check on. The proxy verifies each caller
           and routes only to their team's models. <span><em>Access</em></span></li>
         <li><strong>Models run on GPU nodes in allowed regions</strong> with no outbound connections.
           <span><em>Connect</em></span></li>
@@ -340,7 +340,8 @@ turns on remote code</span>
       <div class="paths">
         <div>
           <h3>You run GPUs for several teams or customers</h3>
-          <p>Each caller is identified and reaches only its own namespace's models. Tenancy classes decide which
+          <p>With client certificates or tokens set up, each caller is identified and reaches only its own
+            namespace's models. Tenancy classes decide which
             models may share a node or a GPU, and model pods cannot call out.</p>
           <a class="more" href="/guides/multi-tenant-gpu-isolation/">How tenants are kept apart</a>
         </div>
