@@ -195,11 +195,12 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
         and recovery plans. They need other tools and processes.</li>
       <li>Whether a model's answers are right or fair. Release checks test answers only if you give them
         prompts with expected answers or name your own checker; without either, the only test of the
-        running model is a health probe.</li>
+        running model before it takes traffic is a health probe.</li>
       <li>Models or servers that Amphora does not manage or check.</li>
       <li>Entries that were still queued when a component crashed: they can be lost, and <code>verify</code> says that
         the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served after the store
-        has been down for longer than the limit above, or once the queue is full, are counted but not recorded.</li>
+        has been down for longer than the limit above, or once the queue is full, are counted but not recorded.
+        Requests refused while the queue is full are only counted too.</li>
       <li>Anything from before you turned the record on: it is off until you set it up.</li>
     </ul>
     <p>Amphora is beta software and has not had an independent security review, which belongs in your own risk assessment
@@ -211,7 +212,7 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
       <li>The inventory of models that served in the period, and the owner of each.</li>
       <li>For one release picked at random: the checks it passed, the change ticket and the approver.</li>
       <li>One release that was refused or rolled back, and what happened next.</li>
-      <li>Refused requests by reason, and how many callers were not verified.</li>
+      <li>Refused requests by reason, and how many allowed requests came from callers that were not verified.</li>
       <li>The output of <code>amphora-audit verify</code>, run by the reviewer and not by the team that runs the
         cluster.</li>
     </ol>
