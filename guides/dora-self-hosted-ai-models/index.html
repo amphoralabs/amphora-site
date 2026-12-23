@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DORA and self-hosted AI models: what an auditor asks · Amphora</title>
+  <meta name="description" content="Which DORA questions about ICT assets, changes, access and logs apply to AI models a bank runs itself, what a signed model audit record can answer, and what it cannot." />
+  <link rel="canonical" href="https://amphora.sh/guides/dora-self-hosted-ai-models/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/guides/dora-self-hosted-ai-models/">
+  <meta property="og:title" content="DORA and the AI models you host yourself">
+  <meta property="og:description" content="Which DORA questions about ICT assets, changes, access and logs apply to AI models a bank runs itself, what a signed model audit record can answer, and what it cannot.">
+  <meta property="og:image" content="https://amphora.sh/guides/dora-self-hosted-ai-models/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DORA and the AI models you host yourself">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-23">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://amphora.sh/guides/dora-self-hosted-ai-models/#article",
+      "headline": "DORA and the AI models you host yourself",
+      "description": "Which DORA questions about ICT assets, changes, access and logs apply to AI models a bank runs itself, what a signed model audit record can answer, and what it cannot.",
+      "url": "https://amphora.sh/guides/dora-self-hosted-ai-models/",
+      "mainEntityOfPage": "https://amphora.sh/guides/dora-self-hosted-ai-models/",
+      "image": "https://amphora.sh/guides/dora-self-hosted-ai-models/card.png",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Amphora",
+        "url": "https://amphora.sh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amphora",
+          "item": "https://amphora.sh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://amphora.sh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DORA and the AI models you host yourself",
+          "item": "https://amphora.sh/guides/dora-self-hosted-ai-models/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-guides-dora-self-hosted-ai-models">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/guides/">Guide</a> · <time datetime="2026-12-23">23 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>DORA and the AI models you host yourself</h1>
+    <p class="intro">Which DORA questions about ICT assets, changes, access and logs apply to AI models a bank runs itself, what a signed model audit record can answer, and what it cannot.</p>
+
+    <p>The EU's Digital Operational Resilience Act (<a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj">Regulation (EU) 2022/2554</a>, DORA) has applied to
+      banks, insurers, investment firms and other financial entities since 17 January 2025. It is not written
+      for AI models in particular, but a language model served from your own GPU cluster is software running on your ICT systems, so
+      the general questions about ICT assets, changes, access and logs come up for it too. Most of the detail is in the
+      technical standard on ICT risk management, <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj">Delegated Regulation (EU) 2024/1774</a>.</p>
+    <p>This page lists the questions that fit a self-hosted model, and what Amphora's audit record can and cannot
+      show for each. The rules are summarised in our own words: read the official texts, and let your compliance team
+      decide what applies to you. This is not legal advice, and no tool makes a firm compliant with DORA.</p>
+
+    <h2>1. Which models do you run, and where?</h2>
+    <p><strong>The rules:</strong> identify and document ICT assets and keep inventories up to date (DORA, Article 8).
+      For each asset, keep among other things a unique identifier, its location, classification, owner and the
+      business functions it supports (2024/1774, Article 4).</p>
+    <p><strong>What the record shows:</strong> each period in which a version of a model deployment served, with its image, node,
+      region, the tenants whose requests it let through, and, where you turned on model file checks, the files' digest and
+      signer. <code>amphora-audit inventory</code> exports this as a <a href="https://cyclonedx.org">CycloneDX</a>
+      ML-BOM.</p>
+    <p><strong>What you add:</strong> the owner, the classification, the business function, recovery objectives and
+      support dates.</p>
+
+    <h2>2. How did this version reach production?</h2>
+    <p><strong>The rules:</strong> changes to ICT systems are recorded, tested, assessed, approved, implemented and
+      verified in a controlled way (DORA, Article 9(4)(e)), with fall-back procedures, and with approval independent
+      of those who request and implement the change (2024/1774, Article 17).</p>
+    <p><strong>What the record shows:</strong> every promotion with the checks the version passed, every version
+      refused, rolled back or paused with the reason, and each step of a gradual rollout. A promotion is written to
+      the record before users can reach the new version.</p>
+    <p><strong>What you add:</strong> who requested and who approved the change. A version that passes its checks
+      goes live without a person's approval; Amphora asks an operator only after repeated failures, and then records
+      that approval was given, not by whom. Keep names and independent approval in your ticket system or Git
+      reviews, and turn on the Kubernetes API server's own audit log to see which account made each change.</p>
+
+    <h2>3. Who can use the model, and who did?</h2>
+    <p><strong>The rules:</strong> limit access to what approved functions need (DORA, Article 9(4)(c)), and make
+      sure users can be identified for the actions they perform (2024/1774, Article 21).</p>
+    <p><strong>What the record shows:</strong> every request the proxy allowed or refused: time, model, caller's tenant, client
+      address and the reason. Prompts and answers are never stored.</p>
+    <p><strong>What you add:</strong> turn on client certificates or OpenID Connect tokens. Without them the proxy
+      does not check who is calling, and the tenant in the record is only what the caller claimed (the report counts
+      those). The identity is a tenant, such as a team or an application, not a person: the application that calls
+      the model has to log its own users. Network policies must also stop callers going around the proxy.</p>
+
+    <h2>4. Can someone change the logs?</h2>
+    <p><strong>The rules:</strong> log events on access, changes and operations, protect logs against tampering, deletion and
+      unauthorised access, detect when logging fails, set a retention period and synchronise clocks
+      (2024/1774, Article 12).</p>
+    <p><strong>What the record shows:</strong> entries are hash-chained and signed, and stored in an S3-compatible bucket
+      with Object Lock in compliance mode, so nobody can delete them before the retention you set ends (one year by
+      default). Anyone with the public key and read access can check this without trusting the cluster:</p>
+    <pre><code>amphora-audit verify -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
+  -public-key audit.pub
+<span class="c"># every decision and the request counts for one team over a quarter</span>
+amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
+  -public-key audit.pub -namespace team-a -since 2026-10-01 -until 2027-01-01 -o team-a-q4.md</code></pre>
+    <p>If entries cannot be written for 5 minutes (by default), or the queue of unwritten entries fills up, the proxy refuses new requests until the store is
+      back, and a metric shows it.</p>
+    <p><strong>What you add:</strong> the retention period from your own risk assessment, an alert on that metric,
+      synchronised clocks on the nodes, read access limited to those who need it, and safe storage for the signing
+      key: it is a file, and whoever holds it can sign new entries.</p>
+
+    <h2>What the record does not cover</h2>
+    <ul>
+      <li>Incident classification and reporting, the register of contracts with ICT providers, resilience testing
+        and recovery plans. They need other tools and processes.</li>
+      <li>Whether a model's answers are right or fair. Release checks test answers only if you give them
+        prompts with expected answers or name your own checker; without either, the only test of the
+        running model before it takes traffic is a health probe.</li>
+      <li>Models or servers that Amphora does not manage or check.</li>
+      <li>Entries that were still queued when a component crashed: they can be lost, and <code>verify</code> says that
+        the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served after the store
+        has been down for longer than the limit above, or once the queue is full, are counted but not recorded.
+        Requests refused while the queue is full are only counted too.</li>
+      <li>Anything from before you turned the record on: it is off until you set it up.</li>
+    </ul>
+    <p>Amphora is beta software and has not had an independent security review, which belongs in your own risk assessment
+      too. The <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a> are
+      public.</p>
+
+    <h2>Five things to ask for in a review</h2>
+    <ol>
+      <li>The inventory of models that served in the period, and the owner of each.</li>
+      <li>For one release picked at random: the checks it passed, the change ticket and the approver.</li>
+      <li>One release that was refused or rolled back, and what happened next.</li>
+      <li>Refused requests by reason, and how many allowed requests came from callers that were not verified.</li>
+      <li>The output of <code>amphora-audit verify</code>, run by the reviewer and not by the team that runs the
+        cluster.</li>
+    </ol>
+    <p>How the record works and how to set it up: <a href="/guides/ai-model-audit-trail/">an audit trail for AI models
+      on Kubernetes</a>.</p>
+
+    <div class="post-end">
+      <p>Try Amphora without a GPU: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it locally</a>.
+        More guides: <a href="/guides/">all guides</a>. Questions: <a href="mailto:hello@amphora.sh?subject=Amphora%3A%20DORA">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/ai-model-audit-trail/",
       "image": "https://amphora.sh/guides/ai-model-audit-trail/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -130,7 +130,7 @@
     <p class="intro">What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory.</p>
 
     <p>Settings show what should happen. An auditor, a customer or a regulator asks what did happen: which model
-      ran, where, who called it, and who approved each release. Kubernetes alone does not keep that: Events last
+      ran, where, who called it, and which checks each release passed. Kubernetes alone does not keep that: Events last
       about an hour by default, and anyone who can edit them in the namespace can change them. This guide explains
       what an audit trail for AI models needs, and how Amphora's record provides it.</p>
 
@@ -186,11 +186,15 @@ aws s3api create-bucket --bucket &lt;bucket&gt; --object-lock-enabled-for-bucket
       trial, set a short <code>--audit-retention</code> such as <code>24h</code>: locked entries cannot be
       deleted before it ends. Step by step, including the bucket permissions:
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/audit.md">audit record</a>.</p>
+    <p>For banks and insurers: <a href="/guides/dora-self-hosted-ai-models/">DORA and the AI models you host
+      yourself</a>.</p>
 
     <h2>Limits</h2>
     <ul>
       <li>The signing key is a file each component reads (no KMS or HSM). Anyone holding it can sign new segments,
         though not change ones already locked in the bucket.</li>
+      <li>An operator's approval is recorded, but not who gave it: the Kubernetes API server's audit log, if you turn
+        it on, shows which account made the change.</li>
       <li>The proxy records its decision to forward a request, not the model's response or its status code.</li>
       <li>Queued entries are held in memory; a chain that ends without its closing entry (after a crash) may be
         missing its last entries, and verification says so.</li>
