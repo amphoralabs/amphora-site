@@ -196,6 +196,9 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
       <li>Whether a model's answers are right or fair. The release checks compare answers with the ones you expect,
         for the prompts you choose.</li>
       <li>Models or servers that Amphora does not manage or check.</li>
+      <li>Entries that were still queued when a component crashed: they can be lost, and <code>verify</code> says that
+        the chain was not closed. If you choose <code>--audit-fail-open</code>, requests served while the store is
+        down are counted but not recorded.</li>
       <li>Anything from before you turned the record on: it is off until you set it up.</li>
     </ul>
     <p>Amphora is beta software and has not had an independent security review, which belongs in your own risk assessment
