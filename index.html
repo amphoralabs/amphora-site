@@ -271,8 +271,8 @@ turns on remote code</span>
         every check you turn on fails closed. Placement, tenancy and release checks work out of the box. Signature checks, caller identity, the network policies and the record need <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">setting up</a> first.</p>
       <div class="checks">
         <div><span class="tag">Load</span><h3>Only signed models run</h3>
-          <p>Once you add the signers you trust: signed images pinned to their digest; model files checked against an OpenSSF Model Signing signature
-            before the server starts.</p></div>
+          <p>Once you add the signers you trust, images must be signed and pinned to their digest, and the model files a
+            deployment declares are checked against an OpenSSF Model Signing signature before the server starts.</p></div>
         <div><span class="tag">Connect</span><h3>Model pods cannot call out</h3>
           <p>Shipped network policies block outbound traffic from model pods and let only Amphora reach them.</p></div>
         <div><span class="tag">Access</span><h3>Callers reach only their own models</h3>

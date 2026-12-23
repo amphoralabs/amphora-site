@@ -112,7 +112,8 @@
     <p>Running an open model on your own GPUs is easy now. Trusting what runs there is not. Amphora sits between
       your users and your model servers (for example vLLM) and checks five things before a model may serve:</p>
     <ul>
-      <li><strong>Load:</strong> once you configure the signers you trust, the image is signed and pinned to its digest, and the model files carry a valid
+      <li><strong>Load:</strong> once you configure the signers you trust, the image must be signed and pinned to its digest,
+        and the model files a deployment declares must carry a valid
         <a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> signature, from your own
         key, a publisher's certificate such as NVIDIA's for NGC models, or a keyless Sigstore identity. A signed
         folder that holds code a server would run, such as Python files or pickle weights beside safetensors, is
