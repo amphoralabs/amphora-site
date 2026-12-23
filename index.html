@@ -100,7 +100,7 @@
           "name": "How is it different from an admission policy engine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision."
+            "text": "Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, can check the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision."
           }
         },
         {
@@ -148,7 +148,7 @@
           "name": "What happens when Amphora cannot decide?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused."
+            "text": "It says no. A check you have turned on fails closed: with model signing on, a model whose files cannot be checked does not start, and with caller identity on, a request whose caller cannot be verified is refused."
           }
         }
       ]
@@ -412,7 +412,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>How is it different from an admission policy engine?</summary>
-          <p>Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, checks the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision.</p>
+          <p>Admission policies check a spec when it is created. Amphora also verifies model files before the server starts, can check the caller of every request at its proxy, tests a new version before it takes traffic and rolls it back when it fails, and keeps a signed record of every decision.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>
@@ -436,7 +436,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>What happens when Amphora cannot decide?</summary>
-          <p>It says no. Every check fails closed: a model whose files cannot be checked does not start, and a request whose caller cannot be verified is refused.</p>
+          <p>It says no. A check you have turned on fails closed: with model signing on, a model whose files cannot be checked does not start, and with caller identity on, a request whose caller cannot be verified is refused.</p>
         </details>
       </div>
     </div>
