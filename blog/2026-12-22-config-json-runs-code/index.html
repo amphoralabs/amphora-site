@@ -63,7 +63,7 @@
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/",
       "image": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -152,7 +152,7 @@ find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name 
       <a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> signature before the
       model server starts. A signature says who published the files, not that they are safe to run, so the same
       check also looks at what is in the folder. Sign the folder you reviewed:</p>
-    <pre><code>pip install model-signing
+    <pre><code>pip install model-signing certifi pyOpenSSL
 model_signing sign key models/llm --private_key model.key --signature models/llm.sig</code></pre>
     <p>and point the deployment at it:</p>
     <pre><code>apiVersion: amphora.amphora.sh/v1beta1

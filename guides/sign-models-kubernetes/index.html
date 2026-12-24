@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/sign-models-kubernetes/",
       "image": "https://amphora.sh/guides/sign-models-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -141,10 +141,12 @@
 
     <h2>Sign with your own key</h2>
     <p>The simplest setup: an ECDSA key pair, the private key kept secret, the public key given to the cluster.</p>
-    <pre><code>pip install model-signing
+    <pre><code>pip install model-signing certifi pyOpenSSL
 openssl ecparam -name prime256v1 -genkey -noout -out model.key     <span class="c"># keep model.key secret</span>
 openssl ec -in model.key -pubout -out model.pub
 model_signing sign key models/llm --private_key model.key --signature models/llm.sig</code></pre>
+    <p>For a model from Hugging Face, step by step: <a href="/blog/2026-12-24-sign-hugging-face-model/">How to sign a Hugging Face model and
+      check it before it loads</a>.</p>
     <p>Sign only what the server needs to load. Delete pickle copies of the weights (<code>.bin</code>,
       <code>.pt</code>, <code>.pth</code>, <code>.ckpt</code>) if safetensors are there, and do not ship Python
       files unless the model really needs its own code (see

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to sign a Hugging Face model and check it before it loads · Amphora</title>
+  <meta name="description" content="Sign a Hugging Face model with OpenSSF Model Signing, step by step, and verify it in a Kubernetes init container, so a changed file stops the server from starting." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/">
+  <meta property="og:title" content="How to sign a Hugging Face model and check it before it loads">
+  <meta property="og:description" content="Sign a Hugging Face model with OpenSSF Model Signing, step by step, and verify it in a Kubernetes init container, so a changed file stops the server from starting.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to sign a Hugging Face model and check it before it loads">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-24">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/#post",
+      "headline": "How to sign a Hugging Face model and check it before it loads",
+      "description": "Sign a Hugging Face model with OpenSSF Model Signing, step by step, and verify it in a Kubernetes init container, so a changed file stops the server from starting.",
+      "url": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/",
+      "image": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/card.png",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-24-sign-hugging-face-model">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-24">24 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>How to sign a Hugging Face model and check it before it loads</h1>
+    <p class="intro">Download the model at a fixed commit, compare it with the Hub's checksums, delete the download
+      cache, and sign the folder with OpenSSF Model Signing. Then verify that signature in an init container, so the
+      model server does not start if a file was changed, added or removed. This post does all of it with
+      <code>Qwen/Qwen2.5-0.5B-Instruct</code>.</p>
+
+    <h2>Why sign a model you did not make</h2>
+    <p>Your signature on someone else's model does not say who made it. It says: these are the exact files we
+      reviewed and agreed to run. Between that review and a running server, the files get copied to a bucket, a
+      volume or another cluster, and anyone who can write there can change them. The signature lets the server's side
+      notice.</p>
+
+    <h2>Step 1: download a fixed commit</h2>
+    <p>A model name points at the <code>main</code> branch, which its owner can change at any time. Look up the
+      commit and download that one:</p>
+    <pre><code>pip install huggingface_hub
+curl -s https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct | jq -r .sha
+
+REV=7ae557604adf67be50417f59c2c2f167def9a775
+hf download Qwen/Qwen2.5-0.5B-Instruct --revision $REV --local-dir models/qwen</code></pre>
+    <p>Then compare the files with the checksums the Hub lists for that commit:</p>
+    <pre><code>hf cache verify Qwen/Qwen2.5-0.5B-Instruct --revision $REV --local-dir models/qwen \
+  --fail-on-missing-files --fail-on-extra-files</code></pre>
+    <p>This finds a broken download or a local change. It does not tell you whether the publisher's files are
+      safe. Without the two <code>--fail-on</code> flags, missing and extra files are only a warning.</p>
+
+    <h2>Step 2: keep only what the server loads</h2>
+    <p>First delete the folder <code>hf download</code> leaves behind:</p>
+    <pre><code>rm -r models/qwen/.cache</code></pre>
+    <p>This one is easy to miss. With <code>--local-dir</code>, the tool keeps its bookkeeping in
+      <code>.cache/huggingface</code> inside the model folder, and the signing tool signs those files too. When we
+      left the folder in, signed, and deleted it afterwards, verification failed with a list of missing
+      <code>.cache</code> files, although the model itself was unchanged.</p>
+    <p>Then look for files that can run code: Python files, pickle-format weights, and configuration that names
+      Python to import (<a href="/blog/2026-12-22-config-json-runs-code/">why that matters</a>):</p>
+    <pre><code>find models/qwen -name '*.py' -o -name '*.pyc' -o -name '*.bin' -o -name '*.pt' \
+  -o -name '*.pth' -o -name '*.pkl' -o -name '*.pickle' -o -name '*.ckpt'
+grep -l '"auto_map"' models/qwen/*.json</code></pre>
+    <p>For this model both print nothing. Older repositories often carry the same weights in several formats. If
+      safetensors are there, skip the rest when you download, and repeat <code>--exclude</code> for each pattern:
+      in <code>--exclude "*.bin" "*.h5"</code>, the second pattern is read as a file to download.</p>
+    <pre><code>hf download openai-community/gpt2 --local-dir models/gpt2 --dry-run \
+  --exclude "*.bin" --exclude "*.h5" --exclude "*.msgpack" \
+  --exclude "*.ot" --exclude "*.tflite" --exclude "onnx/*"   <span class="c"># lists the files, downloads nothing</span></code></pre>
+    <p>If you exclude files, leave <code>--fail-on-missing-files</code> out of step 1.</p>
+
+    <h2>Step 3: sign it</h2>
+    <pre><code>pip install model-signing certifi pyOpenSSL
+openssl ecparam -name prime256v1 -genkey -noout -out model.key   <span class="c"># keep this one secret</span>
+openssl ec -in model.key -pubout -out model.pub
+model_signing sign key models/qwen --private_key model.key --signature models/qwen.sig</code></pre>
+    <p>The two extra packages are there because <code>model-signing</code> 1.1.1, the latest release today, needs
+      them but does not install them. Without them, a clean install stops with <code>No module named
+      'certifi'</code> (<a href="https://github.com/sigstore/model-transparency/issues/742">known issue</a>).</p>
+    <p>The signature file holds a SHA-256 hash of each file in the folder (git files aside) and your signature over that list. Keep it next to the
+      folder, not inside it, and keep the private key away from both and from the cluster. To sign without a
+      long-lived key, for example from a CI workflow, see our
+      <a href="/guides/sign-models-kubernetes/">guide to signing models</a>.</p>
+
+    <h2>Step 4: check that it catches changes</h2>
+    <pre><code>model_signing verify key models/qwen --public_key model.pub --signature models/qwen.sig</code></pre>
+    <p>We ran this on the signed folder and on altered copies of it:</p>
+    <ul>
+      <li><strong>Untouched:</strong> <code>Verification succeeded</code>.</li>
+      <li><strong>One word changed in <code>config.json</code>:</strong> <code>Hash mismatch for
+        'config.json'</code>.</li>
+      <li><strong>A Python file added:</strong> <code>Extra files found in model 'added': modeling_x.py</code>.</li>
+      <li><strong><code>LICENSE</code> deleted:</strong> <code>Missing files in model 'removed': LICENSE</code>.</li>
+      <li><strong>Another public key:</strong> <code>Key mismatch</code>.</li>
+    </ul>
+    <p>Do not use <code>--ignore_unsigned_files</code> for this check: with it, the folder with the added Python
+      file passed. The tool also skips <code>.git</code>, <code>.gitignore</code>, <code>.gitattributes</code> and
+      <code>.github</code> by default, so changes to those go unnoticed.</p>
+
+    <h2>Step 5: check it before the server starts</h2>
+    <p>A check you run by hand protects only that moment. On Kubernetes, put it in an init container: the server's
+      container starts only after it succeeds. This example uses Amphora's verifier image, which works on its own,
+      without the rest of Amphora. Give the namespace the public key:</p>
+    <pre><code>kubectl create configmap model-signer -n team-a --from-file=model.pub</code></pre>
+    <p>and add this to the pod template of your model server. The volume <code>model-store</code> holds
+      <code>models/qwen</code> and <code>models/qwen.sig</code>:</p>
+    <pre><code>initContainers:
+- name: verify-model
+  image: ghcr.io/amphoralabs/amphora-modelverify:v0.1.0-beta.1@sha256:953a4f00fa9012f3ba2c30f9ae333d23b9cef06b9ad582710ddaf0b3270388d6
+  args:
+  - -model-dir=/store/models/qwen
+  - -signature=/store/models/qwen.sig
+  - -public-key=/keys/model.pub
+  volumeMounts:
+  - {name: models, mountPath: /store, readOnly: true}
+  - {name: signer, mountPath: /keys, readOnly: true}
+containers:
+- name: server     <span class="c"># your model server, loading /models</span>
+  volumeMounts:
+  - {name: models, mountPath: /models, subPath: models/qwen, readOnly: true}
+volumes:
+- {name: models, persistentVolumeClaim: {claimName: model-store}}
+- {name: signer, configMap: {name: model-signer}}</code></pre>
+    <p>The server has to load <code>/models</code>, not a model name, or it downloads files nobody checked. We ran
+      this on a local kind cluster, with a small stand-in container instead of a model server. With the signed
+      folder, the pod started. With the changed and the added file, the pod showed <code>Init:Error</code> and the server never started.
+      <code>kubectl logs deploy/&lt;name&gt; -c verify-model</code> said why (shortened):</p>
+    <pre><code>"result":"refused", "error":"model files do not match the signature: 1 changed (config.json)"
+"result":"refused", "error":"model files do not match the signature: 1 unsigned (modeling_x.py)"</code></pre>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>Changes after the check.</strong> It runs when the pod starts. Someone who can write to the
+        volume can still change files later, so give write access only to the job that publishes models.</li>
+      <li><strong>Anyone who can edit the Deployment</strong> can remove the init container or replace the public
+        key.</li>
+      <li><strong>Whether the model is safe.</strong> A signature proves the files are the ones you signed, not
+        that they behave well. That is still your review and your tests.</li>
+    </ul>
+
+    <h2>How Amphora does this</h2>
+    <p>Amphora closes part of the second gap. The cluster operator sets the trusted signer once, and Amphora adds
+      the check itself to every deployment that declares its model files. It also refuses remote-code settings
+      and object storage addresses in such a deployment. For servers Amphora does not run, such as a vLLM
+      Deployment, its
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md#pod-gate-for-model-servers-amphora-does-not-run-opt-in">pod gate</a>
+      does the same in namespaces you label, and can require every pod there to declare its files. This has to be set
+      up first (<a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a>).
+      Amphora is in beta and has not had an independent security review; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Next: <a href="/guides/sign-models-kubernetes/">signing with NVIDIA NGC certificates or keyless
+        Sigstore</a>. Try Amphora without a GPU:
+        <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it locally</a>.
+        Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
