@@ -50,6 +50,20 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "How to stop a model server from calling the internet",
+          "url": "https://amphora.sh/blog/2026-12-25-block-model-server-egress/",
+          "datePublished": "2026-12-25",
+          "author": {
+            "@type": "Person",
+            "@id": "https://amphora.sh/#ramin-fazli",
+            "name": "Ramin Fazli",
+            "worksFor": {
+              "@id": "https://amphora.sh/#org"
+            }
+          }
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "How to sign a Hugging Face model and check it before it loads",
           "url": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/",
           "datePublished": "2026-12-24",
@@ -142,6 +156,11 @@
     <p class="intro">Releases, guides and how Amphora stops what shouldn't serve. <a href="/blog/feed.xml">Feed</a></p>
 
     <ul class="posts">
+      <li>
+        <time datetime="2026-12-25">25 December 2026</time>
+        <a href="/blog/2026-12-25-block-model-server-egress/">How to stop a model server from calling the internet</a>
+        <p>Block outbound connections from vLLM and other model servers on Kubernetes with one NetworkPolicy, still load your models, and test that the block works.</p>
+      </li>
       <li>
         <time datetime="2026-12-24">24 December 2026</time>
         <a href="/blog/2026-12-24-sign-hugging-face-model/">How to sign a Hugging Face model and check it before it loads</a>

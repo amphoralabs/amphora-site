@@ -35,6 +35,7 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 
 ## Blog
 
+- [How to stop a model server from calling the internet](https://amphora.sh/blog/2026-12-25-block-model-server-egress/): block a model server's outbound connections with a NetworkPolicy, download models in a separate job, test the block, allow one destination
 - [How to sign a Hugging Face model and check it before it loads](https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/): download a fixed commit, sign it with OpenSSF Model Signing, test that changes are caught, verify in a Kubernetes init container
 - [Is your AI model server exposed? How to check and close it](https://amphora.sh/blog/2026-12-23-exposed-model-server/): find vLLM, SGLang and Ollama servers anyone can reach on Kubernetes, why `--api-key` is not enough for vLLM, and how to close them
 - [When config.json runs code](https://amphora.sh/blog/2026-12-22-config-json-runs-code/): how `trust_remote_code` makes a model folder run Python, and how Amphora refuses it

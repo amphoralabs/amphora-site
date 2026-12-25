@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/secure-vllm-kubernetes/",
       "image": "https://amphora.sh/guides/secure-vllm-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-25",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -158,7 +158,8 @@ cosign sign --key cosign.key registry.example/vllm-openai@sha256:&lt;digest&gt;<
       compromised image or model from sending data out or fetching more code. Amphora ships two NetworkPolicies to
       apply in each tenant namespace: one blocks every outbound connection from model pods, DNS included; the
       other lets only Amphora's namespace connect in, so nobody can skip the proxy by calling a pod's IP. They work
-      only with a network plugin that enforces NetworkPolicy.</p>
+      only with a network plugin that enforces NetworkPolicy
+      (<a href="/blog/2026-12-25-block-model-server-egress/">how to test that</a>).</p>
     <pre><code>kubectl apply -n team-a -f config/networkpolicy/model-pod-egress.yaml
 kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></pre>
 

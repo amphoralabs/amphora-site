@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to stop a model server from calling the internet · Amphora</title>
+  <meta name="description" content="Block outbound connections from vLLM and other model servers on Kubernetes with one NetworkPolicy, still load your models, and test that the block works." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-25-block-model-server-egress/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-25-block-model-server-egress/">
+  <meta property="og:title" content="How to stop a model server from calling the internet">
+  <meta property="og:description" content="Block outbound connections from vLLM and other model servers on Kubernetes with one NetworkPolicy, still load your models, and test that the block works.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-25-block-model-server-egress/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to stop a model server from calling the internet">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-25">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-25-block-model-server-egress/#post",
+      "headline": "How to stop a model server from calling the internet",
+      "description": "Block outbound connections from vLLM and other model servers on Kubernetes with one NetworkPolicy, still load your models, and test that the block works.",
+      "url": "https://amphora.sh/blog/2026-12-25-block-model-server-egress/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-25-block-model-server-egress/",
+      "image": "https://amphora.sh/blog/2026-12-25-block-model-server-egress/card.png",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-25-block-model-server-egress">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>How to stop a model server from calling the internet</h1>
+    <p class="intro">Put the model files on a volume, then apply a Kubernetes NetworkPolicy that selects the server's
+      pods and allows no outbound connections. The server still answers requests, because replies to incoming
+      connections are allowed. Then test from inside the pod, because a policy does nothing if your network plugin
+      does not enforce it.</p>
+
+    <h2>Why block a model server's outbound connections?</h2>
+    <p>By default, a Kubernetes pod
+      <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">may connect to
+      anything</a>. A model server sees prompts and answers, and runs an image and often model files that someone
+      else made. Once its files are on a volume, it rarely needs to call out. If it can, three things
+      can go wrong:</p>
+    <ul>
+      <li><strong>Data leaves.</strong> A tampered image or a model that
+        <a href="/blog/2026-12-22-config-json-runs-code/">runs its own code</a> can send prompts to any address, or
+        download more code.</li>
+      <li><strong>A user makes the server fetch a URL.</strong> Models that take images or audio can accept a link to them.
+        vLLM's <a href="https://docs.vllm.ai/en/latest/usage/security.html">security guide</a> warns that,
+        without a list of allowed domains, a user can point the server at internal services or at the cloud metadata address
+        <code>169.254.169.254</code>.</li>
+      <li><strong>It loads something you did not review.</strong> A server started with a model name instead of a
+        folder can download the files from the Hugging Face Hub when it starts.</li>
+    </ul>
+    <p>There is ordinary traffic too: vLLM
+      <a href="https://docs.vllm.ai/en/latest/usage/usage_stats.html">sends anonymous usage data by default</a>.
+      You can turn that off, as shown below.</p>
+
+    <h2>Step 1: see what the server can reach today</h2>
+    <p>This opens a connection to three addresses from inside the server's own container: a website by name, an
+      address on the internet by number, and the cluster's own API. It needs only Python in the image. Change <code>team-a</code> and
+      <code>deploy/vllm</code> to yours, and save it as <code>check.sh</code>:</p>
+    <pre><code>kubectl exec -i -n team-a deploy/vllm -- python3 - &lt;&lt;'PY'
+import socket
+for host, port in [("huggingface.co", 443), ("1.1.1.1", 443), ("kubernetes.default.svc", 443)]:
+    try:
+        socket.create_connection((host, port), timeout=5).close()
+        print("OPEN   ", host, port)
+    except OSError as e:
+        print("blocked", host, port, "-", e)
+PY</code></pre>
+    <p>On our test cluster, before any policy:</p>
+    <pre><code>OPEN    huggingface.co 443
+OPEN    1.1.1.1 443
+OPEN    kubernetes.default.svc 443</code></pre>
+
+    <h2>Step 2: get the model files without opening the server</h2>
+    <p>Let a separate job download the model, so that the server never needs the internet. The job has another label,
+      so the policy in step 3 does not apply to it:</p>
+    <pre><code>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: models, namespace: team-a}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: fetch-model, namespace: team-a}
+spec:
+  template:
+    metadata:
+      labels: {app: fetch-model}      <span class="c"># not "app: vllm", so the policy does not select it</span>
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: fetch
+        image: python:3.13-slim
+        command: [sh, -c]
+        args:
+        - pip install -q huggingface_hub &amp;&amp;
+          hf download Qwen/Qwen2.5-0.5B-Instruct
+          --revision 7ae557604adf67be50417f59c2c2f167def9a775
+          --local-dir /models/qwen
+        volumeMounts: [{name: models, mountPath: /models}]
+      volumes:
+      - name: models
+        persistentVolumeClaim: {claimName: models}</code></pre>
+    <p>Then mount the volume read-only in the server, and start it with the folder, not the model name. For vLLM,
+      add this to the container and to the pod:</p>
+    <pre><code><span class="c"># in the container</span>
+args: ["--model", "/models/qwen"]
+env:
+- {name: HF_HUB_OFFLINE, value: "1"}        <span class="c"># no calls to the Hugging Face Hub</span>
+- {name: VLLM_NO_USAGE_STATS, value: "1"}   <span class="c"># no usage data</span>
+volumeMounts:
+- {name: models, mountPath: /models, readOnly: true}
+
+<span class="c"># in the pod</span>
+volumes:
+- name: models
+  persistentVolumeClaim: {claimName: models}</code></pre>
+    <p>The two variables are not the protection: code in the pod can ignore them. They stop the server from trying connections
+      that will fail. A <code>ReadWriteOnce</code> volume can be used from one node at a time, so for servers on
+      several nodes use a storage class that supports <code>ReadOnlyMany</code> or <code>ReadWriteMany</code>.</p>
+    <p>The job can reach the internet, so download a fixed commit, as above, and
+      <a href="/blog/2026-12-24-sign-hugging-face-model/">sign the files you reviewed</a>.</p>
+
+    <h2>Step 3: block everything outbound</h2>
+    <pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vllm-no-outbound
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels: {app: vllm}
+  policyTypes: [Egress]
+  egress: []</code></pre>
+    <p>An empty <code>egress</code> list means that nothing is allowed, DNS included. That is on purpose: DNS lookups can
+      carry data out too. Requests to the server still work, because
+      Kubernetes allows the replies to connections that were let in.</p>
+    <p>Check that the label matches your pods. A policy that selects no pod gives no error:</p>
+    <pre><code>kubectl get pods -n team-a -l app=vllm</code></pre>
+    <p>Connections that were already open may survive, depending on the network plugin. Restart the
+      server once the policy is in place:</p>
+    <pre><code>kubectl rollout restart -n team-a deploy/vllm</code></pre>
+
+    <h2>Step 4: test it again</h2>
+    <p>Run the script from step 1 again. On our test cluster, all three were now blocked:</p>
+    <pre><code>blocked huggingface.co 443 - [Errno -3] Temporary failure in name resolution
+blocked 1.1.1.1 443 - timed out
+blocked kubernetes.default.svc 443 - [Errno -3] Temporary failure in name resolution</code></pre>
+    <p>The second line matters most. The other two failed because the name could not be looked up, which alone does not
+      prove that connections are blocked. If you still see <code>OPEN</code>, either the label does not match, another policy allows
+      it, or your network plugin does not enforce NetworkPolicy.</p>
+    <p>A pod in another namespace still got <code>200</code> from the server, and its readiness probe kept passing. We ran
+      this on a local kind cluster, with the real download job and a small Python web server standing in for vLLM,
+      so we have not shown vLLM itself loading the model this way here.</p>
+
+    <h2>What if the server must reach one thing?</h2>
+    <p>Add a second policy that allows only that. Policies add up, so the first one stays as it is. This one allows
+      a file store in the namespace <code>model-store</code> on port 9000, and DNS so that its name can be found:</p>
+    <pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vllm-to-model-store
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels: {app: vllm}
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: model-store}
+    ports:
+    - {port: 9000, protocol: TCP}
+  - to:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: kube-system}
+      podSelector:
+        matchLabels: {k8s-app: kube-dns}
+    ports:
+    - {port: 53, protocol: UDP}
+    - {port: 53, protocol: TCP}</code></pre>
+    <p>With both policies, our server reached the store, and the three addresses from step 1 stayed blocked. Three things to know:</p>
+    <ul>
+      <li><strong>Allowing DNS opens a small way out.</strong> A program can hide data in the names it looks up, and the cluster's
+        DNS server usually passes them on. If you can, use the store's IP address and leave DNS out.</li>
+      <li><strong>You cannot allow a domain name.</strong> A standard NetworkPolicy knows pods, namespaces and IP
+        ranges, not <code>huggingface.co</code>. For that you need an outbound proxy or a network plugin with its own
+        policy type for names.</li>
+      <li><strong>The policy applies to the whole pod.</strong> If a sidecar sends logs or traces out, allow its
+        destination too, or let the collector fetch from the pod.</li>
+    </ul>
+
+    <h2>What this does not stop</h2>
+    <ul>
+      <li>Traffic between a pod and the node it runs on is always allowed.</li>
+      <li>For pods with <code>hostNetwork: true</code>, the result depends on the network plugin, and most ignore
+        the policy. Do not use it for model servers.</li>
+      <li>A harmful model can still put something in its answers. The policy only closes the network.</li>
+      <li>Anyone who can edit policies or pod labels in the namespace can undo it.</li>
+    </ul>
+    <p>If your model takes media links, a full block also stops the server from fetching them. Have clients send the
+      file itself in the request, or allow what you need and set <code>--allowed-media-domains</code> and
+      <code>VLLM_MEDIA_URL_ALLOW_REDIRECTS=0</code> in vLLM.</p>
+
+    <h2>How Amphora does this</h2>
+    <p>The <a href="https://github.com/amphoralabs/amphora">Amphora repository</a> has this policy ready for the model
+      pods it runs, DNS included. It also covers the idle pods Amphora keeps ready, so a pod is already closed
+      before a model is put in it. From a clone of the repository:</p>
+    <pre><code>kubectl apply -n team-a -f config/networkpolicy/model-pod-egress.yaml</code></pre>
+    <p>Amphora can also check the signatures of the image and the model files before the server starts
+      (<a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">once you set that up</a>). The policy
+      then limits what a server can do after it has started.</p>
+    <p>What it does not do: Amphora does not apply the policy for you, and does not check that your network plugin
+      enforces it, so run the test above. Amphora is in beta and has not had an independent security review; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Next: close the other direction with
+        <a href="/blog/2026-12-23-exposed-model-server/">Is your AI model server exposed?</a>, or see the whole
+        <a href="/guides/secure-vllm-kubernetes/">vLLM checklist</a>. Try Amphora without a GPU:
+        <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it locally</a>.
+        Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/impressum/">Impressum</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
