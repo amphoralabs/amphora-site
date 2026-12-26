@@ -4,11 +4,12 @@
   <url><loc>https://amphora.sh/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2026-12-26-test-new-model-version/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-25-block-model-server-egress/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-23-exposed-model-server/</loc><lastmod>2026-12-23</lastmod></url>
