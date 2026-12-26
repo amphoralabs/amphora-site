@@ -125,8 +125,8 @@ new version:      Hallo
 
     <h2>Step 1: write questions with answers you can check</h2>
     <p>Take them from what your users really ask, and ask for short answers, so that a script can judge them. Each
-      <code>expect</code> is a pattern (a regular expression) that the answer must match. Save this as
-      <code>questions.json</code>:</p>
+      <code>expect</code> is a pattern (a regular expression) that the answer must match. Here are four of
+      ours. Save them as <code>questions.json</code>, and add your own:</p>
     <pre><code>[
   {"prompt": "What is 17 + 25? Reply with the number only.",
    "expect": "^42\\.?$"},
@@ -171,7 +171,7 @@ python3 check.py http://localhost:8001 assistant questions.json</code></pre>
     <p>Do not change the running Deployment. Create a second one with its own label and its own Service, so that you can
       reach the new version while no user does. This example
       assumes that the current version runs as <code>assistant-v1</code>, with the labels <code>app: assistant</code> and
-      <code>version: v1</code>:</p>
+      <code>version: v1</code>, and that every Service your users call selects both labels:</p>
     <pre><code>apiVersion: apps/v1
 kind: Deployment
 metadata: {name: assistant-v2, namespace: models}
@@ -195,9 +195,10 @@ metadata: {name: assistant-v2, namespace: models}
 spec:
   selector: {app: assistant, version: v2}
   ports: [{port: 8000}]</code></pre>
-    <p>If yours has no version label, do not try to add one to its selector: Kubernetes does not allow that change. Give the new
-      pods another <code>app</code> label instead, such as <code>app: assistant-v2</code>, in the new Deployment and Service, so
-      that your current Service does not pick them up. Then use your own Service's name where we write
+    <p><strong>Check your current Service first.</strong> If it selects only <code>app: assistant</code>, it would send users to
+      the new pods too, before you have tested them. In that case, or if your pods have no version label, give the new pods
+      another <code>app</code> label, such as <code>app: assistant-v2</code>, in the new Deployment and Service. Do not try to
+      change the selector of the running Deployment: Kubernetes does not allow it. Then use your own Service's name where we write
       <code>assistant-v1</code>. Both versions run at once, so you need room on a GPU for both.</p>
 
     <h2>Step 4: ask the new version the same questions</h2>
