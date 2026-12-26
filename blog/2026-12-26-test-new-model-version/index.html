@@ -169,8 +169,9 @@ python3 check.py http://localhost:8001 assistant questions.json</code></pre>
 
     <h2>Step 3: start the new version beside the old one</h2>
     <p>Do not change the running Deployment. Create a second one with its own label and its own Service, so that you can
-      reach the new version while no user does. Your existing Deployment and Service need a
-      <code>version: v1</code> label and selector in the same way:</p>
+      reach the new version while no user does. This example
+      assumes that the current version runs as <code>assistant-v1</code>, with the labels <code>app: assistant</code> and
+      <code>version: v1</code>:</p>
     <pre><code>apiVersion: apps/v1
 kind: Deployment
 metadata: {name: assistant-v2, namespace: models}
@@ -194,8 +195,10 @@ metadata: {name: assistant-v2, namespace: models}
 spec:
   selector: {app: assistant, version: v2}
   ports: [{port: 8000}]</code></pre>
-    <p>A Deployment's selector cannot be changed later. If yours has no version label, leave it alone, and make sure that its
-      Service does not also match the new pods. Both versions run at once, so you need room on a GPU for both.</p>
+    <p>If yours has no version label, do not try to add one to its selector: Kubernetes does not allow that change. Give the new
+      pods another <code>app</code> label instead, such as <code>app: assistant-v2</code>, in the new Deployment and Service, so
+      that your current Service does not pick them up. Then use your own Service's name where we write
+      <code>assistant-v1</code>. Both versions run at once, so you need room on a GPU for both.</p>
 
     <h2>Step 4: ask the new version the same questions</h2>
     <pre><code>kubectl port-forward -n models svc/assistant-v2 8002:8000   <span class="c"># in a second terminal</span>
@@ -270,7 +273,7 @@ done | sort | uniq -c</code></pre>
     </ul>
 
     <h2>How Amphora does this</h2>
-    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> runs these steps for you on Kubernetes. You put the questions and
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> can do the test before release and the gradual switch for you on Kubernetes. You put the questions and
       answers in a ConfigMap, and say how traffic should move:</p>
     <pre><code>  evalGate:
     enabled: true
@@ -288,8 +291,8 @@ done | sort | uniq -c</code></pre>
 
 Released=False (ReleasePaused): the new version failed 3 times in a row;
   set amphora.amphora.sh/approve-promotion=true to retry</code></pre>
-    <p>The same limits apply. The questions are yours to write, and the rollout counts failed requests, not wrong
-      answers. The questions go to the plain completions API (<code>/v1/completions</code>), so a chat model's
+    <p>The same limits apply. The questions are yours to write and to try on the current version first, and the rollout counts failed requests, not wrong
+      answers. Once the new version takes all traffic, Amphora removes the old one, so going back after that is a new release. The questions go to the plain completions API (<code>/v1/completions</code>), so a chat model's
       prompt must include its chat format. For tests that need more than a fixed answer, you can
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">connect your own test service</a>.
       Amphora is in beta and has not had an independent security review; see the
