@@ -294,7 +294,8 @@ Released=False (ReleasePaused): the new version failed 3 times in a row;
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">connect your own test service</a>.
       Amphora is in beta and has not had an independent security review; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
-    <p>We ran everything in this post on a local kind cluster, with llama.cpp on a CPU. We did not run it with vLLM or on a GPU.</p>
+    <p>We ran everything in this post on a local kind cluster, with llama.cpp on a CPU. We did not run it with vLLM or on a GPU,
+      and the failed release never got as far as Amphora's <code>rollout</code> steps, so this run did not test them.</p>
 
     <div class="post-end">
       <p>Next: see the whole <a href="/guides/secure-vllm-kubernetes/">vLLM checklist</a>, or
