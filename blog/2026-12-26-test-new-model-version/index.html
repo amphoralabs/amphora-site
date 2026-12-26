@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to test a new model version before users get it · Amphora</title>
+  <meta name="description" content="Test a new LLM version on Kubernetes before users see it: ask both versions the same questions, send it 10% of requests, and go back with one command." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-26-test-new-model-version/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-26-test-new-model-version/">
+  <meta property="og:title" content="How to test a new model version before users get it">
+  <meta property="og:description" content="Test a new LLM version on Kubernetes before users see it: ask both versions the same questions, send it 10% of requests, and go back with one command.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-26-test-new-model-version/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to test a new model version before users get it">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-26">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-26-test-new-model-version/#post",
+      "headline": "How to test a new model version before users get it",
+      "description": "Test a new LLM version on Kubernetes before users see it: ask both versions the same questions, send it 10% of requests, and go back with one command.",
+      "url": "https://amphora.sh/blog/2026-12-26-test-new-model-version/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-26-test-new-model-version/",
+      "image": "https://amphora.sh/blog/2026-12-26-test-new-model-version/card.png",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-26-test-new-model-version">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-26">26 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>How to test a new model version before users get it</h1>
+    <p class="intro">Write down questions your current version answers correctly. Start the new version beside it,
+      ask it the same questions, and stop if one answer is now wrong. Then send it a small share of real requests, watch for
+      errors, and keep the old version running until you are sure, so that going back is one command.</p>
+
+    <h2>Why is "it started fine" not enough?</h2>
+    <p>Kubernetes checks that a server is up, not that its answers are right. By default, a Deployment moves traffic to
+      a new pod as soon as the pod reports that it is ready. A new model, a more compressed file or a new
+      server version can pass that check and still answer worse.</p>
+    <p>We tried it with a common change: the same model in a smaller file. The model was
+      <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">Qwen2.5-0.5B-Instruct</a>, the current version
+      in the <code>q8_0</code> format (676 MB) and the new one in <code>q2_k</code> (415 MB). Both started, and
+      both reported <code>{"status":"ok"}</code>. Then we asked both to translate "Good morning" to German and
+      reply with the translation only:</p>
+    <pre><code>current version:  Guten Morgen
+new version:      Hallo
+                  Guten Morgen</code></pre>
+    <p>A person would hardly notice. A program that puts the answer straight into an email would now send the wrong text.</p>
+
+    <h2>Step 1: write questions with answers you can check</h2>
+    <p>Take them from what your users really ask, and ask for short answers, so that a script can judge them. Each
+      <code>expect</code> is a pattern (a regular expression) that the answer must match. Here are four of
+      ours. Save them as <code>questions.json</code>, and add your own:</p>
+    <pre><code>[
+  {"prompt": "What is 17 + 25? Reply with the number only.",
+   "expect": "^42\\.?$"},
+  {"prompt": "Which department should handle this message, billing or technical? Reply with one word. Message: I was charged twice this month.",
+   "expect": "^billing\\.?$"},
+  {"prompt": "Copy the order number from this text and reply with nothing else. Text: Hello, my order A-48213 has not arrived.",
+   "expect": "^A-48213\\.?$"},
+  {"prompt": "Translate to German. Reply with the translation only: Good morning",
+   "expect": "^guten morgen[.!]?$"}
+]</code></pre>
+    <p>This script asks every question and fails if one answer is wrong. It needs only Python, and works with
+      servers that offer the OpenAI-style chat API, such as vLLM and llama.cpp. Save it as <code>check.py</code>:</p>
+    <pre><code>import json, re, sys, urllib.request
+
+url, model, questions = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
+failed = 0
+for q in questions:
+    body = {"model": model, "temperature": 0, "max_tokens": 50,
+            "messages": [{"role": "user", "content": q["prompt"]}]}
+    req = urllib.request.Request(url + "/v1/chat/completions", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            answer = json.load(r)["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        answer = f"no answer: {e}"
+    ok = re.search(q["expect"], answer, re.IGNORECASE) is not None
+    failed += not ok
+    print("ok  " if ok else "FAIL", q["prompt"][:50], "-&gt;", repr(answer[:60]))
+print(f"{len(questions) - failed} of {len(questions)} passed")
+sys.exit(1 if failed or not questions else 0)</code></pre>
+
+    <h2>Step 2: run them against the current version first</h2>
+    <pre><code>kubectl port-forward -n models svc/assistant-v1 8001:8000   <span class="c"># in a second terminal</span>
+python3 check.py http://localhost:8001 assistant questions.json</code></pre>
+    <p><code>assistant</code> is the model name your server uses. This run shows whether the questions are any good. We wrote
+      12, and the current version failed two of them: it sent a crash report to billing, and it answered with a
+      whole sentence when asked for only a date. A question the current version already fails cannot show you that
+      the new one is worse, so we took both out and kept 10.</p>
+
+    <h2>Step 3: start the new version beside the old one</h2>
+    <p>Do not change the running Deployment. Create a second one with its own label and its own Service, so that you can
+      reach the new version while no user does. This example
+      assumes that the current version runs as <code>assistant-v1</code>, with the labels <code>app: assistant</code> and
+      <code>version: v1</code>, and that every Service your users call selects both labels:</p>
+    <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata: {name: assistant-v2, namespace: models}
+spec:
+  selector:
+    matchLabels: {app: assistant, version: v2}
+  template:
+    metadata:
+      labels: {app: assistant, version: v2}
+    spec:
+      containers:
+      - name: server
+        image: registry.example/model-server@sha256:&lt;digest&gt;
+        args: ["..."]                     <span class="c"># the new model, or the new settings</span>
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: assistant-v2, namespace: models}
+spec:
+  selector: {app: assistant, version: v2}
+  ports: [{port: 8000}]</code></pre>
+    <p><strong>Check your current Service first.</strong> If it selects only <code>app: assistant</code>, it would send users to
+      the new pods too, before you have tested them. In that case, or if your pods have no version label, give the new pods
+      another <code>app</code> label, such as <code>app: assistant-v2</code>, in the new Deployment and Service. Do not try to
+      change the selector of the running Deployment: Kubernetes does not allow it. Then use your own Service's name where we write
+      <code>assistant-v1</code>. Both versions run at once, so you need room on a GPU for both.</p>
+
+    <h2>Step 4: ask the new version the same questions</h2>
+    <pre><code>kubectl port-forward -n models svc/assistant-v2 8002:8000   <span class="c"># in a second terminal</span>
+python3 check.py http://localhost:8002 assistant questions.json</code></pre>
+    <p>Our 10 questions passed on the current version. On the smaller file, the script ended with:</p>
+    <pre><code>FAIL Translate to German. Reply with the translation on -&gt; 'Hallo\nGuten Morgen'
+ok   What is the opposite of hot? Reply with one word. -&gt; 'Cold'
+ok   How many days are in a week? Reply with the number -&gt; '7'
+9 of 10 passed</code></pre>
+    <p>The script then exits with an error code, so a pipeline can stop the release there. Whether one wrong answer
+      matters is your decision, but now you make it before users see it.</p>
+
+    <h2>Step 5: give it a small share of real requests</h2>
+    <p>Your questions cannot cover everything people ask. If the new version passes, let it answer a few real
+      requests. With a gateway that supports the Kubernetes
+      <a href="https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/">Gateway API</a>, the weights set the share.
+      <code>models</code> is the name of our gateway:</p>
+    <pre><code>apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: assistant, namespace: models}
+spec:
+  parentRefs: [{name: models}]
+  rules:
+  - backendRefs:
+    - name: assistant-v1
+      port: 8000
+      weight: 90
+      filters:
+      - type: ResponseHeaderModifier
+        responseHeaderModifier: {set: [{name: x-model-version, value: v1}]}
+    - name: assistant-v2
+      port: 8000
+      weight: 10
+      filters:
+      - type: ResponseHeaderModifier
+        responseHeaderModifier: {set: [{name: x-model-version, value: v2}]}</code></pre>
+    <p>The filters add a header that says which version answered. Not every gateway supports them in this place; the
+      weights work without them. To see the share, send 200 requests and count, with <code>GATEWAY</code> set to your
+      gateway's address:</p>
+    <pre><code>for i in $(seq 200); do
+  curl -s -o /dev/null -w '%header{x-model-version} %{http_code}\n' "$GATEWAY/v1/chat/completions" \
+    -H 'Content-Type: application/json' \
+    -d '{"model": "assistant", "max_tokens": 5, "messages": [{"role": "user", "content": "Say hello"}]}'
+done | sort | uniq -c</code></pre>
+    <p>Our result, with Istio as the gateway:</p>
+    <pre><code>    185 v1 200
+     15 v2 200</code></pre>
+    <p>The share is random, so 15 of 200 is normal for 10%. It also means that one conversation can get answers from both
+      versions.</p>
+
+    <h2>Step 6: go back if it fails</h2>
+    <p>We then stopped the new version's pod, to act out a crash, and counted again:</p>
+    <pre><code>    182 v1 200
+     18 v2 503</code></pre>
+    <p>The gateway did not step in: it kept sending the new version its share, and those requests failed. Somebody, or some program, has
+      to notice and set the weight to 0:</p>
+    <pre><code>kubectl patch httproute assistant -n models --type json -p '[
+  {"op": "replace", "path": "/spec/rules/0/backendRefs/0/weight", "value": 100},
+  {"op": "replace", "path": "/spec/rules/0/backendRefs/1/weight", "value": 0}]'</code></pre>
+    <p>After that, all 200 requests went to the old version and succeeded. This works only because the old version
+      was still running. Delete it once the new one has carried all the traffic for a while, not before.</p>
+
+    <h2>What this does not catch</h2>
+    <ul>
+      <li><strong>Anything you did not ask.</strong> Ten questions are a smoke alarm, not a full evaluation. When users report a bad
+        answer, add it to the list.</li>
+      <li><strong>Wrong answers in real traffic.</strong> A wrong answer still counts as a success (status 200). Error counts show crashes and timeouts,
+        not quality.</li>
+      <li><strong>Small differences between runs.</strong> The script sets <code>temperature</code> to 0, which makes answers
+        steadier but not always identical. Check for what matters, not for the exact wording of a long answer.</li>
+      <li><strong>Speed under load.</strong> The questions run one at a time. Test load separately.</li>
+    </ul>
+
+    <h2>How Amphora does this</h2>
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> can do the test before release and the gradual switch for you on Kubernetes. You put the questions and
+      answers in a ConfigMap, and say how traffic should move:</p>
+    <pre><code>  evalGate:
+    enabled: true
+    canaryConfigMapRef: assistant-tests   <span class="c"># the questions and expected answers</span>
+    canaryTimeoutMillis: 60000
+  rollout:
+    steps: [10, 50]          <span class="c"># percent of requests, then all</span>
+    stepSeconds: 600
+    minRequests: 200         <span class="c"># per step</span>
+    maxErrorPercent: 2       <span class="c"># more failures than this: roll back</span></code></pre>
+    <p>We released the same smaller file through Amphora v0.1.0-beta.1, with two of the questions. The new version started beside
+      the old one, gave the wrong translation and was removed, while the old one kept serving. After three failed attempts, Amphora paused the release
+      until someone approves another try (shortened):</p>
+    <pre><code>Warning  ReleaseFailed   canary 0 (normalized): got "Hallo\nGuten Morgen", want "guten morgen"
+
+Released=False (ReleasePaused): the new version failed 3 times in a row;
+  set amphora.amphora.sh/approve-promotion=true to retry</code></pre>
+    <p>The same limits apply. The questions are yours to write and to try on the current version first, and the rollout counts failed requests, not wrong
+      answers. Once the new version takes all traffic, Amphora removes the old one, so going back after that is a new release. The questions go to the plain completions API (<code>/v1/completions</code>), so a chat model's
+      prompt must include its chat format. For tests that need more than a fixed answer, you can
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">connect your own test service</a>.
+      Amphora is in beta and has not had an independent security review; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+    <p>We ran everything in this post on a local kind cluster, with llama.cpp on a CPU. We did not run it with vLLM or on a GPU,
+      and the failed release never got as far as Amphora's <code>rollout</code> steps, so this run did not test them.</p>
+
+    <div class="post-end">
+      <p>Next: see the whole <a href="/guides/secure-vllm-kubernetes/">vLLM checklist</a>, or
+        <a href="/blog/2026-12-24-sign-hugging-face-model/">sign the model files you tested</a>, so that a changed
+        file can be caught before it loads. Try Amphora without a GPU:
+        <a href="https://github.com/amphoralabs/amphora/blob/main/docs/try-it-locally.md">run it locally</a>.
+        Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/impressum/">Impressum</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

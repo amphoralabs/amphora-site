@@ -57,7 +57,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/secure-vllm-kubernetes/",
       "image": "https://amphora.sh/guides/secure-vllm-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -179,7 +179,8 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
     <p>A new model or vLLM version can load fine and still answer wrongly. Amphora starts a new version beside the
       serving one and promotes it only after a health probe, canary prompts with expected answers and, optionally,
       your own test service. With a rollout, it takes traffic in steps and is rolled back when its error rate goes
-      over your limit; the old version keeps serving.</p>
+      over your limit; the old version keeps serving. You can also
+      <a href="/blog/2026-12-26-test-new-model-version/">do the same steps by hand</a>.</p>
 
     <h2>7. Keep it in its region, and on record</h2>
     <p>With <code>allowedRegions</code>, a model is placed only on nodes whose region label is listed, and one
