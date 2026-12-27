@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var CONTAINER = "GTM-TVD3JP9W";
+  var MEASUREMENT_ID = "G-5WLR3EQSRJ";
   var KEY = "cookie-consent";
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   var banner = null;
@@ -59,6 +60,8 @@
       loadAnalytics();
       return;
     }
+    // Google's switch to stop measuring, so that the running script cannot write the cookies again.
+    window["ga-disable-" + MEASUREMENT_ID] = true;
     deleteCookies();
     // A script that is already running can only be stopped by loading the page again.
     if (loaded) location.reload();
@@ -108,5 +111,9 @@
 
   var choice = readChoice();
   if (choice === "accepted") loadAnalytics();
-  else if (choice !== "declined") showBanner();
+  else {
+    // Also removes cookies that another open tab wrote after the choice, or that are older than 12 months.
+    deleteCookies();
+    if (choice !== "declined") showBanner();
+  }
 })();
