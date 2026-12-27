@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-hosted doesn't mean private: 7 places your prompts can end up · Amphora</title>
+  <meta name="description" content="We sent one marked prompt to self-hosted AI models and searched for copies. Four of seven places kept it by default. Where to look and how to stop it." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-27-self-hosted-not-private/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-27-self-hosted-not-private/">
+  <meta property="og:title" content="Self-hosted doesn't mean private: 7 places your prompts can end up">
+  <meta property="og:description" content="We sent one marked prompt to self-hosted AI models and searched for copies. Four of seven places kept it by default. Where to look and how to stop it.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-27-self-hosted-not-private/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Self-hosted doesn't mean private: 7 places your prompts can end up">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-27">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=9dd66fc2">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://github.com/ramin-fazli",
+      "sameAs": [
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-27-self-hosted-not-private/#post",
+      "headline": "Self-hosted doesn't mean private: 7 places your prompts can end up",
+      "description": "We sent one marked prompt to self-hosted AI models and searched for copies. Four of seven places kept it by default. Where to look and how to stop it.",
+      "url": "https://amphora.sh/blog/2026-12-27-self-hosted-not-private/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-27-self-hosted-not-private/",
+      "image": "https://amphora.sh/blog/2026-12-27-self-hosted-not-private/card.png",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=edbae27c"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-27-self-hosted-not-private">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-27">27 December 2026</time> · <a class="author" href="https://github.com/ramin-fazli" rel="author">Ramin Fazli</a></p>
+    <h1>Self-hosted doesn't mean private: 7 places your prompts can end up</h1>
+    <p class="intro">Running an AI model on your own servers keeps your prompts away from an AI provider. It does not stop your own
+      software from keeping copies. We sent one marked prompt through common self-hosted tools and searched for it afterwards. We found it in
+      seven places, and four of them keep it without anyone turning anything on.</p>
+
+    <h2>What we found</h2>
+    <table class="spec">
+      <thead><tr><th>Where</th><th>Kept by default?</th></tr></thead>
+      <tbody>
+        <tr><td>1. Chat app's database (Open WebUI)</td><td>Yes</td></tr>
+        <tr><td>2. Command history (Ollama)</td><td>Yes</td></tr>
+        <tr><td>3. Traces (OpenTelemetry package for OpenAI)</td><td>Yes</td></tr>
+        <tr><td>4. Server memory (vLLM, Ollama)</td><td>Yes, until overwritten or restarted</td></tr>
+        <tr><td>5. Server log (vLLM)</td><td>No, only with debug logging</td></tr>
+        <tr><td>6. Recorded requests (Ollama)</td><td>No, only with a debug switch</td></tr>
+        <tr><td>7. Proxy log (nginx)</td><td>No, only if set to log requests</td></tr>
+      </tbody>
+    </table>
+    <p>The good news: with their default settings, neither vLLM nor Ollama wrote the prompt to the server log. The copies came from the tools
+      around the model, from the command line, from memory and from debug switches.</p>
+
+    <h2>Try it yourself: send a marked prompt</h2>
+    <p>Pick a word that appears nowhere else, send it the way your users do, then search for it:</p>
+    <pre><code>Remember this code: PINEAPPLE-7319. Reply with OK.</code></pre>
+    <p>Use an invented code, never real data: the point of the test is that it may end up somewhere you did not expect.</p>
+
+    <h2>Kept by default</h2>
+    <h3>1. The chat app's database</h3>
+    <p>A chat app has to store conversations to show them again. Open WebUI keeps them in a database file. We typed the prompt in the browser,
+      and there it was, as readable text:</p>
+    <pre><code>kubectl exec deploy/open-webui -- sh -c \
+  'grep -c PINEAPPLE-7319 /app/backend/data/webui.db*'</code></pre>
+    <p><strong>Deleting the chat did not remove it at once.</strong> The chat was gone from the app and from the database's tables, but the
+      text was still in the file next to it, <code>webui.db-wal</code>, where the database keeps recent changes. It was gone after we restarted
+      the app. A copy of the database files made in between would have kept it.</p>
+    <p><strong>What to do:</strong> decide how long chats are kept, limit who can read that disk and its backups, and use the app's temporary
+      chat for sensitive questions. A temporary chat left no copy in the database in our test.</p>
+
+    <h3>2. The command history</h3>
+    <p>If you chat with <code>ollama run</code> in a terminal, Ollama saves what you type, like a shell does:</p>
+    <pre><code>$ cat ~/.ollama/history
+Remember this code: PINEAPPLE-7319. Reply with OK.
+/bye</code></pre>
+    <p><strong>What to do:</strong> delete the file and set <code>OLLAMA_NOHISTORY=1</code> where you run the command. With it set, our prompt was not saved.</p>
+
+    <h3>3. Your tracing tool</h3>
+    <p>Tracing shows developers how long each step of a request took. Some tracing add-ons for AI also record the full text. The Python package
+      <a href="https://pypi.org/project/opentelemetry-instrumentation-openai/"><code>opentelemetry-instrumentation-openai</code></a> did so
+      with no extra setting (shortened):</p>
+    <pre><code>"gen_ai.input.messages":  "... Remember this code: PINEAPPLE-7319. ..."
+"gen_ai.output.messages": "... OK. ..."</code></pre>
+    <p>This one deserves the most attention: if your traces go to an outside service, <strong>your prompts leave your network with them</strong>, even though the
+      model never did.</p>
+    <p><strong>What to do:</strong> set <code>TRACELOOP_TRACE_CONTENT=false</code> in the application. The prompt was then no longer in the trace. Other packages have
+      other settings, so search your traces for the marked prompt.</p>
+
+    <h3>4. The server's memory</h3>
+    <p>About two minutes after vLLM had answered, we searched its memory as an administrator and found five copies of the prompt. This is
+      normal: programs do not wipe memory they have finished with. It matters because anyone with administrator rights on the machine can read it, and
+      because a crash can write memory to a file.</p>
+    <p><strong>What to do:</strong> limit who has administrator rights on GPU machines and who may start privileged pods, and check whether crash dumps are saved.
+      Restarting clears the process: after we restarted Ollama, no copy was left in its memory.</p>
+
+    <h2>Kept once someone turns it on</h2>
+    <p>These start harmless. Somebody switches them on to find a problem, and nobody switches them off.</p>
+
+    <h3>5. The model server's log</h3>
+    <p>We started vLLM in three ways:</p>
+    <ul>
+      <li>Default settings: prompt not in the log.</li>
+      <li>With <code>--enable-log-requests</code>: still not in the log, only the request's settings.</li>
+      <li>With that and <code>VLLM_LOGGING_LEVEL=DEBUG</code>: the full prompt, twice.</li>
+    </ul>
+    <p>On Kubernetes, a container's log is also a file on the machine, and many clusters copy all logs to a central place that more people can
+      read. Search there too, not only here:</p>
+    <pre><code>kubectl logs deploy/vllm | grep -c PINEAPPLE-7319</code></pre>
+    <p><strong>What to do:</strong> keep debug logging off in production.</p>
+
+    <h3>6. Recorded requests</h3>
+    <p>Ollama's <code>OLLAMA_DEBUG=1</code> did not log our prompt. A different switch, <code>OLLAMA_DEBUG_LOG_REQUESTS=1</code>, saved every request as a
+      file in a folder named <code>/tmp/ollama-request-logs-...</code>, with the whole prompt inside.</p>
+    <p><strong>What to do:</strong> make sure the variable is not set, and delete any such folders.</p>
+
+    <h3>7. The proxy in front</h3>
+    <p>Many teams put a web server such as nginx in front of the model. Its default log did not contain the prompt. With
+      <code>$request_body</code> in the log format, which people add to find errors, it kept everything
+      (shortened, on two lines here):</p>
+    <pre><code>"POST /v1/chat/completions HTTP/1.1" 200
+  {... Remember this code: PINEAPPLE-7319. ...}</code></pre>
+    <p><strong>What to do:</strong> search your proxy's configuration for <code>request_body</code> and remove it from the log format.</p>
+
+    <h2>A short checklist</h2>
+    <ol>
+      <li>Send a marked prompt through every way your users reach the model.</li>
+      <li>Search the chat app, the logs, the central log system and the traces.</li>
+      <li>For each copy, decide: is it needed, who can read it, and when is it deleted?</li>
+      <li>Repeat after upgrades and after every debugging session.</li>
+      <li><a href="/blog/2026-12-25-block-model-server-egress/">Block the model server's outbound connections</a>, so that the server itself
+        cannot open connections to send prompts elsewhere. Your cluster's network must enforce the rule.</li>
+    </ol>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>Other tools and versions.</strong> We tested vLLM 0.36.0, Ollama 0.40.26, Open WebUI 0.14.3, nginx 1.30.9 and version 0.64.2 of the tracing package.
+        Yours may behave differently, which is why the marked prompt is worth sending.</li>
+      <li><strong>The answers.</strong> An answer often repeats the question, so treat it with the same care.</li>
+      <li><strong>Other places.</strong> Your own application, its error reports, and any search or document tool connected to the model can keep copies too.</li>
+    </ul>
+
+    <h2>Where Amphora fits</h2>
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> does not find or delete these copies, and it does not configure your chat app or tracing.
+      It covers two neighbouring problems on Kubernetes. The network policies it ships, once you apply them, block outbound connections
+      from model pods, if your cluster's network enforces them. And its optional
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/audit.md">audit record</a> shows which tenant used which model and when,
+      from metadata only: it never holds the text of a request or an answer. Amphora is in beta and has not had an independent security review; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+    <p>We ran the tests in this post with Docker on one computer without a GPU, using Qwen2.5-0.5B. The <code>kubectl</code> commands above are the same
+      searches written for Kubernetes; use your own names. Amphora was not part of the test.</p>
+
+    <div class="post-end">
+      <p>Next: <a href="/blog/2026-12-23-exposed-model-server/">check whether your model server is open to others</a>, or work through the
+        <a href="/guides/secure-vllm-kubernetes/">vLLM checklist</a>.
+        Questions: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/impressum/">Impressum</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
