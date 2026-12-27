@@ -139,7 +139,7 @@
   'grep -c PINEAPPLE-7319 /app/backend/data/webui.db*'</code></pre>
     <p><strong>Deleting the chat did not remove it at once.</strong> The chat was gone from the app and from the database's tables, but the
       text was still in the file next to it, <code>webui.db-wal</code>, where the database keeps recent changes. It was gone after we restarted
-      the app. A backup taken in between would have kept it.</p>
+      the app. A copy of the database files made in between would have kept it.</p>
     <p><strong>What to do:</strong> decide how long chats are kept, limit who can read that disk and its backups, and use the app's temporary
       chat for sensitive questions. A temporary chat left no copy in the database in our test.</p>
 
@@ -154,9 +154,8 @@ Remember this code: PINEAPPLE-7319. Reply with OK.
     <p>Tracing shows developers how long each step of a request took. Some tracing add-ons for AI also record the full text. The Python package
       <a href="https://pypi.org/project/opentelemetry-instrumentation-openai/"><code>opentelemetry-instrumentation-openai</code></a> did so
       with no extra setting (shortened):</p>
-    <pre><code>"gen_ai.request.model": "qwen2.5:0.5b",
-"gen_ai.input.messages": "[{\"role\": \"user\", ... Remember this code: PINEAPPLE-7319. Reply with OK. ...",
-"gen_ai.output.messages": "[{\"role\": \"assistant\", ... OK. ..."</code></pre>
+    <pre><code>"gen_ai.input.messages":  "... Remember this code: PINEAPPLE-7319. ..."
+"gen_ai.output.messages": "... OK. ..."</code></pre>
     <p>This one deserves the most attention: if your traces go to an outside service, <strong>your prompts leave your network with them</strong>, even though the
       model never did.</p>
     <p><strong>What to do:</strong> set <code>TRACELOOP_TRACE_CONTENT=false</code> in the application. The prompt was then no longer in the trace. Other packages have
@@ -190,9 +189,11 @@ Remember this code: PINEAPPLE-7319. Reply with OK.
     <p><strong>What to do:</strong> make sure the variable is not set, and delete any such folders.</p>
 
     <h3>7. The proxy in front</h3>
-    <p>Many teams put a web server such as nginx in front of the model. Its default log had only the address, the time and the status. With
-      <code>$request_body</code> in the log format, which people add to find errors, it kept everything:</p>
-    <pre><code>"POST /v1/chat/completions HTTP/1.1" 200 {... Remember this code: PINEAPPLE-7319. Reply with OK. ...}</code></pre>
+    <p>Many teams put a web server such as nginx in front of the model. Its default log did not contain the prompt. With
+      <code>$request_body</code> in the log format, which people add to find errors, it kept everything
+      (shortened, on two lines here):</p>
+    <pre><code>"POST /v1/chat/completions HTTP/1.1" 200
+  {... Remember this code: PINEAPPLE-7319. ...}</code></pre>
     <p><strong>What to do:</strong> search your proxy's configuration for <code>request_body</code> and remove it from the log format.</p>
 
     <h2>A short checklist</h2>
@@ -202,7 +203,7 @@ Remember this code: PINEAPPLE-7319. Reply with OK.
       <li>For each copy, decide: is it needed, who can read it, and when is it deleted?</li>
       <li>Repeat after upgrades and after every debugging session.</li>
       <li><a href="/blog/2026-12-25-block-model-server-egress/">Block the model server's outbound connections</a>, so that the server itself
-        cannot send prompts elsewhere.</li>
+        cannot open connections to send prompts elsewhere. Your cluster's network must enforce the rule.</li>
     </ol>
 
     <h2>What this does not cover</h2>
@@ -215,7 +216,8 @@ Remember this code: PINEAPPLE-7319. Reply with OK.
 
     <h2>Where Amphora fits</h2>
     <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> does not find or delete these copies, and it does not configure your chat app or tracing.
-      It covers two neighbouring problems on Kubernetes. Its network policies block outbound connections from model pods, if your cluster's network enforces them. And its optional
+      It covers two neighbouring problems on Kubernetes. The network policies it ships, once you apply them, block outbound connections
+      from model pods, if your cluster's network enforces them. And its optional
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/audit.md">audit record</a> shows which tenant used which model and when,
       from metadata only: it never holds the text of a request or an answer. Amphora is in beta and has not had an independent security review; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
