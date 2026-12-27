@@ -13,6 +13,8 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
   notice (and its date) when the site, analytics, email or booking service changes
 - `style.css` — styles for the landing page. Browsers cache it for hours: after changing it, update the
   `?v=` in every page's stylesheet link (first 8 characters of `sha256sum style.css`; `index.html` and `blog/`).
+- `consent.js` — cookie banner and Google Analytics (Google Tag Manager), which loads only after "Accept" and only on
+  amphora.sh. Every page with a footer includes it, with a `?v=` like the stylesheet's: update it after a change
 - `fonts/` — Inter and Cinzel (Latin subset, SIL Open Font License), served from this site; no Google Fonts
 - `social/` — `card.html` (source of the 1200x630 share images), `card.png` (the site's share image) and
   `render.sh` (renders a card with headless Chrome: `social/render.sh <out.png> [title] [kicker]`)

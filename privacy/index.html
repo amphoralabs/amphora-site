@@ -10,7 +10,8 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=1300e8aa">
+  <link rel="stylesheet" href="/style.css?v=9dd66fc2">
+  <script defer src="/consent.js?v=edbae27c"></script>
 </head>
 <body>
 <header class="top">
@@ -40,9 +41,9 @@
 <main class="blog">
   <article class="wrap narrow post">
     <h1>Privacy notice</h1>
-    <p class="post-meta">Last updated: <time datetime="2026-12-24">24 December 2026</time></p>
+    <p class="post-meta">Last updated: <time datetime="2026-12-27">27 December 2026</time></p>
     <p>This notice covers the website amphora.sh, and what happens when you email us or book a call. In short: the site
-      sets no cookies, shows no ads and has no user accounts. We count visits without identifying you.</p>
+      shows no ads and has no user accounts. It sets cookies only if you accept Google Analytics.</p>
 
     <h2>Who is responsible</h2>
     <p>Amphora is an open source project, not a company. The person responsible for this website is:</p>
@@ -61,7 +62,27 @@
     </ul>
     <p>Legal basis: Art. 6(1)(f) GDPR. Our legitimate interest is a website that works and is secure.</p>
 
-    <h2>Visit statistics</h2>
+    <h2 id="google-analytics">Google Analytics, only if you accept</h2>
+    <p>If you click "Accept" in the cookie banner, we use <strong>Google Analytics</strong> to see how many people visit, how
+      they found the site and what they read. It is loaded through <strong>Google Tag Manager</strong>. The provider of both is Google Ireland Limited, Ireland; data may also be processed
+      by Google LLC, USA. Until you accept, nothing is loaded from or sent to Google.</p>
+    <ul>
+      <li><strong>What is collected:</strong> the pages you open, the site you came from, how long you stay, how far you scroll, clicks on links to
+        other sites, file downloads, your browser, operating system, type of device, screen size, language and approximate location. Your IP
+        address is transmitted; Google states that Google Analytics does not log or store it.</li>
+      <li><strong>Cookies:</strong> <code>_ga</code> and <code>_ga_5WLR3EQSRJ</code>. They hold a random number that recognises
+        your browser when you return, and expire after two years.</li>
+      <li><strong>Google's own use:</strong> we have not allowed Google to use this data for advertising. Google's support staff
+        may see it to help with technical problems, and Google may use it in aggregated and de-identified form, for
+        example for benchmarks.</li>
+    </ul>
+    <p>Legal basis: your consent, Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw it at any time with "Cookie settings" at
+      the bottom of the page: choose "Decline", and the cookies are deleted. This does not affect what was
+      processed before.</p>
+    <p>Your choice, and when you made it, is saved in your browser (local storage, <code>cookie-consent</code>) so that we don't
+      ask on every page. We ask again after 12 months. This storage is necessary to respect your choice (§ 25(2) TDDDG).</p>
+
+    <h2>Visit statistics without cookies</h2>
     <p>We use <strong>Cloudflare Web Analytics</strong> to see how many visits the site gets and which pages are read. A small
       script from static.cloudflareinsights.com reports the page you opened, the site you came from, your browser,
       operating system, type of device and country, and how fast the page loaded. Your IP address is transmitted when
@@ -95,7 +116,10 @@
 
     <h2>How long data is kept</h2>
     <ul>
-      <li><strong>Visit statistics:</strong> Cloudflare keeps full detail for 7 days, then a sample of about 10%. We can see up to
+      <li><strong>Google Analytics:</strong> data linked to the cookies is deleted at the latest 14 months after your last visit. Totals that no
+        longer relate to a single visitor can stay longer. See
+        <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+      <li><strong>Cloudflare visit statistics:</strong> Cloudflare keeps full detail for 7 days, then a sample of about 10%. We can see up to
         six months.</li>
       <li><strong>Technical request data:</strong> Cloudflare and GitHub decide how long they keep their logs. See the privacy
         notices of <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and
