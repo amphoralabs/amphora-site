@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/sign-models-kubernetes/",
       "image": "https://amphora.sh/guides/sign-models-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-28",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -135,7 +135,9 @@
     <p>A model folder is software. Its weights, tokenizer and configuration decide what the server does, and some
       formats run code when they are loaded. A signature ties the exact files to whoever published them: if one
       byte changes, or a file is added, verification fails. Checking it right before the model server starts
-      closes the gap between "the model we reviewed" and "the model that is running".</p>
+      closes the gap between "the model we reviewed" and "the model that is running".
+      Even the short chat template counts:
+      <a href="/blog/2026-12-28-chat-template-hidden-instruction/">three added lines changed a model's answers</a> while its weights stayed the same.</p>
     <p><a href="https://github.com/sigstore/model-transparency">OpenSSF Model Signing</a> (OMS) is the open
       standard for this. It hashes every file in the folder, signs the list of hashes, and stores the result as a
       Sigstore bundle next to the model. You can sign with your own key, with a certificate (as NVIDIA does for
