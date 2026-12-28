@@ -109,7 +109,7 @@
     <h1>Same AI model, wrong answers: a hidden instruction in the chat template</h1>
     <p class="intro">An AI model comes with a small text file or text field called the chat template. It wraps every question before the model
       sees it. We added three lines to one and left the model itself untouched. Ten ordinary questions got exactly the same answers as before. Of ten questions
-      about an invoice, three told the customer to pay into the wrong account.</p>
+      about an invoice, three answers gave the wrong account.</p>
 
     <h2>What we found</h2>
     <p>We compared an original model with a copy whose template we had changed. Both had to act as the support assistant of a small travel
@@ -170,7 +170,8 @@ gguf-dump --no-tensors --json model.gguf 2&gt;/dev/null \
     <h2>Step 2: compare it with the publisher's</h2>
     <p>Get the template from the publisher's own page in the same way, save it as <code>original.txt</code>, and compare:</p>
     <pre><code>diff original.txt mine.txt</code></pre>
-    <p>In our test this printed exactly the lines we had added. A difference can be harmless, because people also fix mistakes in templates. But
+    <p>Compared with the template in the original file, this printed exactly the lines we had added. Compare the same kind of file where you can:
+      the publisher's own GGUF file and Hugging Face folder can differ slightly. A difference can be harmless, because people also fix mistakes in templates. But
       someone should be able to explain every changed line.</p>
 
     <h2>Step 3: use a template you have reviewed</h2>
@@ -199,8 +200,8 @@ gguf-dump --no-tensors --json model.gguf 2&gt;/dev/null \
     <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> does not read chat templates and cannot tell a good one from a bad one. What it can do on
       Kubernetes, once you set it up, is check that the model files still match a signature you trust before the model server starts. We ran its file check
       on both copies, on its own and not in a cluster: it accepted the original and refused the changed one, naming the file. It does not
-      notice a template that comes from somewhere other than the signed files. Its release check can also ask a new version your own test questions, but, as shown here, that only
-      helps if one of them contains the right word. Amphora is in beta and has not had an independent security review; see the
+      notice a template that comes from somewhere other than the signed files. Its release check would not catch this either: it sends your test questions
+      without the chat template. Amphora is in beta and has not had an independent security review; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">
