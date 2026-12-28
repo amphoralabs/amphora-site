@@ -4,7 +4,7 @@
   <id>https://amphora.sh/blog/</id>
   <link rel="alternate" type="text/html" href="https://amphora.sh/blog/"/>
   <link rel="self" type="application/atom+xml" href="https://amphora.sh/blog/feed.xml"/>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Amphora</name></author>
   <icon>https://amphora.sh/favicon.png</icon>
   <!-- Newest first. One <entry> per post; set <updated> above to the newest post's date:
@@ -18,6 +18,15 @@
     <summary>One-sentence summary.</summary>
   </entry>
   -->
+  <entry>
+    <title>Same AI model, wrong answers: a hidden instruction in the chat template</title>
+    <id>https://amphora.sh/blog/2026-12-28-chat-template-hidden-instruction/</id>
+    <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-28-chat-template-hidden-instruction/"/>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
+    <summary>We added three lines to a model's chat template and left its weights alone. Normal questions looked fine; invoice questions did not. How to check yours.</summary>
+  </entry>
   <entry>
     <title>Self-hosted doesn't mean private: 7 places your prompts can end up</title>
     <id>https://amphora.sh/blog/2026-12-27-self-hosted-not-private/</id>
