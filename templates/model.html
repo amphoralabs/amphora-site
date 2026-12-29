@@ -45,7 +45,7 @@
 {{download}}
     <h2>What this does not tell you</h2>
     <ul>
-      <li><strong>Whether a model is harmful.</strong> We read file names, <code>config.json</code> and the first 16 bytes of files with a pickle
+      <li><strong>Whether a model is harmful.</strong> We read file names, the configuration and the first 16 bytes of files with a pickle
         or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
       <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
       <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such

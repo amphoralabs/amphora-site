@@ -1,7 +1,9 @@
-// What a model repository on Hugging Face contains: file names, config.json and the first bytes of weight files.
+// What a model repository on Hugging Face contains: file names, configuration and the first bytes of weight files.
 // Used by the checker page in the browser and by tools/collect.mjs in the daily job, so both apply the same rules.
 export const HUB = "https://huggingface.co";
-const PICKLE_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt)$/i;
+const PICKLE_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt|ot|ptl|joblib)$/i;
+const REFUSED_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt)$/i; // the endings Amphora's released file check goes by
+const CONFIGS = ["config.json", "tokenizer_config.json", "processor_config.json", "preprocessor_config.json"]; // may name custom code
 const CODE_NAME = /\.(py|pyc)$/i;
 const SIGNATURE_NAME = /signature|sigstore|\.(sig|bundle|asc|p7s|minisig|intoto\.jsonl)$/i;
 const MAX_HEADER = 100000000;
@@ -51,15 +53,14 @@ export async function inspect(name, hub, maxFiles = Infinity) {
   const files = siblings.map((s) => s.rfilename);
   const resolve = (file) => `${HUB}/${id}/resolve/${sha}/${encode(file)}`;
 
-  let codeFrom = null; // where config.json says code comes from: null unknown, [] nowhere
-  if (!files.includes("config.json")) codeFrom = [];
-  else {
-    const config = await hub.json(resolve("config.json"));
-    if (config.status === 200) {
-      const names = Object.values(config.body.auto_map || {}).flat().filter((v) => typeof v === "string");
-      codeFrom = [...new Set(names.map((v) => (v.includes("--") ? v.split("--")[0] : id)))];
-    }
+  let codeFrom = new Set(); // where the configuration says code comes from; null if a part of it cannot be read
+  for (const file of CONFIGS.filter((f) => files.includes(f))) {
+    const config = await hub.json(resolve(file));
+    if (config.status !== 200) { codeFrom = null; break; }
+    const names = Object.values(config.body?.auto_map || {}).flat().filter((v) => typeof v === "string");
+    for (const v of names) codeFrom.add(v.includes("--") ? v.split("--")[0] : id);
   }
+  codeFrom = codeFrom && [...codeFrom];
 
   const named = files.filter((f) => PICKLE_NAME.test(f));
   const safetensors = files.filter((f) => /\.safetensors$/i.test(f));
@@ -87,7 +88,7 @@ export async function inspect(name, hub, maxFiles = Infinity) {
 export function refusals(r) {
   const reasons = [];
   if (r.python.length) reasons.push(`${r.python.length} Python file${r.python.length > 1 ? "s" : ""}`);
-  const byName = r.pickle.length + r.otherContent.length + r.unknown.length;
+  const byName = [...r.pickle, ...r.otherContent, ...r.unknown].filter((f) => REFUSED_NAME.test(f)).length;
   if (byName && r.safetensors) reasons.push(`${byName} file${byName > 1 ? "s" : ""} with a pickle ending beside safetensors`);
   return reasons;
 }

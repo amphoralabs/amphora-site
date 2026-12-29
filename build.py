@@ -68,7 +68,7 @@ def replace(template, values):
 def summary(m):
     """One sentence with the findings, for the page and for search results."""
     signed = "has a file that looks like a signature" if m["signature"]["count"] else "has no signature file"
-    parts = [plural(m["pickle"]["count"], "pickle file"), plural(m["safetensors"], "safetensors file"),
+    parts = [plural(m["pickle"]["count"], "pickle file"), plural(m["safetensors"], "safetensors file") + (" (by name, not all could be opened)" if m["unreadable"] > m["unknown"]["count"] else ""),
              plural(m["python"]["count"], "Python file")]
     code = {None: "Its configuration could not be read.", True: "Its configuration names custom code.",
             False: "Its configuration names no custom code."}[None if m["codeFrom"] is None else bool(m["codeFrom"])]
@@ -85,9 +85,9 @@ def model_page(m, template, checked):
     facts = [
         row("Signature file", "Yes, not verified by us" if m["signature"]["count"] else "None", names(m["signature"])),
         row("Pickle files (can run code when loaded)", m["pickle"]["count"], names(m["pickle"])),
-        row("Safetensors files (cannot run code)", m["safetensors"]),
+        row("Safetensors files (cannot run code)", m["safetensors"], "counted by name, not all could be opened" if m["unreadable"] > m["unknown"]["count"] else ""),
         row("Python files", m["python"]["count"], names(m["python"])),
-        row("Custom code named in <code>config.json</code>", "Could not be read" if code_from is None else "Yes" if code_from else "No",
+        row("Custom code named in the configuration", "Could not be read" if code_from is None else "Yes" if code_from else "No",
             "from " + ", ".join(f"<code>{html.escape(c)}</code>" for c in code_from) if code_from else ""),
     ]
     if m["otherContent"]["count"]:

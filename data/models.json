@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T19:49Z",
+ "checked": "2026-12-29T20:03Z",
  "lists": {
   "overall": 100,
   "text": 100
@@ -42,9 +42,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -63,10 +64,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 4,
+   "opened": 5,
    "notOpened": 0,
    "leaveOut": [
     ".bin",
+    ".ot",
     ".py"
    ]
   },
@@ -347,9 +349,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -367,10 +370,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 3,
+   "opened": 4,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -392,9 +396,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -410,10 +415,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 3,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -781,9 +787,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -799,10 +806,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 3,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -1434,9 +1442,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -1452,10 +1461,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 3,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -3572,9 +3582,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -3593,10 +3604,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 4,
+   "opened": 5,
    "notOpened": 0,
    "leaveOut": [
     ".bin",
+    ".ot",
     ".py"
    ]
   },
@@ -5631,9 +5643,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -5651,10 +5664,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 3,
+   "opened": 4,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -6784,9 +6798,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -6802,10 +6817,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 3,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {

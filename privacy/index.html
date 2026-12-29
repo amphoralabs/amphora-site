@@ -73,9 +73,10 @@
     <h2 id="model-check">When you check a model</h2>
     <p>On the <a href="/check/">model check</a> page, your browser reads the file list and parts of the model's files directly from
       <strong>Hugging Face</strong> (Hugging Face, Inc., USA) and the servers it uses to deliver files. This happens only when you click
-      "Check". Hugging Face then sees your IP address, technical data about your browser and which model you asked for. The model name is not
-      sent to us: a link to a check carries it after "#", a part of the address that browsers do not send, and the page removes it from the address before any
-      statistics script can read it.</p>
+      "Check". Hugging Face then sees your IP address, technical data about your browser and which model you asked for. The check itself
+      sends us nothing: a link to a check carries it after "#", a part of the address that browsers do not send, and the page removes it from the address before any
+      statistics script can read it. If you accepted Google Analytics and click the link to the model on Hugging Face, that address, which holds the
+      model's name, is recorded like any other link to another site.</p>
     <p>Legal basis: Art. 6(1)(b) GDPR, carrying out the check you asked for. See
       <a href="https://huggingface.co/privacy">Hugging Face's privacy policy</a>.</p>
 

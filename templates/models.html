@@ -50,7 +50,7 @@
       <li><strong>Signature file:</strong> lets you check who released the files and that nobody changed them.
         <a href="/guides/sign-models-kubernetes/">How signing works</a>.</li>
       <li><strong>Pickle:</strong> a weight format that can run code when it is loaded. It was the usual format for years, so finding it is not a sign
-        of bad intent. We count files whose content is pickle, not every file with a name like <code>.bin</code>.</li>
+        of bad intent. We open the files whose ending is usual for pickle, such as <code>.bin</code>, <code>.pt</code> or <code>.ot</code>, and count those that are.</li>
       <li><strong>Safetensors:</strong> a weight format that holds only data. If a model has both, use this one.</li>
       <li><strong>Python files:</strong> often only training or example scripts. They matter when the next column says yes.</li>
       <li><strong>Custom code in config:</strong> the model asks the server to load Python code. It runs only if you allow remote code.</li>
@@ -58,7 +58,7 @@
     </ul>
     <h2>What this does not tell you</h2>
     <ul>
-      <li><strong>Whether a model is harmful.</strong> We read file names, <code>config.json</code> and the first 16 bytes of files with a pickle
+      <li><strong>Whether a model is harmful.</strong> We read file names, the configuration and the first 16 bytes of files with a pickle
         or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
       <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
       <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such

@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v=e369f7b3">
-  <script type="module" src="/check/check.js?v=c4911eaf"></script>
+  <script type="module" src="/check/check.js?v=fb5e6ed5"></script>
   <script defer src="/consent.js?v=edbae27c"></script>
 </head>
 <body>
@@ -40,14 +40,14 @@
         <input id="model" type="text" placeholder="Qwen/Qwen3-0.6B" autocomplete="off" autocapitalize="off" spellcheck="false" required>
         <button class="btn primary" type="submit">Check</button>
       </div>
-      <p class="hint">Your browser asks Hugging Face directly when you click "Check", so Hugging Face sees your IP address and the model. The name is
-        not sent to us. <a href="/privacy/#model-check">Privacy notice</a></p>
+      <p class="hint">Your browser asks Hugging Face directly when you click "Check", so Hugging Face sees your IP address and the model. The check
+        sends us nothing. <a href="/privacy/#model-check">Privacy notice</a></p>
     </form>
     <noscript><p>This check needs JavaScript. The <a href="/models/">table of popular models</a> works without it.</p></noscript>
     <section id="result" aria-live="polite"></section>
     <h2>What this does not tell you</h2>
     <ul>
-      <li><strong>Whether a model is harmful.</strong> We read file names, <code>config.json</code> and the first 16 bytes of files with a pickle
+      <li><strong>Whether a model is harmful.</strong> We read file names, the configuration and the first 16 bytes of files with a pickle
         or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
       <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
       <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such

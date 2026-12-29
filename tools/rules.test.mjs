@@ -26,7 +26,7 @@ test("formats", () => {
 function fakeHub(files, config, gated) {
   return {
     async json(url) {
-      if (url.endsWith("/config.json")) return config ? { status: 200, body: config } : { status: 401 };
+      if (url.endsWith("config.json")) return config ? { status: 200, body: config } : { status: 401 };
       return { status: 200, body: { id: "a/b", sha: "abc", downloads: 5, gated, tags: ["x", "license:mit"], siblings: Object.keys(files).map((rfilename) => ({ rfilename })) } };
     },
     async head(url) {
@@ -52,4 +52,10 @@ test("limits, unreadable config and missing models", async () => {
   const only = await inspect("a/b", fakeHub({ "c.pt": ZIP }, null));
   assert.deepEqual([only.codeFrom, refusals(only)], [[], []]);
   assert.deepEqual(await inspect("a/c", { json: async () => ({ status: 401 }) }), { id: "a/c", error: 401 });
+});
+
+test("pickle under .ot, and custom code named by the tokenizer", async () => {
+  const hub = fakeHub({ "tokenizer_config.json": "", "model.safetensors": SAFE, "rust_model.ot": ZIP }, { auto_map: { AutoTokenizer: ["a.T", null] } });
+  const r = await inspect("a/b", hub);
+  assert.deepEqual([r.pickle, r.codeFrom, refusals(r)], [["rust_model.ot"], ["a/b"], []]);
 });

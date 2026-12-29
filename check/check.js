@@ -1,4 +1,4 @@
-import { HUB, inspect, modelName, parse, refusals } from "/check/rules.js?v=6ed9ad1f";
+import { HUB, inspect, modelName, parse, refusals } from "/check/rules.js?v=a3807e88";
 
 const form = document.getElementById("check"), input = document.getElementById("model"), out = document.getElementById("result");
 const MAX_FILES = 200;
@@ -49,9 +49,9 @@ function show(r) {
     row("Signature file", r.signature.length ? "Yes" : "None",
       r.signature.length ? `${some(r.signature)}. This page does not check whether it is valid.` : ""),
     row("Pickle files (can run code when loaded)", String(r.pickle.length), some(r.pickle)),
-    row("Safetensors files (cannot run code)", String(r.safetensors)),
+    row("Safetensors files (cannot run code)", String(r.safetensors), r.unreadable > r.unknown.length ? "Counted by name, not all could be opened" : ""),
     row("Python files", String(r.python.length), some(r.python)),
-    row("Custom code named in config.json", r.codeFrom === null ? "Could not be read" : r.codeFrom.length ? "Yes" : "No",
+    row("Custom code named in the configuration", r.codeFrom === null ? "Could not be read" : r.codeFrom.length ? "Yes" : "No",
       r.codeFrom && r.codeFrom.some((c) => c !== r.id) ? `Taken from another repository: ${r.codeFrom.join(", ")}` : ""),
   ];
   if (r.otherContent.length) rows.push(row("Pickle ending, other content", String(r.otherContent.length), some(r.otherContent)));
@@ -70,6 +70,7 @@ function show(r) {
   next.push(el("p", why.length
     ? `Even if it were signed, Amphora's model file check would refuse the whole folder: ${why.join("; ")}. Download only what your server needs.`
     : r.disguised.length ? "A file named .safetensors holds something else. Find out what it is before you load this model."
+    : r.pickle.length && r.safetensors ? "This model has pickle files beside the safetensors ones. Leave them out when you download it."
     : "Amphora's model file check has no reason to refuse these file types. It would still start the model only with a signature by someone you trust."));
   next.push(el("p", "", [link("How to download a fixed version and sign it yourself", "/blog/2026-12-24-sign-hugging-face-model/")]));
 
