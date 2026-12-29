@@ -191,14 +191,15 @@ done</code></pre>
       <li>Ask several questions and decide how many must be right.</li>
       <li>Run the test again after every change of model file, server or machine.</li>
     </ul>
-    <p>A test that is too strict can also fail on a new machine. One in our own quick start accepted only a number, and on one machine the model answered <code>4 -</code>
+    <p>A test that is too strict can also fail when nothing is wrong. One in our own quick start accepted only a number, and on one machine the model answered <code>4 -</code>
       instead of <code>4</code>. We <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md#a100-mig-run-2026-12-29">changed the test</a> to ask for a shorter answer.</p>
 
     <h2>What this does not cover</h2>
     <ul>
       <li><strong>Other models.</strong> We used one very small model, Qwen2.5-0.5B-Instruct, with answers of at most 100 word pieces. Its answers are often poor, and that is not the point here. Larger
         models can behave differently.</li>
-      <li><strong>Real old computers.</strong> We ran everything on one recent computer and made the server use its code for older processors. That code is for processors without AVX2: mostly older ones, and some cheaper ones made since. Its code for the generation after that gave the same 20 answers as the normal setup.</li>
+      <li><strong>Real old computers.</strong> We ran everything on one recent computer and made the server use its code for older processors. That code is for processors without AVX2: mostly older ones, and some cheaper ones made since. Its code for Haswell, an early
+        processor generation with AVX2, gave the same 20 answers as the normal setup.</li>
       <li><strong>Other versions.</strong> llama.cpp build 13719 and vLLM 0.36.0 for processors, both in Docker.</li>
     </ul>
 
