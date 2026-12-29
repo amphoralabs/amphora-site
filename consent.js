@@ -96,7 +96,7 @@
     document.body.appendChild(banner);
   }
 
-  var footer = document.querySelector("footer nav");
+  var footer = document.querySelector("footer nav div:last-child");
   if (footer) {
     var settings = document.createElement("button");
     settings.type = "button";
