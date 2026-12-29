@@ -271,7 +271,7 @@ done | sort | uniq -c</code></pre>
       <li><strong>Wrong answers in real traffic.</strong> A wrong answer still counts as a success (status 200). Error counts show crashes and timeouts,
         not quality.</li>
       <li><strong>Small differences between runs.</strong> The script sets <code>temperature</code> to 0, which makes answers
-        steadier but not always identical. Check for what matters, not for the exact wording of a long answer.</li>
+        steadier but <a href="/blog/2026-12-29-temperature-0-not-deterministic/">not always identical</a>. Check for what matters, not for the exact wording of a long answer.</li>
       <li><strong>Speed under load.</strong> The questions run one at a time. Test load separately.</li>
     </ul>
 
