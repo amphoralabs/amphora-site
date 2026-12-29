@@ -68,6 +68,10 @@ identity (`identity` in `data/signed.json`), so change its file name or branch o
 Sigstore's public log and stays there. To update the pinned tool, run `pip-compile --generate-hashes --strip-extras` on
 `tools/signing-requirements.in` with the Python version of the runner.
 
+A person then checks the artifact (`modelverify` and `model_signing verify sigstore`), copies the files to `signatures/`, sets
+`signed` (the date) for each model in `data/signed.json` and opens a pull request; `build.py` makes `/signed/` from them. To
+withdraw a signature, set `withdrawn` to the reason and leave the file: the page and `/signed/list.json` then say so.
+
 ## Adding a blog post
 
 1. Copy `blog/post-template.html` to `blog/YYYY-MM-DD-slug/index.html` and replace every placeholder (title,
