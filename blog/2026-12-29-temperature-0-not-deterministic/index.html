@@ -156,7 +156,8 @@ Second time: "Sweet Harmony"</code></pre>
     <p>So "we tested it at temperature 0" holds for the exact setup you tested: this file, this server, this kind of machine.</p>
 
     <h2>And on a busy server with a GPU?</h2>
-    <p>We had no GPU for this test. On our processor, vLLM gave the same answer every time, 85 out of 85, also while other clients kept it busy.</p>
+    <p>We had no GPU for this test. On our processor, we asked vLLM five questions 17 times each, most of them while other
+      clients kept it busy. Each question got the same answer every time.</p>
     <p>On GPUs, others have measured something else. A server handles several people's questions together in one batch, and the size of the batch can change the
       rounding. <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines</a> asked one question 1,000
       times at temperature 0 and got 80 different answers. vLLM's documentation says it
