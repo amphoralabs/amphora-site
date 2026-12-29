@@ -189,6 +189,9 @@ footer nav strong { color: var(--text); font-weight: 600; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--text); }
 
+footer .icons { display: flex; gap: 0.5rem; margin: 0.5rem 0 0 -0.5rem; }
+footer .icons .social { padding: 0.5rem; }
+
 .two > div { min-width: 0; }
 
 /* Social icons */
