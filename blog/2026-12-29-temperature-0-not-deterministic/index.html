@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature 0 is not always deterministic: same question, different answer · Amphora</title>
+  <meta name="description" content="At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/">
+  <meta property="og:title" content="Temperature 0 is not always deterministic: same question, different answer">
+  <meta property="og:description" content="At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Temperature 0: same question, different answer">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-29">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=9dd66fc2">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://fazli.ai/",
+      "sameAs": [
+        "https://fazli.ai/",
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/#post",
+      "headline": "Temperature 0 is not always deterministic: same question, different answer",
+      "description": "At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it.",
+      "url": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/",
+      "image": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/card.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=edbae27c"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>Amphora</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a class="btn primary" href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=nav-blog-2026-12-29-temperature-0-not-deterministic">Book a call</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="menu-panel">
+          <a href="/#checks">How it works</a>
+          <a href="/guides/">Guides</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+          <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-29">29 December 2026</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
+    <h1>Temperature 0 is not always deterministic: same question, different answer</h1>
+    <p class="intro">"Temperature" is the setting that decides how much chance goes into an AI model's answer. Many people set it to 0 and expect the same
+      answer every time. We asked a model server 20 questions at temperature 0, then asked it the same 20 again. In one setup all 20 answers
+      were the same. In another, 9 had changed.</p>
+
+    <h2>What we found</h2>
+    <p>One of the questions was "Suggest a name for a small bakery and say why". Same server, same question, temperature 0:</p>
+    <pre><code>First time:  "Bakery of the Seasons"
+Second time: "Sweet Harmony"</code></pre>
+    <p>This is how many of the 20 questions got one and the same answer, word for word, in four rounds:</p>
+    <table class="spec">
+      <thead><tr><th>Setup (same model file, temperature 0)</th><th>Always the same answer</th></tr></thead>
+      <tbody>
+        <tr><td>Normal setup on our computer</td><td>20 of 20</td></tr>
+        <tr><td>The server's code for older processors</td><td>11 of 20</td></tr>
+        <tr><td>The same, with the prompt cache switched off</td><td>20 of 20</td></tr>
+      </tbody>
+    </table>
+    <p>Some answers differed by a few words. Others went another way: asked to explain inflation to a ten-year-old, the model first compared it to
+      "a big, invisible friend" and the second time to "a big hug that makes everything cost more money".</p>
+
+    <h2>Why does the answer change if nothing is random?</h2>
+    <p>A model writes one piece of a word at a time. At temperature 0 it always takes the piece with the highest score, so no dice are rolled. But
+      the scores come from millions of small calculations, and computers round. If two pieces are almost tied, a tiny difference in
+      rounding puts the other one in front. From there on, the rest of the answer can go a different way.</p>
+    <p>The rounding depends on how the work is done, not only on the question. In our case the difference came from the <strong>prompt cache</strong>. The first time,
+      the server worked through the whole question. The second time it remembered most of that work and calculated only the last piece again: one piece instead of 40 for our first
+      question. On the older code path, the shorter way rounds slightly differently. That also explains the pattern: the first answer was the odd one out, and the second, third and
+      fourth were always the same.</p>
+    <p>The server we used, llama.cpp, <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">says so in its documentation</a>: the cache "can cause
+      nondeterministic results". It is on by default.</p>
+
+    <h2>What else changes the answer?</h2>
+    <p>We then changed one thing at a time and compared each set of answers with the first one:</p>
+    <table class="spec">
+      <thead><tr><th>What we changed</th><th>Same answers</th></tr></thead>
+      <tbody>
+        <tr><td>Restarted the server</td><td>20 of 20</td></tr>
+        <tr><td>4 processor threads instead of 6</td><td>20 of 20</td></tr>
+        <tr><td>Code for older processors (without AVX2)</td><td>10 of 20</td></tr>
+        <tr><td>Same model in a larger, more precise file</td><td>6 of 20</td></tr>
+        <tr><td>Another server program (vLLM), with the model file it uses</td><td>2 of 20</td></tr>
+      </tbody>
+    </table>
+    <p>Different words are not always a different meaning. In every setup the capital of Australia was Canberra and 17 times 23 was 391. But one question asked for a short reply to a customer
+      who wants a refund too late. One setup refused to help, and another wrote a reply with the rules mixed up.</p>
+    <p>So "we tested it at temperature 0" holds for the exact setup you tested: this file, this server, this kind of machine.</p>
+
+    <h2>And on a busy server with a GPU?</h2>
+    <p>We had no GPU for this test. On our processor, vLLM gave the same answer every time, 85 out of 85, also while other clients kept it busy.</p>
+    <p>On GPUs, others have measured something else. A server handles several people's questions together in one batch, and the size of the batch can change the
+      rounding. <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines</a> asked one question 1,000
+      times at temperature 0 and got 80 different answers. vLLM's documentation says it
+      <a href="https://docs.vllm.ai/en/stable/usage/reproducibility/">"does not guarantee the reproducibility of the results by default, for the sake of performance"</a>.
+      Your answer can then depend on how many other people are asking at that moment.</p>
+
+    <h2>How to get the same answer every time</h2>
+    <ol>
+      <li><strong>Check whether you have the problem.</strong> Ask the same question a few times, once right after a restart, and compare:
+        <pre><code>for i in 1 2 3 4; do
+  curl -s http://localhost:8080/v1/chat/completions \
+    -H 'Content-Type: application/json' \
+    -d '{"model": "m", "temperature": 0, "max_tokens": 100,
+         "messages": [{"role": "user", "content":
+           "Suggest a name for a small bakery and say why."}]}' \
+    | jq -r '.choices[0].message.content' | sha256sum
+done</code></pre>
+        Put your server's address and model name in. Four equal lines are a good sign, not a proof. Use several questions with long answers, and repeat it while the server is busy.</li>
+      <li><strong>In llama.cpp, switch the prompt cache off</strong> where repeatability matters more than speed: start the server with <code>--no-cache-prompt</code>, or send
+        <code>"cache_prompt": false</code> with a request. Both gave us 20 of 20 again. The server then works through every question from the start.</li>
+      <li><strong>In vLLM on a supported GPU,</strong> there is a <a href="https://docs.vllm.ai/en/stable/features/batch_invariance/">setting for it</a>,
+        <code>VLLM_BATCH_INVARIANT=1</code>. It is in beta and can cost speed. We have not tested it.</li>
+      <li><strong>Pin everything:</strong> the exact model file, the server version and the type of machine.</li>
+    </ol>
+
+    <h2>Better: do not depend on it</h2>
+    <p>If a test expects the exact words of a long answer, it can fail one day although nothing is wrong. Check what matters instead:</p>
+    <ul>
+      <li>Ask for something short with one right answer: a number, a name, yes or no.</li>
+      <li>Look for the fact in the answer ("contains Canberra"), not for the whole sentence.</li>
+      <li>Ask several questions and decide how many must be right.</li>
+      <li>Run the test again after every change of model file, server or machine.</li>
+    </ul>
+    <p>We learned this ourselves. A test question in our own quick start expected only a number, and on one machine the model answered <code>4 -</code>
+      instead of <code>4</code>. We <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md#a100-mig-run-2026-12-29">changed the test</a> to ask for a shorter answer.</p>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>Other models.</strong> We used one very small model, Qwen2.5-0.5B-Instruct, with answers of at most 100 word pieces. Its answers are often poor, and that is not the point here. Larger
+        models can behave differently.</li>
+      <li><strong>Real old computers.</strong> We ran everything on one recent computer and made the server use its code for older processors. Those are the processors without AVX2,
+        roughly from before 2013. Its code for the generation after that gave the same 20 answers as the normal setup.</li>
+      <li><strong>Other versions.</strong> llama.cpp build 13719 and vLLM 0.36.0 for processors, both in Docker.</li>
+    </ul>
+
+    <h2>Where Amphora fits</h2>
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> does not make a model repeat itself. On Kubernetes, once you set it up, it can ask a new model version your test questions before the
+      version gets traffic. It asks at temperature 0, but because that is no guarantee, an answer can be compared as a number, by a fact it must contain or by a pattern, and you decide how many
+      questions must pass. It asks each question directly, without the model's chat format. The check runs in the setup that will serve, so a different server or machine is tested too. Amphora is in beta and has not
+      had an independent security review; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Do your tests expect the same words twice? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
+        Next: <a href="/blog/2026-12-26-test-new-model-version/">how to test a new model version before users get it</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Amphora</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/amphoralabs/amphora">GitHub</a>
+      <a href="https://github.com/amphoralabs/amphora/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://artifacthub.io/packages/helm/amphora/amphora">Artifact Hub</a>
+      <a href="https://github.com/amphoralabs/amphora/security/policy">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/impressum/">Impressum</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -182,7 +182,8 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
       serving one and promotes it only after a health probe, canary prompts with expected answers and, optionally,
       your own test service. With a rollout, it takes traffic in steps and is rolled back when its error rate goes
       over your limit; the old version keeps serving. You can also
-      <a href="/blog/2026-12-26-test-new-model-version/">do the same steps by hand</a>.</p>
+      <a href="/blog/2026-12-26-test-new-model-version/">do the same steps by hand</a>. Do not count on the
+      same words twice: <a href="/blog/2026-12-29-temperature-0-not-deterministic/">temperature 0 is not always deterministic</a>.</p>
 
     <h2>7. Keep it in its region, and on record</h2>
     <p>With <code>allowedRegions</code>, a model is placed only on nodes whose region label is listed, and one
