@@ -61,10 +61,10 @@
     <h2>Check your copy</h2>
     <p>Install the tools (<code>model-signing</code> 1.1.1 needs the last two but does not install them):</p>
     <pre><code>pip install huggingface_hub model-signing==1.1.1 certifi pyOpenSSL</code></pre>
-    <p>Then download exactly the signed files and check them. Any other file in the folder makes the check fail, so the download tool's own
-      <code>.cache</code> folder has to go first.</p>
+    <p>Then download exactly the signed files and check them. Any other file in the folder makes the check fail (only Git's own, such as
+      <code>.gitattributes</code>, are ignored), so the download tool's <code>.cache</code> folder has to go first.</p>
 {{commands}}
-    <p>The last command prints <code>Verification succeeded</code>. If a file was changed, added or removed, it fails and names the file.</p>
+    <p>The last command prints <code>Verification succeeded</code>. If a signed file was changed or removed, or another file added, it fails and names the file.</p>
 
     <h2>Who signs</h2>
     <p>A <a href="https://github.com/amphoralabs/amphora-site/blob/main/.github/workflows/sign-models.yml">public workflow</a> in this website's
@@ -77,7 +77,7 @@ issuer    {{issuer}}</code></pre>
     <p>Amphora can check the signature on Kubernetes before the model server starts, and refuse the folder if it does not match. Give the manager
       the identity and issuer above and Sigstore's trusted root file, as the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">installation guide</a> shows under "require signed model files".
-      Whoever trusts this identity trusts every model it signs. To approve models yourself,
+      Whoever trusts this identity trusts every model it signs, also one we withdraw later: Amphora does not read our list. To approve models yourself,
       <a href="/blog/2026-12-24-sign-hugging-face-model/">sign them with your own key</a>.</p>
 
     <div class="post-end">
