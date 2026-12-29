@@ -47,17 +47,18 @@ Opening a page file directly shows it without its header and footer.
 ## Model data
 
 The workflow `models.yml` runs `tools/collect.mjs` every day, commits `data/models.json` to `main` and deploys: pull before
-you start work. When too many models cannot be read it fails and the old data stays. By hand:
+you start work. When too many models cannot be read it fails and the old data stays. It also fails,
+without naming the model, when a `.safetensors` file holds something else: that needs a private look before it is published. A
+run by hand prints the names. When a finding may be public, add it to `data/reviewed.json` as `"model name/file"`. By hand:
 
 ```bash
 node tools/collect.mjs && python3 build.py
-node --test tools/rules.test.mjs && python3 tools/fetch_signed_test.py
+node --test tools/rules.test.mjs tools/review.test.mjs && python3 tools/fetch_signed_test.py
 ```
 
 The texts state findings, the version and the date, and what was not checked. They never call a model safe or harmful.
 
-`data/models.json` is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (source: amphora.sh). File names,
-download numbers and licenses in it come from Hugging Face.
+The licenses of the data and of everything else are in [LICENSE.md](LICENSE.md).
 
 ## Signing models
 

@@ -2,6 +2,7 @@
 // .github/workflows/models.yml; by hand: node tools/collect.mjs. On any doubt it fails and leaves the old file.
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { HUB, inspect, parse } from "../check/rules.js";
+import { reviewMessage, toReview } from "./review.mjs";
 
 const OUT = new URL("../data/models.json", import.meta.url);
 const HEADERS = { "User-Agent": "amphora.sh model table" };
@@ -43,16 +44,19 @@ const short = (files) => ({ count: files.length, first: files.slice(0, 5) });
 const lists = { overall: await top(""), text: await top("&pipeline_tag=text-generation") };
 const featured = JSON.parse(await readFile(new URL("../data/models/featured.json", import.meta.url)));
 const queue = [...new Set([...lists.overall, ...lists.text, ...featured])];
-const wanted = queue.length, models = [], failed = [];
+const reviewed = JSON.parse(await readFile(new URL("../data/reviewed.json", import.meta.url)));
+const wanted = queue.length, models = [], failed = [], review = [];
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (queue.length) {
     const id = queue.shift();
     const r = await inspect(id, hub).catch((e) => ({ error: e.message }));
     if (r.error) { failed.push(`${id}: ${r.error}`); continue; }
     // A list may use an old name of a renamed model; keep the name it was listed under.
+    review.push(...toReview([{ ...r, id }], reviewed));
     models.push({ ...r, id, leaveOut: endings([...r.python, ...r.pickle, ...r.otherContent, ...r.unknown]), signature: short(r.signature), python: short(r.python), pickle: short(r.pickle), otherContent: short(r.otherContent), unknown: short(r.unknown), disguised: short(r.disguised) });
   }
 }));
+if (review.length) throw new Error(reviewMessage(review, Boolean(process.env.GITHUB_ACTIONS)));
 if (failed.length) console.error(`not read:\n${failed.join("\n")}`);
 if (failed.length > wanted * 0.03 || featured.some((id) => !models.some((m) => m.id === id))) throw new Error(`${failed.length} of ${wanted} models could not be read; the old data stays`);
 models.sort((a, b) => b.downloads - a.downloads || (a.id < b.id ? -1 : 1));
@@ -60,4 +64,4 @@ const data = { checked: new Date().toISOString().slice(0, 16) + "Z", lists: { ov
 await writeFile(new URL(OUT.href + ".tmp"), JSON.stringify(data, null, 1) + "\n");
 await rename(new URL(OUT.href + ".tmp"), OUT);
 console.log(`${models.length} models, ${models.reduce((n, m) => n + m.opened, 0)} weight files opened; signature files in ${models.filter((m) => m.signature.count).length}`);
-for (const m of models) if (m.disguised.count || m.signature.count) console.log(`look at ${m.id}: disguised ${m.disguised.count}, signature ${m.signature.count}`);
+for (const m of models) if (m.signature.count) console.log(`has a signature file: ${m.id}`);
