@@ -369,3 +369,17 @@ section.tint { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
 @media (max-width: 640px) {
   .consent { left: 1rem; max-width: none; }
 }
+
+/* Model check and model table */
+.check-form { margin: 2rem 0; }
+.check-form label { font-weight: 500; }
+.check-form div { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.check-form input, .filter input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.check-form .hint { font-size: 0.875rem; color: var(--muted); }
+#result { overflow-wrap: anywhere; }
+#result .btn { margin-top: 1rem; }
+.filter { display: block; margin-top: 2rem; }
+.filter[hidden] { display: none; }
+.table-scroll { overflow-x: auto; }
+.models table.spec td:not(:first-child) { white-space: nowrap; }
+.models table.spec td:first-child { min-width: 14rem; overflow-wrap: anywhere; }

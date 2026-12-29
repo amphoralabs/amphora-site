@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is {{name}} signed? What its files contain · Amphora</title>
+  <meta name="description" content="{{summary}}" />
+  <link rel="canonical" href="https://amphora.sh/models/{{slug}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/models/{{slug}}/">
+  <meta property="og:title" content="Is {{name}} signed? What its files contain · Amphora">
+  <meta property="og:description" content="{{summary}}">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=e369f7b3">
+  <script defer src="/consent.js?v=edbae27c"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/models/">Models</a> · Checked {{checked}}</p>
+    <h1>{{id}}: what is in the files</h1>
+    <p class="intro">{{summary}}</p>
+    <table class="spec">
+      <tbody>
+{{facts}}
+      </tbody>
+    </table>
+    <p>Version checked: <a href="https://huggingface.co/{{id}}/tree/{{sha}}"><code>{{short}}</code></a>.
+      <a href="/check/#{{id}}">Check the newest version now</a>.</p>
+
+    <h2>Good to know</h2>
+{{note}}
+{{download}}
+    <h2>What this does not tell you</h2>
+    <ul>
+      <li><strong>Whether a model is harmful.</strong> We read file names, <code>config.json</code> and the first 16 bytes of files with a pickle
+        or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
+      <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
+      <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such
+        as GGUF, ONNX and Keras, are not opened.</li>
+    </ul>
+
+    <div class="post-end">
+      <p>Next: <a href="/blog/2026-12-24-sign-hugging-face-model/">sign the model yourself and check it before it loads</a>. Is something wrong, or is
+        this your model? <a href="mailto:hello@amphora.sh">hello@amphora.sh</a></p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

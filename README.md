@@ -14,6 +14,14 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 - `guides/` — evergreen guides, one question each: `index.html` (list) and one folder per guide (TechArticle
   JSON-LD with breadcrumbs, `card.png`); a new guide also goes into `sitemap.xml`, `llms.txt` and the list's JSON-LD
 - `blog/` — blog: `index.html` (post list), `feed.xml` (Atom feed), `post-template.html` (copy for each post)
+- `check/` — the model check: `check.js` (page) and `rules.js` (what is read from Hugging Face and how it is judged,
+  shared with `tools/collect.mjs`). After changing either, update the `?v=` in `check/index.html` and in the first line of `check.js`
+- `data/` — `models.json` (what the most downloaded models contain, written by `tools/collect.mjs`, never by hand),
+  `models/` (`featured.json`: the models with their own page; one text per page, whose first line names the version it
+  was written for) and `signed.json` (the model versions and files we sign)
+- `templates/` — the model table (`/models/`) and a model's page, filled in by `build.py` from `data/`, which also adds
+  them to the sitemap. `models.js` filters the table
+- `tools/` — `collect.mjs`, `fetch_signed.py` (downloads and checks the files to sign), the pinned signing tool, tests
 - `privacy/`, `impressum/` — privacy notice and legal notice, linked from every footer, `noindex`. Update the privacy
   notice (and its date) when the site, analytics, email or booking service changes
 - `style.css` — styles for the landing page. Browsers cache it for hours: after changing it, update the
@@ -35,6 +43,30 @@ python3 build.py && python3 -m http.server -d _site   # http://localhost:8000
 ```
 
 Opening a page file directly shows it without its header and footer.
+
+## Model data
+
+The workflow `models.yml` runs `tools/collect.mjs` every day, commits `data/models.json` to `main` and deploys: pull before
+you start work. When too many models cannot be read it fails and the old data stays. By hand:
+
+```bash
+node tools/collect.mjs && python3 build.py
+node --test tools/rules.test.mjs && python3 tools/fetch_signed_test.py
+```
+
+The texts state findings, the version and the date, and what was not checked. They never call a model safe or harmful.
+
+`data/models.json` is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (source: amphora.sh). File names,
+download numbers and licenses in it come from Hugging Face.
+
+## Signing models
+
+The workflow `sign-models.yml`, started by hand, downloads the files listed in `data/signed.json` at a fixed version,
+compares them with the hashes Hugging Face lists, refuses anything but data formats, and signs them with
+[OpenSSF Model Signing](https://github.com/sigstore/model-transparency). There is no key: the signer is the workflow's own
+identity (`identity` in `data/signed.json`), so change its file name or branch only on purpose. Every signature is entered in
+Sigstore's public log and stays there. To update the pinned tool, run `pip-compile --generate-hashes --strip-extras` on
+`tools/signing-requirements.in` with the Python version of the runner.
 
 ## Adding a blog post
 

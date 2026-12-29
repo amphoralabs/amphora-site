@@ -1,0 +1,16 @@
+[
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "BAAI/bge-m3",
+  "openai-community/gpt2",
+  "google-bert/bert-base-uncased",
+  "deepseek-ai/DeepSeek-R1",
+  "deepseek-ai/DeepSeek-V3.2",
+  "Qwen/Qwen3-0.6B",
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+  "openai/gpt-oss-20b",
+  "meta-llama/Llama-3.1-8B-Instruct",
+  "microsoft/Florence-2-base",
+  "nomic-ai/nomic-embed-text-v1.5",
+  "openai/clip-vit-base-patch32",
+  "hexgrad/Kokoro-82M"
+]

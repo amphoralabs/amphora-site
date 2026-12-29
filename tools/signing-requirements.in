@@ -1,0 +1,4 @@
+# model-signing 1.1.1 needs certifi and pyOpenSSL but does not install them.
+model-signing==1.1.1
+certifi
+pyOpenSSL

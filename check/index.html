@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check a Hugging Face model: signature, pickle, custom code · Amphora</title>
+  <meta name="description" content="Type a model name and see whether it has a signature file, pickle weights, Python files or custom code. Runs in your browser; nothing is installed." />
+  <link rel="canonical" href="https://amphora.sh/check/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/check/">
+  <meta property="og:title" content="Check a Hugging Face model: signature, pickle, custom code · Amphora">
+  <meta property="og:description" content="Type a model name and see whether it has a signature file, pickle weights, Python files or custom code. Runs in your browser; nothing is installed.">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=e369f7b3">
+  <script type="module" src="/check/check.js?v=c4911eaf"></script>
+  <script defer src="/consent.js?v=edbae27c"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="kicker">Model check</p>
+    <h1>What is in a Hugging Face model?</h1>
+    <p class="intro">Type a model name to see whether it has a signature file, weights that can run code when loaded, Python files or custom
+      code. The check reads file names and the first bytes of weight files, before you download anything.</p>
+    <form id="check" class="check-form">
+      <label for="model">Model name or Hugging Face link</label>
+      <div>
+        <input id="model" type="text" placeholder="Qwen/Qwen3-0.6B" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button class="btn primary" type="submit">Check</button>
+      </div>
+      <p class="hint">Your browser asks Hugging Face directly when you click "Check", so Hugging Face sees your IP address and the model. The name is
+        not sent to us. <a href="/privacy/#model-check">Privacy notice</a></p>
+    </form>
+    <noscript><p>This check needs JavaScript. The <a href="/models/">table of popular models</a> works without it.</p></noscript>
+    <section id="result" aria-live="polite"></section>
+    <h2>What this does not tell you</h2>
+    <ul>
+      <li><strong>Whether a model is harmful.</strong> We read file names, <code>config.json</code> and the first 16 bytes of files with a pickle
+        or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
+      <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
+      <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such
+        as GGUF, ONNX and Keras, are not opened.</li>
+    </ul>
+
+    <div class="post-end">
+      <p>See also: <a href="/models/">the most downloaded models, checked daily</a> and
+        <a href="/blog/2026-12-24-sign-hugging-face-model/">how to sign a model yourself</a>.
+        Something wrong? <a href="mailto:hello@amphora.sh">hello@amphora.sh</a></p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

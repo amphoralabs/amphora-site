@@ -25,6 +25,11 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 - [GPU validation](https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md)
 - [Helm chart on Artifact Hub](https://artifacthub.io/packages/helm/amphora/amphora)
 
+## Model check
+
+- [Most downloaded Hugging Face models](https://amphora.sh/models/): refreshed daily; signature file, pickle and safetensors weights, Python files, custom code. Findings from file names, `config.json` and the first 16 bytes of weight files, not a malware scan. Data: [JSON](https://amphora.sh/models/data.json), CC BY 4.0
+- [Check a model](https://amphora.sh/check/): the same look at any public Hugging Face model, run in the browser
+
 ## Guides
 
 - [How to sign AI models and verify them on Kubernetes](https://amphora.sh/guides/sign-models-kubernetes/): OpenSSF Model Signing with your own key, NVIDIA NGC certificates or keyless Sigstore, verified before the server starts
