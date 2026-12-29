@@ -5,12 +5,15 @@ const MAX_FILES = 200;
 
 // A link to a result carries the model after "#", which browsers do not send. Take it out of the address before the
 // analytics script runs, and wait for a click: nothing is requested from Hugging Face before that.
-if (location.hash.length > 1) {
+function takeName() {
+  if (location.hash.length < 2) return;
   let name = "";
   try { name = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not a valid address */ }
   input.value = name;
   history.replaceState(null, "", location.pathname);
 }
+takeName();
+addEventListener("hashchange", takeName);
 
 function el(tag, text, children = []) {
   const e = document.createElement(tag);
