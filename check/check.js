@@ -68,10 +68,10 @@ function show(r) {
 
   const why = refusals(r), next = [];
   next.push(el("p", why.length
-    ? `Even if it were signed, Amphora's model file check would refuse the whole folder: ${why.join("; ")}. Download only what your server needs.`
+    ? `Even if it were signed, Amphora's model file check would by default refuse the whole folder: ${why.join("; ")}. Download only what your server needs.`
     : r.disguised.length ? "A file named .safetensors holds something else. Find out what it is before you load this model."
     : r.pickle.length && r.safetensors ? "This model has pickle files beside the safetensors ones. Leave them out when you download it."
-    : "Amphora's model file check has no reason to refuse these file types. It would still start the model only with a signature by someone you trust."));
+    : "Amphora's model file check has no reason to refuse these file types. Set up with the signers you trust, it also needs a signature by one of them."));
   next.push(el("p", "", [link("How to download a fixed version and sign it yourself", "/blog/2026-12-24-sign-hugging-face-model/")]));
 
   const share = el("button", "Copy a link to this check");
