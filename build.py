@@ -150,6 +150,35 @@ def model_pages():
     return pages, f"{when:%Y-%m-%d}"
 
 
+def signed_page():
+    """The page of the models we signed, and the same list as JSON."""
+    data = json.loads((ROOT / "data/signed.json").read_text())
+    rows, commands, models = [], [], []
+    for m in data["models"]:
+        name = slug(m["id"])
+        if not (ROOT / "signatures" / f"{name}.sig").exists():
+            continue
+        if not m.get("signed"):
+            sys.exit(f"data/signed.json: {m['id']} has a signature but no date")
+        withdrawn = m.get("withdrawn")
+        models.append({**m, "signature": f"{SITE}/signatures/{name}.sig", "withdrawn": withdrawn})
+        rows.append(f"""        <tr><td>{m['id']}</td><td><a href="https://huggingface.co/{m['id']}/tree/{m['revision']}"><code>{m['revision'][:12]}</code></a></td>
+          <td><a href="/signatures/{name}.sig">{name}.sig</a></td><td>{m['signed']}</td><td>{"Withdrawn: " + html.escape(withdrawn) if withdrawn else "Active"}</td></tr>""")
+        if not withdrawn:
+            commands.append(f"""    <details{"" if commands else " open"}><summary>{m['id']}</summary>
+    <pre><code>hf download {m['id']} --revision {m['revision']} \\
+  --local-dir {name} \\
+  {" ".join(m['files'])}
+rm -r {name}/.cache
+curl -fO {SITE}/signatures/{name}.sig
+model_signing verify sigstore {name} --signature {name}.sig \\
+  --identity {data['identity']} \\
+  --identity_provider {data['issuer']}</code></pre></details>""")
+    page = replace((ROOT / "templates/signed.html").read_text(), {
+        "count": str(len(models)), "rows": "\n".join(rows), "commands": "\n".join(commands), "identity": data["identity"], "issuer": data["issuer"]})
+    return page, json.dumps({**data, "models": models}, indent=1) + "\n"
+
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
@@ -220,8 +249,10 @@ def main():
     sources = {f: (ROOT / f).read_text() for f in files if f.endswith(".html")}
     made, checked = model_pages()
     sources.update(made)
+    sources["signed/index.html"], signed_list = signed_page()
     pages = {f: fill(f, text, partials) for f, text in sources.items()}
-    copies = {"sitemap.xml": (ROOT / "sitemap.xml").read_text(), "models/data.json": (ROOT / "data/models.json").read_text()}
+    copies = {"sitemap.xml": (ROOT / "sitemap.xml").read_text(), "models/data.json": (ROOT / "data/models.json").read_text(),
+              "signed/list.json": signed_list}
     entries = "".join(f"  <url><loc>{SITE}/{posixpath.dirname(f)}/</loc><lastmod>{checked}</lastmod></url>\n" for f in made)
     copies["sitemap.xml"] = copies["sitemap.xml"].replace("</urlset>", entries + "</urlset>")
     files = sorted({*files, *pages, *copies})

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open models signed by Amphora · Amphora</title>
+  <meta name="description" content="Signatures for fixed versions of popular open models: check that your copy matches what the publisher released, with OpenSSF Model Signing." />
+  <link rel="canonical" href="https://amphora.sh/signed/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/signed/">
+  <meta property="og:title" content="Open models signed by Amphora · Amphora">
+  <meta property="og:description" content="Signatures for fixed versions of popular open models: check that your copy matches what the publisher released, with OpenSSF Model Signing.">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=e369f7b3">
+  <script defer src="/consent.js?v=edbae27c"></script>
+  <style>.post details { margin: 0.75rem 0; } .post summary { cursor: pointer; }</style>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap post">
+    <p class="kicker">Signed models</p>
+    <h1>Open models signed by Amphora</h1>
+    <p class="intro">Signatures for fixed versions of {{count}} popular open models. With one, you can check that every file in your copy is the
+      file the publisher released on Hugging Face. We did not make these models.</p>
+
+    <h2>What our signature says</h2>
+    <p>On the day we signed, for the version and files we list:</p>
+    <ul>
+      <li>the files matched the hashes Hugging Face lists for the publisher's version;</li>
+      <li>the weights are in the safetensors format, which holds only data;</li>
+      <li>there is no Python or pickle file among them, and no configuration names custom code.</li>
+    </ul>
+    <p><strong>It does not say</strong> that the model is harmless, accurate or fit for your use, and it is not the publisher's signature. We did
+      not look for hidden behaviour in the weights and did not run the model.</p>
+
+    <h2>The models</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Signed models">
+    <table class="spec">
+      <thead><tr><th>Model</th><th>Version</th><th>Signature</th><th>Signed</th><th>Status</th></tr></thead>
+      <tbody>
+{{rows}}
+      </tbody>
+    </table>
+    </div>
+    <p>The same list, with the files of each model, as <a href="/signed/list.json">JSON</a>. If we learn that we should not have signed a version,
+      its status here changes to "withdrawn", with the reason. The signature itself still verifies then, because the files are the same: look at
+      this list before you trust a new copy.</p>
+
+    <h2>Check your copy</h2>
+    <p>Install the tools (<code>model-signing</code> 1.1.1 needs the last two but does not install them):</p>
+    <pre><code>pip install huggingface_hub model-signing==1.1.1 certifi pyOpenSSL</code></pre>
+    <p>Then download exactly the signed files and check them. Any other file in the folder makes the check fail (only Git's own, such as
+      <code>.gitattributes</code>, are ignored), so the download tool's <code>.cache</code> folder has to go first.</p>
+{{commands}}
+    <p>The last command prints <code>Verification succeeded</code>. If a signed file was changed or removed, or another file added, it fails and names the file.</p>
+
+    <h2>Who signs</h2>
+    <p>A <a href="https://github.com/amphoralabs/amphora-site/blob/main/.github/workflows/sign-models.yml">public workflow</a> in this website's
+      repository downloads the files, compares them and signs. We keep no signing key: the signer is the workflow's own identity, confirmed by
+      GitHub, and every signature is in Sigstore's public log.</p>
+    <pre><code>identity  {{identity}}
+issuer    {{issuer}}</code></pre>
+
+    <h2>Require it before a model starts</h2>
+    <p>Amphora can check the signature on Kubernetes before the model server starts, and refuse the folder if it does not match. Give the manager
+      the identity and issuer above and Sigstore's trusted root file, as the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">installation guide</a> shows under "require signed model files".
+      Whoever trusts this identity trusts every model it signs, also one we withdraw later: Amphora does not read our list. To approve models yourself,
+      <a href="/blog/2026-12-24-sign-hugging-face-model/">sign them with your own key</a>.</p>
+
+    <div class="post-end">
+      <p>Is something wrong with one of these versions? <a href="mailto:hello@amphora.sh">hello@amphora.sh</a></p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

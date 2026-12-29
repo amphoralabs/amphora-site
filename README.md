@@ -65,7 +65,13 @@ The workflow `sign-models.yml`, started by hand, downloads the files listed in `
 compares them with the hashes Hugging Face lists, refuses anything but data formats, and signs them with
 [OpenSSF Model Signing](https://github.com/sigstore/model-transparency). There is no key: the signer is the workflow's own
 identity (`identity` in `data/signed.json`), so change its file name or branch only on purpose. Every signature is entered in
-Sigstore's public log and stays there. To update the pinned tool, run `pip-compile --generate-hashes --strip-extras` on
+Sigstore's public log and stays there.
+
+A person then checks the artifact (`modelverify` and `model_signing verify sigstore`), copies the files to `signatures/`, sets
+`signed` (the date) for each model in `data/signed.json` and opens a pull request; `build.py` makes `/signed/` from them. To
+withdraw a signature, set `withdrawn` to the reason and leave the file: the page and `/signed/list.json` then say so.
+
+To update the pinned tool, run `pip-compile --generate-hashes --strip-extras` on
 `tools/signing-requirements.in` with the Python version of the runner.
 
 ## Adding a blog post
