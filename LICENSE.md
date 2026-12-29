@@ -6,7 +6,7 @@
 share them, also commercially, if you name amphora.sh as the source, with a link. File names, download numbers and the models'
 licenses in them come from Hugging Face.
 
-**Everything else: © Amphora, all rights reserved.** This includes the blog posts, guides and other texts, the design, the code of
+**Everything else: © 2026 Amphora, all rights reserved.** This includes the blog posts, guides and other texts, the design, the code of
 the site, the images and the Amphora name and logo.
 
 **Not ours, under their own terms:**
