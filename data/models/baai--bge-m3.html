@@ -1,0 +1,6 @@
+<!-- written for 5617a9f61b028005a4858fdac845db406aefb181 -->
+    <p>The main weights exist only as pickle: there is no safetensors file to choose instead. Besides <code>pytorch_model.bin</code>, two small
+      extra layers for sparse and multi-vector search are pickle files too. There is also an ONNX version.</p>
+    <p>If your rules forbid pickle, use the ONNX files if dense vectors are
+      enough for you (they do not include the sparse and multi-vector layers), or convert the weights to safetensors yourself in an isolated environment and sign
+      the result.</p>

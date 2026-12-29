@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popular Hugging Face models: signed, pickle, custom code? · Amphora</title>
+  <meta name="description" content="The most downloaded models on Hugging Face, checked daily: signature files, pickle and safetensors weights, Python files and custom code." />
+  <link rel="canonical" href="https://amphora.sh/models/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amphora.sh/models/">
+  <meta property="og:title" content="Popular Hugging Face models: signed, pickle, custom code? · Amphora">
+  <meta property="og:description" content="The most downloaded models on Hugging Face, checked daily: signature files, pickle and safetensors weights, Python files and custom code.">
+  <meta property="og:image" content="https://amphora.sh/social/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amphora">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=e369f7b3">
+  <script defer src="/models.js?v=69369aaa"></script>
+  <script defer src="/consent.js?v=edbae27c"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap post models">
+    <p class="kicker">Model check</p>
+    <h1>What is in the most downloaded AI models?</h1>
+    <p class="intro">{{count}} models: the 100 most downloaded on Hugging Face and the 100 most downloaded for text generation, plus a few we describe in
+      more detail. {{signed}} Checked {{checked}}.</p>
+    <label class="filter" hidden>Find a model <input id="filter" type="search" placeholder="for example: bge" autocomplete="off" spellcheck="false"></label>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Models">
+    <table class="spec" id="models">
+      <thead><tr><th>Model</th><th>Downloads, 30 days</th><th>Signature file</th><th>Pickle files</th><th>Safetensors files</th><th>Python files</th><th>Custom code in config</th></tr></thead>
+      <tbody>
+{{rows}}
+      </tbody>
+    </table>
+    </div>
+    <p id="none" hidden>No model in this table matches. <a href="/check/">Check any public model</a>.</p>
+
+    <h2>How to read it</h2>
+    <ul>
+      <li><strong>Signature file:</strong> lets you check who released the files and that nobody changed them.
+        <a href="/guides/sign-models-kubernetes/">How signing works</a>.</li>
+      <li><strong>Pickle:</strong> a weight format that can run code when it is loaded. It was the usual format for years, so finding it is not a sign
+        of bad intent. We open the files whose ending is usual for pickle, such as <code>.bin</code>, <code>.pt</code> or <code>.ot</code>, and count those that are.</li>
+      <li><strong>Safetensors:</strong> a weight format that holds only data. If a model has both, use this one.</li>
+      <li><strong>Python files:</strong> often only training or example scripts. They matter when the next column says yes.</li>
+      <li><strong>Custom code in config:</strong> the model asks the server to load Python code. It runs only if you allow remote code.</li>
+      <li><strong>?</strong> means that some files could not be read, usually because the model needs approval. Its safetensors files are then
+        counted by name.</li>
+    </ul>
+    <h2>What this does not tell you</h2>
+    <ul>
+      <li><strong>Whether a model is harmful.</strong> We read file names, the configuration and the first 16 bytes of files with a pickle
+        or safetensors ending. We do not scan for malware and do not run the model. Hugging Face shows its own scan results next to the files.</li>
+      <li><strong>Whether a signature is valid.</strong> We only look for a file whose name suggests one.</li>
+      <li><strong>Everything that can run code.</strong> A pickle file without the usual marker at its start is not recognised, and other formats, such
+        as GGUF, ONNX and Keras, are not opened.</li>
+    </ul>
+
+    <h2>Use the data</h2>
+    <p>The table is available as <a href="/models/data.json">JSON</a> under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it freely and name amphora.sh as the source. File names, download
+      numbers and licenses come from Hugging Face.</p>
+
+    <div class="post-end">
+      <p>Not in the table? <a href="/check/">Check any public model</a>. Is something wrong, or is this your model and you want to add something?
+        <a href="mailto:hello@amphora.sh">hello@amphora.sh</a></p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

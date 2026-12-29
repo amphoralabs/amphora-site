@@ -11,5 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test the model check and the signing checks
+        run: |
+          node --test tools/rules.test.mjs
+          python3 tools/fetch_signed_test.py
       - name: Build and check the site
         run: python3 build.py

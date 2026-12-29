@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=9dd66fc2">
+  <link rel="stylesheet" href="/style.css?v=e369f7b3">
   <meta name="author" content="Ramin Fazli">
   <script type="application/ld+json">
 {
@@ -125,7 +125,8 @@ cosign sign --key cosign.key registry.example/vllm-openai@sha256:&lt;digest&gt;<
     <ul>
       <li>Serve from a folder you reviewed and signed with
         <a href="/guides/sign-models-kubernetes/">OpenSSF Model Signing</a>, not from a hub name resolved at start.</li>
-      <li>Keep only safetensors weights; delete pickle copies (<code>.bin</code>, <code>.pt</code>).</li>
+      <li>Keep only safetensors weights; delete pickle copies (<code>.bin</code>, <code>.pt</code>).
+        <a href="/models/">What the most downloaded models contain</a>.</li>
       <li>Leave <code>--trust-remote-code</code> off. It lets <code>config.json</code> import Python files shipped
         with the model (<a href="/blog/2026-12-22-config-json-runs-code/">how that works</a>).</li>
     </ul>
