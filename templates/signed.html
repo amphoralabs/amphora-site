@@ -75,7 +75,7 @@ issuer    {{issuer}}</code></pre>
 
     <h2>Require it before a model starts</h2>
     <p>Amphora can check the signature on Kubernetes before the model server starts, and refuse the folder if it does not match. Give the manager
-      the identity and issuer above, as the
+      the identity and issuer above and Sigstore's trusted root file, as the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">installation guide</a> shows under "require signed model files".
       Whoever trusts this identity trusts every model it signs. To approve models yourself,
       <a href="/blog/2026-12-24-sign-hugging-face-model/">sign them with your own key</a>.</p>
