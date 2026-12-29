@@ -4,6 +4,11 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 
 ## Layout
 
+- `build.py` — builds the published site into `_site/`: copies the files and fills in the shared header and footer. It
+  stops, and nothing is published, when a page lacks either, an internal link or anchor is broken, or a page in
+  `sitemap.xml` does not exist. Runs on every pull request and before every deploy; needs only Python 3 and git
+- `partials/` — `header.html` and `footer.html`, one copy for all pages. A page holds the lines `<!-- header -->` and
+  `<!-- footer -->` where they go
 - `index.html` — landing page
 - `404.html` — not-found page
 - `guides/` — evergreen guides, one question each: `index.html` (list) and one folder per guide (TechArticle
@@ -22,6 +27,14 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 - `how-it-works.svg` — the diagram from the amphora README (`docs/images/how-it-works.svg`)
 - `CNAME` — custom domain (`amphora.sh`)
 - `.nojekyll` — disables Jekyll processing of the static HTML
+
+## Preview
+
+```bash
+python3 build.py && python3 -m http.server -d _site   # http://localhost:8000
+```
+
+Opening a page file directly shows it without its header and footer.
 
 ## Adding a blog post
 
