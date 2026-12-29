@@ -25,7 +25,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
 SITE = "https://amphora.sh"
-NOT_PUBLISHED = ("build.py", "partials/", "templates/", "tools/", "data/", ".github/", ".gitignore")
+NOT_PUBLISHED = ("build.py", "partials/", "templates/", "tools/", "data/", ".github/", ".gitignore", "LICENSE.md")
 NO_HEADER = {"404.html", "social/card.html"}  # pages with their own layout
 TEMPLATE = "blog/post-template.html"  # its links are placeholders
 CHECKER = "check/index.html"  # the fragment of a link to it is a model name, not a place in the page
