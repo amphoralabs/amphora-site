@@ -41,7 +41,7 @@ test("a model with every finding", async () => {
     "openvino/m.bin": "\0\0", "code/m.py": "", "model.sig": "", "w.gguf": "", "locked.pt": null }, { auto_map: { A: "m.X", B: ["other/repo--m.Y", null] } }, "manual"));
   assert.deepEqual([r.pickle, r.otherContent, r.disguised, r.python, r.signature, r.codeFrom],
     [["pytorch_model.bin"], ["openvino/m.bin"], ["x #1.safetensors"], ["code/m.py"], ["model.sig"], ["a/b", "other/repo"]]);
-  assert.deepEqual([r.safetensors, r.gguf, r.unreadable, r.opened, r.notOpened, r.gated, r.license], [2, 1, 1, 4, 0, true, "mit"]);
+  assert.deepEqual([r.safetensors, r.gguf, r.unreadable, r.opened, r.notOpened, r.gated, r.license], [1, 1, 1, 4, 0, true, "mit"]);
   assert.deepEqual(refusals(r), ["1 Python file", "3 files with a pickle ending beside safetensors"]);
   assert.deepEqual(r.unknown, ["locked.pt"]);
 });

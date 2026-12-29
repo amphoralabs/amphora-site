@@ -77,7 +77,7 @@ export async function inspect(name, hub, maxFiles = Infinity) {
   return {
     id, sha, downloads, gated: Boolean(gated), license: license ? license.slice(8) : null, files: files.length,
     signature: files.filter((f) => SIGNATURE_NAME.test(f)), python: files.filter((f) => CODE_NAME.test(f)), codeFrom,
-    safetensors: safetensors.length, gguf: files.filter((f) => /\.gguf$/i.test(f)).length,
+    safetensors: safetensors.length - disguised.length, gguf: files.filter((f) => /\.gguf$/i.test(f)).length,
     pickle: pickle.sort(), otherContent: otherContent.sort(), disguised: disguised.sort(), unreadable: unreadable.length,
     unknown: named.filter((f) => !open.includes(f) || unreadable.includes(f)).sort(), // a pickle ending, content not seen
     opened: open.length - unreadable.length, notOpened: named.length + safetensors.length - open.length,
@@ -89,6 +89,6 @@ export function refusals(r) {
   const reasons = [];
   if (r.python.length) reasons.push(`${r.python.length} Python file${r.python.length > 1 ? "s" : ""}`);
   const byName = [...r.pickle, ...r.otherContent, ...r.unknown].filter((f) => REFUSED_NAME.test(f)).length;
-  if (byName && r.safetensors) reasons.push(`${byName} file${byName > 1 ? "s" : ""} with a pickle ending beside safetensors`);
+  if (byName && r.safetensors + r.disguised.length) reasons.push(`${byName} file${byName > 1 ? "s" : ""} with a pickle ending beside safetensors`);
   return reasons;
 }
