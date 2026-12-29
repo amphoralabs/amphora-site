@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Temperature 0 is not always deterministic: same question, different answer · Amphora</title>
-  <meta name="description" content="At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it." />
+  <meta name="description" content="At temperature 0 an AI model should repeat itself. With llama.cpp's code for older processors, 9 of 20 answers changed when we asked again. Why, and how to stop it." />
   <link rel="canonical" href="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/">
   <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/">
   <meta property="og:title" content="Temperature 0 is not always deterministic: same question, different answer">
-  <meta property="og:description" content="At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it.">
+  <meta property="og:description" content="At temperature 0 an AI model should repeat itself. With llama.cpp's code for older processors, 9 of 20 answers changed when we asked again. Why, and how to stop it.">
   <meta property="og:image" content="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -59,7 +59,7 @@
       "@type": "BlogPosting",
       "@id": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/#post",
       "headline": "Temperature 0 is not always deterministic: same question, different answer",
-      "description": "At temperature 0 an AI model should repeat itself. We asked the same server the same 20 questions again, and 9 answers changed. Why, and how to stop it.",
+      "description": "At temperature 0 an AI model should repeat itself. With llama.cpp's code for older processors, 9 of 20 answers changed when we asked again. Why, and how to stop it.",
       "url": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/",
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/",
       "image": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/card.png",
@@ -112,7 +112,8 @@
       were the same. In another, 9 had changed.</p>
 
     <h2>What we found</h2>
-    <p>One of the questions was "Suggest a name for a small bakery and say why". Same server, same question, temperature 0:</p>
+    <p>One of the questions was "Suggest a name for a small bakery and say why". Same server (using its
+      code for older processors), same question, temperature 0:</p>
     <pre><code>First time:  "Bakery of the Seasons"
 Second time: "Sweet Harmony"</code></pre>
     <p>This is how many of the 20 questions got one and the same answer, word for word, in four rounds:</p>
@@ -139,7 +140,7 @@ Second time: "Sweet Harmony"</code></pre>
       nondeterministic results". It is on by default.</p>
 
     <h2>What else changes the answer?</h2>
-    <p>We then changed one thing at a time and compared each set of answers with the first one:</p>
+    <p>We then changed the setup and compared the first answers from each one with those from our normal setup:</p>
     <table class="spec">
       <thead><tr><th>What we changed</th><th>Same answers</th></tr></thead>
       <tbody>
@@ -147,7 +148,7 @@ Second time: "Sweet Harmony"</code></pre>
         <tr><td>4 processor threads instead of 6</td><td>20 of 20</td></tr>
         <tr><td>Code for older processors (without AVX2)</td><td>10 of 20</td></tr>
         <tr><td>Same model in a larger, more precise file</td><td>6 of 20</td></tr>
-        <tr><td>Another server program (vLLM), with the model file it uses</td><td>2 of 20</td></tr>
+        <tr><td>Another server program (vLLM), with the model file it uses, asked four questions at a time</td><td>2 of 20</td></tr>
       </tbody>
     </table>
     <p>Different words are not always a different meaning. In every setup the capital of Australia was Canberra and 17 times 23 was 391. But one question asked for a short reply to a customer
