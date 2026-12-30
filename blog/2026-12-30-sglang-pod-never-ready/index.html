@@ -160,7 +160,8 @@ livenessProbe:
   | select(.image | test("sglang"; "i")) | . as $c
   | ("readinessProbe", "livenessProbe") as $p
   | select($c[$p].httpGet.path // "" | test("^/health"))
-  | "\($d.metadata.namespace)/\($d.metadata.name) \($p) \($c[$p].timeoutSeconds)"'</code></pre>
+  | "\($d.metadata.namespace)/\($d.metadata.name) \($p)"
+    + " \($c[$p].timeoutSeconds)"'</code></pre>
     <p>Every line that ends in <code>1</code> has the problem.</p>
 
     <h2>Do not make the check faster</h2>
