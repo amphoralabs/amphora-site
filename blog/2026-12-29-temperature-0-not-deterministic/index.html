@@ -136,7 +136,8 @@ Second time: "Sweet Harmony"</code></pre>
     <h2 id="gpu">And on a busy server with a GPU?</h2>
     <p><em>Added on 30 December 2026. When we published this post, we had no GPU to test with.</em></p>
     <p>A server handles several people's questions together in one batch, and the size of the batch can change the rounding. So we ran vLLM on part of an
-      NVIDIA A100 and asked it five questions again and again at temperature 0: first with nobody else on the server, then while 48 other clients kept it busy.
+      NVIDIA A100 and asked it five questions again and again at temperature 0: first one at a time with nobody else on the server, then 16 at a time while 48 other clients
+      kept it busy.
       This is how many different answers each question got:</p>
     <table class="spec">
       <thead><tr><th>Question</th><th>Quiet server, asked 50 times</th><th>Busy server, asked 200 times</th></tr></thead>
@@ -149,8 +150,8 @@ Second time: "Sweet Harmony"</code></pre>
       </tbody>
     </table>
     <p>For two of the questions, the answer from the quiet server did not come back once in 200 tries on the busy one. A test on a quiet server would not have shown this.</p>
-    <p>Then we switched on vLLM's <a href="https://docs.vllm.ai/en/stable/features/batch_invariance/">setting for repeatable answers</a> and did the same again. Every question got one
-      answer, quiet or busy, all 200 times.</p>
+    <p>Then we switched on vLLM's <a href="https://docs.vllm.ai/en/stable/features/batch_invariance/">setting for repeatable answers</a> and asked again. Every question got one
+      answer: the same in 20 tries on the quiet server and in 200 on the busy one.</p>
     <p>Others have measured the same effect: <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines</a> asked one question 1,000
       times at temperature 0 and got 80 different answers. vLLM's documentation says it
       <a href="https://docs.vllm.ai/en/stable/usage/reproducibility/">"does not guarantee the reproducibility of the results by default, for the sake of performance"</a>.</p>
@@ -188,7 +189,8 @@ done</code></pre>
 
     <h2>What this does not cover</h2>
     <ul>
-      <li><strong>Other models.</strong> We used one very small model, Qwen2.5-0.5B-Instruct, with answers of at most 100 word pieces, and on the GPU a slightly larger one, Qwen2.5-1.5B-Instruct, with at most 200. Its answers are often poor, and that is not the point here. Larger
+      <li><strong>Other models.</strong> We used two very small models: Qwen2.5-0.5B-Instruct, with answers of at most 100 word pieces, and on the GPU
+        Qwen2.5-1.5B-Instruct, with at most 200. Their answers are often poor, and that is not the point here. Larger
         models can behave differently.</li>
       <li><strong>Real old computers.</strong> Apart from the GPU test, we ran everything on one recent computer and made the server use its code for older processors. That code is for processors without AVX2: mostly older ones, and some cheaper ones made since. Its code for Haswell, an early
         processor generation with AVX2, gave the same 20 answers as the normal setup.</li>
