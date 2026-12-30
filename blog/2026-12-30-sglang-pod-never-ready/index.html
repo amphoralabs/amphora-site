@@ -183,7 +183,7 @@ livenessProbe:
         processor image needs AVX-512, which our computer does not have, so we replaced its library of fast math functions with an empty one and let PyTorch do the work. The server
         code was unchanged. On a slice of an NVIDIA A100 with SGLang 1.0.1 we saw the same: 1.001 seconds, never Ready with one second, Ready with five.</li>
       <li><strong>Other reasons for <code>0/1</code>.</strong> A wrong port, a server that listens only on <code>127.0.0.1</code> (start it with
-        <code>--host 0.0.0.0</code>), or a model that is still loading look similar in <code>kubectl get pods</code>. The event message tells them apart.</li>
+        <code>--host 0.0.0.0</code>), or a model that is still loading look similar in <code>kubectl get pods</code>. Their event message usually says <code>connection refused</code>, not a timeout.</li>
       <li><strong>Other servers.</strong> vLLM's <code>/health</code> asks for no token and has no such wait in its code (0.34.0).</li>
     </ul>
 
