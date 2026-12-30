@@ -50,6 +50,20 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "SGLang on Kubernetes: why the pod never becomes Ready",
+          "url": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/",
+          "datePublished": "2026-12-30",
+          "author": {
+            "@type": "Person",
+            "@id": "https://amphora.sh/#ramin-fazli",
+            "name": "Ramin Fazli",
+            "worksFor": {
+              "@id": "https://amphora.sh/#org"
+            }
+          }
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "Temperature 0 is not always deterministic: same question, different answer",
           "url": "https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/",
           "datePublished": "2026-12-29",
@@ -191,6 +205,11 @@
     <p class="intro">Releases, guides and how Amphora stops what shouldn't serve. <a href="/blog/feed.xml">Feed</a></p>
 
     <ul class="posts">
+      <li>
+        <time datetime="2026-12-30">30 December 2026</time>
+        <a href="/blog/2026-12-30-sglang-pod-never-ready/">SGLang on Kubernetes: why the pod never becomes Ready</a>
+        <p>SGLang's /health always takes just over one second. A Kubernetes probe gives up after one second by default. So a healthy server gets no traffic. The fix is one line.</p>
+      </li>
       <li>
         <time datetime="2026-12-29">29 December 2026</time>
         <a href="/blog/2026-12-29-temperature-0-not-deterministic/">Temperature 0 is not always deterministic: same question, different answer</a>
