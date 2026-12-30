@@ -198,7 +198,7 @@ Remember this code: PINEAPPLE-7319. Reply with OK.
       It covers two neighbouring problems on Kubernetes. The network policies it ships, once you apply them, block outbound connections
       from model pods, if your cluster's network enforces them. And its optional
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/audit.md">audit record</a> shows which tenant used which model and when,
-      from metadata only: it never holds the text of a request or an answer. Amphora is in beta and has not had an independent security review; see the
+      from metadata only: it never holds the text of a request or an answer. Amphora is in beta; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
     <p>We ran the tests in this post with Docker on one computer without a GPU, using Qwen2.5-0.5B. The <code>kubectl</code> commands above are the same
       searches written for Kubernetes; use your own names. Amphora was not part of the test.</p>

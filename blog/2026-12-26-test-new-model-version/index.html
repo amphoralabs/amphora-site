@@ -276,7 +276,7 @@ Released=False (ReleasePaused): the new version failed 3 times in a row;
       answers. Once the new version takes all traffic, Amphora removes the old one, so going back after that is a new release. The questions go to the plain completions API (<code>/v1/completions</code>), so a chat model's
       prompt must include its chat format. For tests that need more than a fixed answer, you can
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">connect your own test service</a>.
-      Amphora is in beta and has not had an independent security review; see the
+      Amphora is in beta; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
     <p>We ran everything in this post on a local kind cluster, with llama.cpp on a CPU. We did not run it with vLLM or on a GPU,
       and the failed release never got as far as Amphora's <code>rollout</code> steps, so this run did not test them.</p>

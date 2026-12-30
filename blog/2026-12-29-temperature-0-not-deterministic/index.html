@@ -200,8 +200,7 @@ done</code></pre>
     <h2>Where Amphora fits</h2>
     <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> does not make a model repeat itself. On Kubernetes, once you set it up, it can ask a new model version your test questions before the
       version gets traffic. It asks at temperature 0, but because that is no guarantee, an answer can be compared as a number, by a fact it must contain or by a pattern, and you decide how many
-      questions must pass. It asks each question directly, without the model's chat format. The check runs in the setup that will serve, so a different server or machine is tested too. Amphora is in beta and has not
-      had an independent security review; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+      questions must pass. It asks each question directly, without the model's chat format. The check runs in the setup that will serve, so a different server or machine is tested too. Amphora is in beta; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">
       <p>Do your tests expect the same words twice? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
