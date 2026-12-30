@@ -162,7 +162,7 @@ livenessProbe:
   | select($c[$p].httpGet.path // "" | test("^/health"))
   | "\($d.metadata.namespace)/\($d.metadata.name) \($p)"
     + " \($c[$p].timeoutSeconds)"'</code></pre>
-    <p>A line whose timeout is <code>1</code> has the problem, unless that server is older than 0.4.10.post2 or has the one-token check switched off (see below).</p>
+    <p>If the number is <code>1</code>, raise it to 10.</p>
 
     <h2>Do not make the check faster</h2>
     <p>There is a shortcut: with <code>SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false</code>, <code>/health</code> skips the one-token question and answers at once.
