@@ -191,8 +191,7 @@ livenessProbe:
     <p>We found this because it hit us. <a href="https://github.com/amphoralabs/amphora">Amphora</a> starts model servers on Kubernetes and sends them requests only after they pass a check. Its
       readiness probe had no timeout set, so SGLang never became Ready. We <a href="https://github.com/amphoralabs/amphora/pull/216">fixed it</a> the way this post describes, with five seconds. The fix is
       merged but not in a release yet: the current one, 0.1.0-beta.1, still has the problem. Amphora's own check before traffic also needs a longer limit for SGLang:
-      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md"><code>timeoutMillis: 5000</code></a>. Amphora is in beta and has not
-      had an independent security review; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md"><code>timeoutMillis: 5000</code></a>. Amphora is in beta; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">
       <p>Has a health check ever kept a healthy server of yours offline? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.

@@ -179,7 +179,7 @@ gguf-dump --no-tensors --json model.gguf 2&gt;/dev/null \
       Kubernetes, once you set it up, is check that the model files still match a signature you trust before the model server starts. We ran its file check
       on both copies, on its own and not in a cluster: it accepted the original and refused the changed one, naming the file. It does not
       notice a template that comes from somewhere other than the signed files. Its release check would not catch this either: it sends your test questions
-      without the chat template. Amphora is in beta and has not had an independent security review; see the
+      without the chat template. Amphora is in beta; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">

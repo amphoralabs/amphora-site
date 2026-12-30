@@ -213,8 +213,7 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-egress.yaml</code></pr
       sidecar's port reachable.</p>
     <p>What it does not do: Amphora does not search your cluster for exposed servers, does not apply these
       policies for you, and they work only with a network plugin that enforces them. For model servers it does not
-      run, write the inbound policy yourself, as above. Amphora is in beta and has not had an independent security
-      review; see the
+      run, write the inbound policy yourself, as above. Amphora is in beta; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">
