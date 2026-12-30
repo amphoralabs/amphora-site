@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- One <url> per public page; set <lastmod> to the date the page last changed. -->
-  <url><loc>https://amphora.sh/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://amphora.sh/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://amphora.sh/check/</loc><lastmod>2026-12-29</lastmod></url>

@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/multi-tenant-gpu-isolation/",
       "image": "https://amphora.sh/guides/multi-tenant-gpu-isolation/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -165,8 +165,8 @@ spec.allowedRegions is required for RegulatedMultiTenant: it must declare where 
     <h2>Validated hardware</h2>
     <p>With vLLM, Amphora's GPU validation suite has passed on one NVIDIA L4 shared by time-slicing (4 shares), on
       one NVIDIA RTX PRO 6000 split into 4 MIG slices (<code>1g.24gb-me</code>), on one NVIDIA A100 split
-      into 7 (<code>1g.10gb</code>), and on two nodes with one L4 or one A100 (MIG) each. MIG on H100, other GPUs and several GPUs per node are not validated:
-      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>.</p>
+      into 7 (<code>1g.10gb</code>), and on two nodes with one L4 or one A100 (MIG) each. Other GPUs and several GPUs per node are not validated:
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>. The H100 is split into slices the same way as the A100, but Amphora has not been run on one.</p>
 
     <h2>Limits</h2>
     <ul>
