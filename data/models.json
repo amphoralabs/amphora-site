@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T21:01Z",
+ "checked": "2026-12-30T12:53Z",
  "lists": {
   "overall": 100,
   "text": 100
@@ -24,7 +24,7 @@
   {
    "id": "sentence-transformers/all-MiniLM-L6-v2",
    "sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
-   "downloads": 132406140,
+   "downloads": 130515397,
    "gated": false,
    "license": "apache-2.0",
    "files": 30,
@@ -75,7 +75,7 @@
   {
    "id": "autogluon/chronos-2",
    "sha": "8945add6ba8ffced0e4ba5178ddda07b631a5df6",
-   "downloads": 125539537,
+   "downloads": 123952731,
    "gated": false,
    "license": "apache-2.0",
    "files": 4,
@@ -114,7 +114,7 @@
   {
    "id": "argmaxinc/whisperkit-coreml",
    "sha": "0f63a7800b00dd0226abd051b906c246e1907482",
-   "downloads": 103390381,
+   "downloads": 102675269,
    "gated": false,
    "license": "mit",
    "files": 550,
@@ -205,7 +205,7 @@
   {
    "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
    "sha": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
-   "downloads": 44896766,
+   "downloads": 44350682,
    "gated": false,
    "license": "apache-2.0",
    "files": 23,
@@ -251,7 +251,7 @@
   {
    "id": "Comfy-Org/MiniMax-H3",
    "sha": "7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e",
-   "downloads": 39849792,
+   "downloads": 40300528,
    "gated": false,
    "license": "other",
    "files": 42,
@@ -290,7 +290,7 @@
   {
    "id": "BAAI/bge-small-en-v1.5",
    "sha": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
-   "downloads": 35518168,
+   "downloads": 35096478,
    "gated": false,
    "license": "mit",
    "files": 14,
@@ -333,7 +333,7 @@
   {
    "id": "google-bert/bert-base-uncased",
    "sha": "86b5e0934494bd15c9632b12f734a8a67f723594",
-   "downloads": 28452872,
+   "downloads": 28467949,
    "gated": false,
    "license": "apache-2.0",
    "files": 16,
@@ -378,9 +378,48 @@
    ]
   },
   {
+   "id": "Comfy-Org/Wan-2.2",
+   "sha": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "downloads": 25171960,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 46,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 44,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 44,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "openai-community/gpt2",
    "sha": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
-   "downloads": 25513920,
+   "downloads": 25015455,
    "gated": false,
    "license": "mit",
    "files": 26,
@@ -425,7 +464,7 @@
   {
    "id": "BAAI/bge-m3",
    "sha": "5617a9f61b028005a4858fdac845db406aefb181",
-   "downloads": 24878639,
+   "downloads": 24024085,
    "gated": false,
    "license": "mit",
    "files": 30,
@@ -469,12 +508,12 @@
    ]
   },
   {
-   "id": "Comfy-Org/Wan-2.2",
-   "sha": "5df3a4a3ed0628002308022198249dbbbd045d09",
-   "downloads": 24400962,
+   "id": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+   "sha": "9791d4282fa7ccd5ef5b24818fbcf7b20f8c50e2",
+   "downloads": 22378075,
    "gated": false,
    "license": "apache-2.0",
-   "files": 46,
+   "files": 9,
    "signature": {
     "count": 0,
     "first": []
@@ -484,8 +523,8 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 44,
-   "gguf": 0,
+   "safetensors": 0,
+   "gguf": 5,
    "pickle": {
     "count": 0,
     "first": []
@@ -503,14 +542,14 @@
     "count": 0,
     "first": []
    },
-   "opened": 44,
+   "opened": 0,
    "notOpened": 0,
    "leaveOut": []
   },
   {
    "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
    "sha": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
-   "downloads": 22415953,
+   "downloads": 22326277,
    "gated": false,
    "license": "apache-2.0",
    "files": 28,
@@ -554,23 +593,25 @@
    ]
   },
   {
-   "id": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-   "sha": "9791d4282fa7ccd5ef5b24818fbcf7b20f8c50e2",
-   "downloads": 22378075,
+   "id": "Comfy-Org/Z-Image-Turbo",
+   "sha": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+   "downloads": 21327932,
    "gated": false,
    "license": "apache-2.0",
-   "files": 9,
+   "files": 11,
    "signature": {
     "count": 0,
     "first": []
    },
    "python": {
-    "count": 0,
-    "first": []
+    "count": 1,
+    "first": [
+     "z_image_convert_original_to_comfy.py"
+    ]
    },
    "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 5,
+   "safetensors": 8,
+   "gguf": 0,
    "pickle": {
     "count": 0,
     "first": []
@@ -588,9 +629,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 0,
+   "opened": 8,
    "notOpened": 0,
-   "leaveOut": []
+   "leaveOut": [
+    ".py"
+   ]
   },
   {
    "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -640,95 +683,9 @@
    ]
   },
   {
-   "id": "Comfy-Org/Z-Image-Turbo",
-   "sha": "6fc90a3b1b653e935a0d175e260736de25b84df5",
-   "downloads": 20983013,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 11,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 1,
-    "first": [
-     "z_image_convert_original_to_comfy.py"
-    ]
-   },
-   "codeFrom": [],
-   "safetensors": 8,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 8,
-   "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
-  },
-  {
-   "id": "Alibaba-NLP/gte-multilingual-base",
-   "sha": "6dde5e2ebcac02a5459a3cf310346901fa1dc8ff",
-   "downloads": 16944334,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 16,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 1,
-    "first": [
-     "scripts/gte_embedding.py"
-    ]
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
-  },
-  {
    "id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
    "sha": "cf031e020336460d15a417eba710bbc5bb43be9a",
-   "downloads": 16931101,
+   "downloads": 16852508,
    "gated": false,
    "license": "apache-2.0",
    "files": 8,
@@ -769,9 +726,52 @@
    ]
   },
   {
+   "id": "Alibaba-NLP/gte-multilingual-base",
+   "sha": "6dde5e2ebcac02a5459a3cf310346901fa1dc8ff",
+   "downloads": 16847465,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 16,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 1,
+    "first": [
+     "scripts/gte_embedding.py"
+    ]
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": [
+    ".py"
+   ]
+  },
+  {
    "id": "google-t5/t5-small",
    "sha": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
-   "downloads": 15741548,
+   "downloads": 15642537,
    "gated": false,
    "license": "apache-2.0",
    "files": 20,
@@ -816,7 +816,7 @@
   {
    "id": "hexgrad/Kokoro-82M",
    "sha": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-   "downloads": 14020234,
+   "downloads": 14026860,
    "gated": false,
    "license": "apache-2.0",
    "files": 72,
@@ -864,7 +864,7 @@
   {
    "id": "sentence-transformers/all-mpnet-base-v2",
    "sha": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
-   "downloads": 13923913,
+   "downloads": 13619954,
    "gated": false,
    "license": "apache-2.0",
    "files": 28,
@@ -913,7 +913,7 @@
   {
    "id": "openai/clip-vit-base-patch32",
    "sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
-   "downloads": 13779089,
+   "downloads": 13531007,
    "gated": false,
    "license": null,
    "files": 12,
@@ -954,56 +954,9 @@
    ]
   },
   {
-   "id": "deepseek-ai/DeepSeek-V3.2",
-   "sha": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
-   "downloads": 12949899,
-   "gated": false,
-   "license": "mit",
-   "files": 192,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 6,
-    "first": [
-     "encoding/encoding_dsv32.py",
-     "encoding/test_encoding_dsv32.py",
-     "inference/convert.py",
-     "inference/generate.py",
-     "inference/kernel.py"
-    ]
-   },
-   "codeFrom": [],
-   "safetensors": 163,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 163,
-   "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
-  },
-  {
    "id": "Systran/faster-whisper-small",
    "sha": "536b0662742c02347bc0e980a01041f333bce120",
-   "downloads": 12880127,
+   "downloads": 13100497,
    "gated": false,
    "license": "mit",
    "files": 6,
@@ -1046,7 +999,7 @@
   {
    "id": "audio-cpp/audio.cpp-gguf",
    "sha": "0dc9c9307387635eb7731ae879671026c6994824",
-   "downloads": 12738666,
+   "downloads": 12873718,
    "gated": false,
    "license": "other",
    "files": 671,
@@ -1081,6 +1034,53 @@
     "first": []
    },
    "opened": 187,
+   "notOpened": 0,
+   "leaveOut": [
+    ".py"
+   ]
+  },
+  {
+   "id": "deepseek-ai/DeepSeek-V3.2",
+   "sha": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+   "downloads": 12660969,
+   "gated": false,
+   "license": "mit",
+   "files": 192,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 6,
+    "first": [
+     "encoding/encoding_dsv32.py",
+     "encoding/test_encoding_dsv32.py",
+     "inference/convert.py",
+     "inference/generate.py",
+     "inference/kernel.py"
+    ]
+   },
+   "codeFrom": [],
+   "safetensors": 163,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 163,
    "notOpened": 0,
    "leaveOut": [
     ".py"
@@ -1139,7 +1139,7 @@
   {
    "id": "BAAI/bge-reranker-v2-m3",
    "sha": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
-   "downloads": 12589416,
+   "downloads": 12433725,
    "gated": false,
    "license": "apache-2.0",
    "files": 13,
@@ -1254,48 +1254,9 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-14B",
-   "sha": "40c069824f4251a91eefaf281ebe4c544efd3e18",
-   "downloads": 10495915,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 18,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 8,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 8,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
    "sha": "ea9abc143ea2b9d8e1ec1de277bce02149b9cf0e",
-   "downloads": 10470159,
+   "downloads": 10984571,
    "gated": false,
    "license": "apache-2.0",
    "files": 5,
@@ -1338,7 +1299,7 @@
   {
    "id": "FacebookAI/xlm-roberta-base",
    "sha": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
-   "downloads": 10447469,
+   "downloads": 10611145,
    "gated": false,
    "license": "mit",
    "files": 11,
@@ -1379,9 +1340,48 @@
    ]
   },
   {
+   "id": "Qwen/Qwen3-14B",
+   "sha": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+   "downloads": 10352453,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 18,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 8,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 8,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "intfloat/multilingual-e5-small",
    "sha": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
-   "downloads": 9897959,
+   "downloads": 9679528,
    "gated": false,
    "license": "mit",
    "files": 43,
@@ -1421,51 +1421,6 @@
    "notOpened": 0,
    "leaveOut": [
     ".bin"
-   ]
-  },
-  {
-   "id": "FacebookAI/roberta-base",
-   "sha": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
-   "downloads": 9716305,
-   "gated": false,
-   "license": "mit",
-   "files": 13,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 2,
-    "first": [
-     "pytorch_model.bin",
-     "rust_model.ot"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 3,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin",
-    ".ot"
    ]
   },
   {
@@ -1512,12 +1467,12 @@
    ]
   },
   {
-   "id": "ibm-granite/granite-embedding-small-english-r2",
-   "sha": "2ab6fa8ea2d674564defd37171ae19079b864b33",
-   "downloads": 9428858,
+   "id": "FacebookAI/roberta-base",
+   "sha": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+   "downloads": 9497831,
    "gated": false,
-   "license": "apache-2.0",
-   "files": 11,
+   "license": "mit",
+   "files": 13,
    "signature": {
     "count": 0,
     "first": []
@@ -1530,9 +1485,10 @@
    "safetensors": 1,
    "gguf": 0,
    "pickle": {
-    "count": 1,
+    "count": 2,
     "first": [
-     "pytorch_model.bin"
+     "pytorch_model.bin",
+     "rust_model.ot"
     ]
    },
    "otherContent": {
@@ -1548,10 +1504,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 3,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".bin",
+    ".ot"
    ]
   },
   {
@@ -1594,9 +1551,52 @@
    "leaveOut": []
   },
   {
+   "id": "ibm-granite/granite-embedding-small-english-r2",
+   "sha": "2ab6fa8ea2d674564defd37171ae19079b864b33",
+   "downloads": 9332187,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 11,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
    "id": "amazon/chronos-2",
    "sha": "915ec4364a8c2ad819c5cbfaf17fb092943969b0",
-   "downloads": 9324567,
+   "downloads": 9134914,
    "gated": false,
    "license": "apache-2.0",
    "files": 4,
@@ -1633,9 +1633,48 @@
    "leaveOut": []
   },
   {
+   "id": "Comfy-Org/Wan-2.1",
+   "sha": "ddc3310a3aea914622253a6ef0f14b114ef62f3d",
+   "downloads": 9066489,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 39,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 34,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 34,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Qwen/Qwen3-0.6B",
    "sha": "c1899de289a04d12100db370d81485cdf75e47ca",
-   "downloads": 9164667,
+   "downloads": 9029112,
    "gated": false,
    "license": "apache-2.0",
    "files": 10,
@@ -1713,7 +1752,7 @@
   {
    "id": "microsoft/Florence-2-base",
    "sha": "5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
-   "downloads": 8996192,
+   "downloads": 8899180,
    "gated": false,
    "license": "mit",
    "files": 16,
@@ -1761,48 +1800,9 @@
    ]
   },
   {
-   "id": "Comfy-Org/Wan-2.1",
-   "sha": "ddc3310a3aea914622253a6ef0f14b114ef62f3d",
-   "downloads": 8879923,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 39,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 34,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 34,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
    "sha": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
-   "downloads": 8675551,
+   "downloads": 8618448,
    "gated": false,
    "license": "apache-2.0",
    "files": 27,
@@ -1846,9 +1846,48 @@
    ]
   },
   {
+   "id": "Comfy-Org/Krea-2",
+   "sha": "588feaf955b08b9ac4723eeb751752ab045dba71",
+   "downloads": 8533372,
+   "gated": false,
+   "license": "other",
+   "files": 27,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 24,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 24,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "nomic-ai/nomic-embed-text-v1.5",
    "sha": "e9b6763023c676ca8431644204f50c2b100d9aab",
-   "downloads": 8404656,
+   "downloads": 8425542,
    "gated": false,
    "license": "apache-2.0",
    "files": 20,
@@ -1889,7 +1928,7 @@
   {
    "id": "Xenova/all-MiniLM-L6-v2",
    "sha": "751bff37182d3f1213fa05d7196b954e230abad9",
-   "downloads": 8296210,
+   "downloads": 8328634,
    "gated": false,
    "license": "apache-2.0",
    "files": 15,
@@ -1924,88 +1963,6 @@
    "opened": 0,
    "notOpened": 0,
    "leaveOut": []
-  },
-  {
-   "id": "Comfy-Org/Krea-2",
-   "sha": "588feaf955b08b9ac4723eeb751752ab045dba71",
-   "downloads": 8259346,
-   "gated": false,
-   "license": "other",
-   "files": 27,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 24,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 24,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "facebook/contriever",
-   "sha": "2bd46a25019aeea091fd42d1f0fd4801675cf699",
-   "downloads": 8124364,
-   "gated": false,
-   "license": null,
-   "files": 8,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
   },
   {
    "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
@@ -2051,6 +2008,49 @@
    "leaveOut": [
     ".bin",
     ".py"
+   ]
+  },
+  {
+   "id": "facebook/contriever",
+   "sha": "2bd46a25019aeea091fd42d1f0fd4801675cf699",
+   "downloads": 8084511,
+   "gated": false,
+   "license": null,
+   "files": 8,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
    ]
   },
   {
@@ -2134,7 +2134,7 @@
   {
    "id": "BAAI/bge-large-en-v1.5",
    "sha": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
-   "downloads": 7813139,
+   "downloads": 7729183,
    "gated": false,
    "license": "mit",
    "files": 14,
@@ -2177,7 +2177,7 @@
   {
    "id": "BAAI/bge-base-en-v1.5",
    "sha": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
-   "downloads": 7727668,
+   "downloads": 7674192,
    "gated": false,
    "license": "mit",
    "files": 14,
@@ -2265,54 +2265,9 @@
    ]
   },
   {
-   "id": "intfloat/multilingual-e5-large",
-   "sha": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
-   "downloads": 7195201,
-   "gated": false,
-   "license": "mit",
-   "files": 44,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 1,
-    "first": [
-     "openvino/openvino_model.bin"
-    ]
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 3,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
    "id": "MiniMaxAI/MiniMax-H3",
    "sha": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
-   "downloads": 7148614,
+   "downloads": 7201212,
    "gated": false,
    "license": "other",
    "files": 280,
@@ -2357,6 +2312,51 @@
    ]
   },
   {
+   "id": "intfloat/multilingual-e5-large",
+   "sha": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+   "downloads": 7084226,
+   "gated": false,
+   "license": "mit",
+   "files": 44,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 1,
+    "first": [
+     "openvino/openvino_model.bin"
+    ]
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 3,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
    "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha": "84855a7747bf49911a06f27a81c275270bfaa2cb",
    "downloads": 6736536,
@@ -2398,7 +2398,7 @@
   {
    "id": "openai/whisper-small",
    "sha": "973afd24965f72e36ca33b3055d56a652f456b4d",
-   "downloads": 6599527,
+   "downloads": 6578293,
    "gated": false,
    "license": "apache-2.0",
    "files": 16,
@@ -2441,7 +2441,7 @@
   {
    "id": "laion/clap-htsat-fused",
    "sha": "365dea6ef167def6676140ed93bbc43f84dabb28",
-   "downloads": 6584687,
+   "downloads": 6566653,
    "gated": false,
    "license": "apache-2.0",
    "files": 11,
@@ -2479,53 +2479,6 @@
    "notOpened": 0,
    "leaveOut": [
     ".bin"
-   ]
-  },
-  {
-   "id": "Bingsu/adetailer",
-   "sha": "53cc19de382014514d9d4038601d261a7faa9b7b",
-   "downloads": 6519195,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 14,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
-    "count": 12,
-    "first": [
-     "deepfashion2_yolov8s-seg.pt",
-     "face_yolov8m.pt",
-     "face_yolov8n.pt",
-     "face_yolov8n_v2.pt",
-     "face_yolov8s.pt"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 12,
-   "notOpened": 0,
-   "leaveOut": [
-    ".pt"
    ]
   },
   {
@@ -2573,9 +2526,56 @@
    ]
   },
   {
+   "id": "Bingsu/adetailer",
+   "sha": "53cc19de382014514d9d4038601d261a7faa9b7b",
+   "downloads": 6455853,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 14,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 12,
+    "first": [
+     "deepfashion2_yolov8s-seg.pt",
+     "face_yolov8m.pt",
+     "face_yolov8n.pt",
+     "face_yolov8n_v2.pt",
+     "face_yolov8s.pt"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 12,
+   "notOpened": 0,
+   "leaveOut": [
+    ".pt"
+   ]
+  },
+  {
    "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
    "sha": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a",
-   "downloads": 6455214,
+   "downloads": 6378311,
    "gated": false,
    "license": "apache-2.0",
    "files": 22,
@@ -2727,6 +2727,49 @@
    "opened": 0,
    "notOpened": 0,
    "leaveOut": []
+  },
+  {
+   "id": "facebook/wav2vec2-base",
+   "sha": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+   "downloads": 5955274,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 8,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
   },
   {
    "id": "Comfy-Org/MOSS-Image",
@@ -2889,52 +2932,9 @@
    "leaveOut": []
   },
   {
-   "id": "facebook/wav2vec2-base",
-   "sha": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
-   "downloads": 5705830,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 8,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
    "id": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
    "sha": "1a25a446712ba5ee05982a381eed697ef9b435cf",
-   "downloads": 5645802,
+   "downloads": 5564404,
    "gated": false,
    "license": "mit",
    "files": 14,
@@ -3015,49 +3015,6 @@
    "leaveOut": []
   },
   {
-   "id": "facebook/opt-125m",
-   "sha": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
-   "downloads": 5246787,
-   "gated": false,
-   "license": "other",
-   "files": 12,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
    "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
    "sha": "e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2",
    "downloads": 5233017,
@@ -3099,7 +3056,7 @@
   {
    "id": "microsoft/mdeberta-v3-base",
    "sha": "a0484667b22365f84929a935b5e50a51f71f159d",
-   "downloads": 5196953,
+   "downloads": 5218058,
    "gated": false,
    "license": "mit",
    "files": 9,
@@ -3141,9 +3098,91 @@
    ]
   },
   {
+   "id": "facebook/opt-125m",
+   "sha": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+   "downloads": 5199171,
+   "gated": false,
+   "license": "other",
+   "files": 12,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
+   "id": "Comfy-Org/Qwen-Image",
+   "sha": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+   "downloads": 5118346,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 16,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 13,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 13,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "pyannote/speaker-diarization-3.1",
    "sha": "84fd25912480287da0247647c3d2b4853cb3ee5d",
-   "downloads": 5170241,
+   "downloads": 5098314,
    "gated": true,
    "license": "mit",
    "files": 24,
@@ -3186,7 +3225,7 @@
   {
    "id": "stabilityai/stable-diffusion-xl-base-1.0",
    "sha": "462165984030d82259a11f4367a4eed129e94a7b",
-   "downloads": 5067167,
+   "downloads": 5098068,
    "gated": false,
    "license": "openrail++",
    "files": 57,
@@ -3231,340 +3270,9 @@
    ]
   },
   {
-   "id": "Comfy-Org/Qwen-Image",
-   "sha": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
-   "downloads": 4933014,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 16,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 13,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 13,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen2.5-7B-Instruct",
-   "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
-   "downloads": 4915177,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 14,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 4,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 4,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "openai/whisper-base",
-   "sha": "e37978b90ca9030d5170a5c07aadb050351a65bb",
-   "downloads": 4869993,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 16,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
-   "id": "intfloat/multilingual-e5-base",
-   "sha": "d128750597153bb5987e10b1c3493a34e5a4502a",
-   "downloads": 4837045,
-   "gated": false,
-   "license": "mit",
-   "files": 23,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 1,
-    "first": [
-     "openvino/openvino_model.bin"
-    ]
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 3,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
-   "id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-   "sha": "cd4a6a66a2fa23be677e1fca1a415361aa894ecb",
-   "downloads": 4832295,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 73,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 1,
-    "first": [
-     "patch-unsloth/patch-unsloth-Qwen4-35B-A3B-dec.py"
-    ]
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 67,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
-  },
-  {
-   "id": "pyannote/speaker-diarization-community-1",
-   "sha": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
-   "downloads": 4816159,
-   "gated": true,
-   "license": "cc-by-4.0",
-   "files": 10,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 2,
-   "unknown": {
-    "count": 2,
-    "first": [
-     "embedding/pytorch_model.bin",
-     "segmentation/pytorch_model.bin"
-    ]
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
-   "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "sha": "fd4b254389122332181a7c3db7f27e918eec64e3",
-   "downloads": 4813044,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 13,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 2,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "openai/whisper-large-v3-turbo",
-   "sha": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
-   "downloads": 4802434,
-   "gated": false,
-   "license": "mit",
-   "files": 13,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "sentence-transformers/all-MiniLM-L12-v2",
    "sha": "a50ef00143b4d5391434df20ae11632588ac25be",
-   "downloads": 4792068,
+   "downloads": 4930321,
    "gated": false,
    "license": "apache-2.0",
    "files": 29,
@@ -3613,9 +3321,340 @@
    ]
   },
   {
+   "id": "Qwen/Qwen2.5-7B-Instruct",
+   "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "downloads": 4848351,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 14,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 4,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 4,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "sha": "fd4b254389122332181a7c3db7f27e918eec64e3",
+   "downloads": 4846347,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 13,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 2,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+   "sha": "cd4a6a66a2fa23be677e1fca1a415361aa894ecb",
+   "downloads": 4832295,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 73,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 1,
+    "first": [
+     "patch-unsloth/patch-unsloth-Qwen4-35B-A3B-dec.py"
+    ]
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 67,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": [
+    ".py"
+   ]
+  },
+  {
+   "id": "Lightricks/LTX-Video",
+   "sha": "8984fa25007f376c1a299016d0957a37a2f797bb",
+   "downloads": 4823744,
+   "gated": false,
+   "license": "other",
+   "files": 63,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 27,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 27,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "openai/whisper-base",
+   "sha": "e37978b90ca9030d5170a5c07aadb050351a65bb",
+   "downloads": 4817616,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 16,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
+   "id": "intfloat/multilingual-e5-base",
+   "sha": "d128750597153bb5987e10b1c3493a34e5a4502a",
+   "downloads": 4797246,
+   "gated": false,
+   "license": "mit",
+   "files": 23,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 1,
+    "first": [
+     "openvino/openvino_model.bin"
+    ]
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 3,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
+   "id": "openai/whisper-large-v3-turbo",
+   "sha": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "downloads": 4794423,
+   "gated": false,
+   "license": "mit",
+   "files": 13,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "pyannote/speaker-diarization-community-1",
+   "sha": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+   "downloads": 4793052,
+   "gated": true,
+   "license": "cc-by-4.0",
+   "files": 10,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 2,
+   "unknown": {
+    "count": 2,
+    "first": [
+     "embedding/pytorch_model.bin",
+     "segmentation/pytorch_model.bin"
+    ]
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
    "id": "dphn/dolphin-2.9.1-yi-1.5-34b",
    "sha": "0141cba238d0faad09bc240ea7af14c9ea5aec44",
-   "downloads": 4785541,
+   "downloads": 4761260,
    "gated": false,
    "license": "apache-2.0",
    "files": 24,
@@ -3652,12 +3691,12 @@
    "leaveOut": []
   },
   {
-   "id": "openai/gpt-oss-20b",
-   "sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
-   "downloads": 4702337,
+   "id": "unsloth/Qwen3.5-9B-GGUF",
+   "sha": "3885219b6810b007914f3a7950a8d1b469d598a5",
+   "downloads": 4724589,
    "gated": false,
    "license": "apache-2.0",
-   "files": 18,
+   "files": 28,
    "signature": {
     "count": 0,
     "first": []
@@ -3667,17 +3706,15 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 4,
-   "gguf": 0,
+   "safetensors": 0,
+   "gguf": 25,
    "pickle": {
     "count": 0,
     "first": []
    },
    "otherContent": {
-    "count": 1,
-    "first": [
-     "metal/model.bin"
-    ]
+    "count": 0,
+    "first": []
    },
    "disguised": {
     "count": 0,
@@ -3688,16 +3725,14 @@
     "count": 0,
     "first": []
    },
-   "opened": 5,
+   "opened": 0,
    "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
+   "leaveOut": []
   },
   {
    "id": "ResembleAI/chatterbox",
    "sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
-   "downloads": 4690792,
+   "downloads": 4716645,
    "gated": false,
    "license": "mit",
    "files": 18,
@@ -3742,48 +3777,9 @@
    ]
   },
   {
-   "id": "Lightricks/LTX-Video",
-   "sha": "8984fa25007f376c1a299016d0957a37a2f797bb",
-   "downloads": 4686055,
-   "gated": false,
-   "license": "other",
-   "files": 63,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 27,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 27,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "coqui/XTTS-v2",
    "sha": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
-   "downloads": 4670982,
+   "downloads": 4654872,
    "gated": false,
    "license": "other",
    "files": 18,
@@ -3827,12 +3823,12 @@
    ]
   },
   {
-   "id": "unsloth/Qwen3.5-9B-GGUF",
-   "sha": "3885219b6810b007914f3a7950a8d1b469d598a5",
-   "downloads": 4560752,
+   "id": "openai/gpt-oss-20b",
+   "sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+   "downloads": 4589266,
    "gated": false,
    "license": "apache-2.0",
-   "files": 28,
+   "files": 18,
    "signature": {
     "count": 0,
     "first": []
@@ -3842,15 +3838,17 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 25,
+   "safetensors": 4,
+   "gguf": 0,
    "pickle": {
     "count": 0,
     "first": []
    },
    "otherContent": {
-    "count": 0,
-    "first": []
+    "count": 1,
+    "first": [
+     "metal/model.bin"
+    ]
    },
    "disguised": {
     "count": 0,
@@ -3861,9 +3859,11 @@
     "count": 0,
     "first": []
    },
-   "opened": 0,
+   "opened": 5,
    "notOpened": 0,
-   "leaveOut": []
+   "leaveOut": [
+    ".bin"
+   ]
   },
   {
    "id": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
@@ -3907,7 +3907,7 @@
   {
    "id": "openai/clip-vit-large-patch14",
    "sha": "32bd64288804d66eefd0ccbe215aa642df71cc41",
-   "downloads": 4510972,
+   "downloads": 4492832,
    "gated": false,
    "license": null,
    "files": 13,
@@ -3948,130 +3948,9 @@
    ]
   },
   {
-   "id": "autogluon/chronos-bolt-small",
-   "sha": "494c09911d0cf763e05547b502909872afcaeff2",
-   "downloads": 4461913,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 4,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen3-8B",
-   "sha": "b968826d9c46dd6066d109eabc6255188de91218",
-   "downloads": 4455960,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 15,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 5,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 5,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "facebook/dinov2-base",
-   "sha": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
-   "downloads": 4433569,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 6,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
-  },
-  {
    "id": "Systran/faster-whisper-base",
    "sha": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
-   "downloads": 4384234,
+   "downloads": 4450162,
    "gated": false,
    "license": "mit",
    "files": 6,
@@ -4112,9 +3991,87 @@
    ]
   },
   {
+   "id": "autogluon/chronos-bolt-small",
+   "sha": "494c09911d0cf763e05547b502909872afcaeff2",
+   "downloads": 4446698,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 4,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "Qwen/Qwen3-8B",
+   "sha": "b968826d9c46dd6066d109eabc6255188de91218",
+   "downloads": 4403554,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 15,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 5,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 5,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Alibaba-NLP/gte-large-en-v1.5",
    "sha": "64398e609b86432f369a09219c102a3eaa1d3c9e",
-   "downloads": 4348385,
+   "downloads": 4352252,
    "gated": false,
    "license": "apache-2.0",
    "files": 18,
@@ -4192,7 +4149,7 @@
   {
    "id": "unsloth/gemma-4-26B-A4B-it-GGUF",
    "sha": "c099eb48e663fd284577b04978a94ffccb261841",
-   "downloads": 4268576,
+   "downloads": 4284354,
    "gated": false,
    "license": "apache-2.0",
    "files": 34,
@@ -4229,12 +4186,12 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-4B-Instruct-2507",
-   "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
-   "downloads": 4254933,
+   "id": "Qwen/Qwen3-Embedding-0.6B",
+   "sha": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+   "downloads": 4191299,
    "gated": false,
    "license": "apache-2.0",
-   "files": 13,
+   "files": 12,
    "signature": {
     "count": 0,
     "first": []
@@ -4244,7 +4201,7 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 3,
+   "safetensors": 1,
    "gguf": 0,
    "pickle": {
     "count": 0,
@@ -4263,9 +4220,52 @@
     "count": 0,
     "first": []
    },
-   "opened": 3,
+   "opened": 1,
    "notOpened": 0,
    "leaveOut": []
+  },
+  {
+   "id": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+   "sha": "3da7f9fd95397400b7971529408fd4bfa794a2a6",
+   "downloads": 4174736,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 82,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 1,
+    "first": [
+     "engram/set_split.py"
+    ]
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 43,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": [
+    ".py"
+   ]
   },
   {
    "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
@@ -4309,7 +4309,7 @@
   {
    "id": "Qwen/Qwen3-32B",
    "sha": "9216db5781bf21249d130ec9da846c4624c16137",
-   "downloads": 3639849,
+   "downloads": 3559308,
    "gated": false,
    "license": "apache-2.0",
    "files": 27,
@@ -4348,7 +4348,7 @@
   {
    "id": "Qwen/Qwen2.5-0.5B-Instruct",
    "sha": "7ae557604adf67be50417f59c2c2f167def9a775",
-   "downloads": 3556066,
+   "downloads": 3533985,
    "gated": false,
    "license": "apache-2.0",
    "files": 10,
@@ -4385,9 +4385,48 @@
    "leaveOut": []
   },
   {
+   "id": "Qwen/Qwen3-4B-Instruct-2507",
+   "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+   "downloads": 3272315,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 13,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 3,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 3,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "meta-llama/Llama-3.1-8B-Instruct",
    "sha": "0e9e39f249a16976918f6564b8830bc894c89659",
-   "downloads": 3265744,
+   "downloads": 3251822,
    "gated": true,
    "license": "llama3.1",
    "files": 17,
@@ -4426,45 +4465,6 @@
    "leaveOut": [
     ".pth"
    ]
-  },
-  {
-   "id": "Qwen/Qwen3-4B",
-   "sha": "1cfa9a7208912126459214e8b04321603b3df60c",
-   "downloads": 3147983,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 13,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 3,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 3,
-   "notOpened": 0,
-   "leaveOut": []
   },
   {
    "id": "strata-engine/Qwen4-35B-A3B-Strata",
@@ -4506,9 +4506,48 @@
    "leaveOut": []
   },
   {
+   "id": "Qwen/Qwen3-4B",
+   "sha": "1cfa9a7208912126459214e8b04321603b3df60c",
+   "downloads": 3052212,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 13,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 3,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 3,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Qwen/Qwen2.5-1.5B-Instruct",
    "sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-   "downloads": 3051359,
+   "downloads": 3016554,
    "gated": false,
    "license": "apache-2.0",
    "files": 10,
@@ -4584,48 +4623,9 @@
    "leaveOut": []
   },
   {
-   "id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
-   "sha": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
-   "downloads": 2454723,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 17,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 3,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 3,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "deepseek-ai/DeepSeek-R1",
    "sha": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
-   "downloads": 2419622,
+   "downloads": 2429324,
    "gated": false,
    "license": "mit",
    "files": 174,
@@ -4667,6 +4667,84 @@
    "leaveOut": [
     ".py"
    ]
+  },
+  {
+   "id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+   "sha": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+   "downloads": 2428239,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 17,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 3,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 3,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "ornith-ai/Ornith-1.0-9B-GGUF",
+   "sha": "3296bc7a404871a72ac3f1903f561459c09b5c17",
+   "downloads": 2216330,
+   "gated": false,
+   "license": "mit",
+   "files": 9,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 5,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
   },
   {
    "id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
@@ -4796,87 +4874,9 @@
   {
    "id": "Qwen/Qwen3-1.7B",
    "sha": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-   "downloads": 2180617,
+   "downloads": 2142707,
    "gated": false,
    "license": "apache-2.0",
-   "files": 12,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 2,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "ornith-ai/Ornith-1.0-9B-GGUF",
-   "sha": "3296bc7a404871a72ac3f1903f561459c09b5c17",
-   "downloads": 2171754,
-   "gated": false,
-   "license": "mit",
-   "files": 9,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 5,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen2.5-3B-Instruct",
-   "sha": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
-   "downloads": 2040480,
-   "gated": false,
-   "license": "other",
    "files": 12,
    "signature": {
     "count": 0,
@@ -4950,9 +4950,87 @@
    "leaveOut": []
   },
   {
+   "id": "Qwen/Qwen2.5-3B-Instruct",
+   "sha": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "downloads": 1993688,
+   "gated": false,
+   "license": "other",
+   "files": 12,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 2,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "Qwen/Qwen3-4B-GGUF",
+   "sha": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+   "downloads": 1847846,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 9,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 5,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "trl-internal-testing/tiny-Qwen3ForCausalLM",
    "sha": "92ee0a3c801d3ffbec16626c3b9f5fe60e778253",
-   "downloads": 1806173,
+   "downloads": 1842085,
    "gated": false,
    "license": null,
    "files": 12,
@@ -5028,45 +5106,6 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-4B-GGUF",
-   "sha": "bc640142c66e1fdd12af0bd68f40445458f3869b",
-   "downloads": 1780571,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 9,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 5,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
    "sha": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
    "downloads": 1649163,
@@ -5106,87 +5145,9 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-14B-AWQ",
-   "sha": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
-   "downloads": 1604858,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 12,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 2,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
-   "sha": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
-   "downloads": 1587066,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 33,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 28,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
    "sha": "91cad51170dc346986eccefdc2dd33a9da36ead9",
-   "downloads": 1548391,
+   "downloads": 1572649,
    "gated": false,
    "license": "apache-2.0",
    "files": 12,
@@ -5223,12 +5184,12 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-14B-FP8",
-   "sha": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
-   "downloads": 1502863,
+   "id": "Qwen/Qwen3-14B-AWQ",
+   "sha": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+   "downloads": 1550504,
    "gated": false,
    "license": "apache-2.0",
-   "files": 14,
+   "files": 12,
    "signature": {
     "count": 0,
     "first": []
@@ -5238,7 +5199,7 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 4,
+   "safetensors": 2,
    "gguf": 0,
    "pickle": {
     "count": 0,
@@ -5257,7 +5218,46 @@
     "count": 0,
     "first": []
    },
-   "opened": 4,
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "Qwen/Qwen3-8B-GGUF",
+   "sha": "7c41481f57cb95916b40956ab2f0b139b296d974",
+   "downloads": 1499850,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 9,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 5,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -5309,9 +5309,48 @@
    ]
   },
   {
+   "id": "Qwen/Qwen3-14B-FP8",
+   "sha": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+   "downloads": 1494558,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 14,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 4,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 4,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Qwen/Qwen3-4B-Instruct-2507-FP8",
    "sha": "8591804019c8b22094c3b5b4454e0edc05dffc98",
-   "downloads": 1485631,
+   "downloads": 1467654,
    "gated": false,
    "license": "apache-2.0",
    "files": 10,
@@ -5344,6 +5383,45 @@
     "first": []
    },
    "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "ornith-ai/Ornith-1.0-35B",
+   "sha": "5df2ed3f675c7beaa490328cc70bb573b65fb660",
+   "downloads": 1443710,
+   "gated": false,
+   "license": "mit",
+   "files": 30,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 16,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 16,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -5387,45 +5465,6 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-8B-GGUF",
-   "sha": "7c41481f57cb95916b40956ab2f0b139b296d974",
-   "downloads": 1433243,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 9,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 5,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "unsloth/Ornith-1.5-122B-GGUF",
    "sha": "745bd742473a6cdddb1c6f78fb9a3b3a9293bd41",
    "downloads": 1418325,
@@ -5465,48 +5504,9 @@
    "leaveOut": []
   },
   {
-   "id": "ornith-ai/Ornith-1.0-35B",
-   "sha": "5df2ed3f675c7beaa490328cc70bb573b65fb660",
-   "downloads": 1414243,
-   "gated": false,
-   "license": "mit",
-   "files": 30,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 16,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 16,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
    "sha": "9213176726f574b556790deb65791e0c5aa438b6",
-   "downloads": 1413276,
+   "downloads": 1405568,
    "gated": true,
    "license": "llama3.2",
    "files": 13,
@@ -5549,7 +5549,7 @@
   {
    "id": "HuggingFaceTB/SmolLM2-135M",
    "sha": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
-   "downloads": 1362762,
+   "downloads": 1384388,
    "gated": false,
    "license": "apache-2.0",
    "files": 10,
@@ -5586,12 +5586,12 @@
    "leaveOut": []
   },
   {
-   "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
-   "sha": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
-   "downloads": 1352482,
+   "id": "ornith-ai/Ornith-1.0-35B-GGUF",
+   "sha": "383064f72a1ef3087b779f268d3ca117eb989aac",
+   "downloads": 1348001,
    "gated": false,
-   "license": "apache-2.0",
-   "files": 14,
+   "license": "mit",
+   "files": 9,
    "signature": {
     "count": 0,
     "first": []
@@ -5601,8 +5601,8 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 4,
-   "gguf": 0,
+   "safetensors": 0,
+   "gguf": 5,
    "pickle": {
     "count": 0,
     "first": []
@@ -5620,56 +5620,9 @@
     "count": 0,
     "first": []
    },
-   "opened": 4,
+   "opened": 0,
    "notOpened": 0,
    "leaveOut": []
-  },
-  {
-   "id": "distilbert/distilgpt2",
-   "sha": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
-   "downloads": 1344140,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 19,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 2,
-    "first": [
-     "pytorch_model.bin",
-     "rust_model.ot"
-    ]
-   },
-   "otherContent": {
-    "count": 1,
-    "first": [
-     "coreml/text-generation/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin"
-    ]
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 4,
-   "notOpened": 0,
-   "leaveOut": [
-    ".bin",
-    ".ot"
-   ]
   },
   {
    "id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
@@ -5750,12 +5703,12 @@
    "leaveOut": []
   },
   {
-   "id": "ornith-ai/Ornith-1.0-35B-GGUF",
-   "sha": "383064f72a1ef3087b779f268d3ca117eb989aac",
-   "downloads": 1321379,
+   "id": "distilbert/distilgpt2",
+   "sha": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+   "downloads": 1332602,
    "gated": false,
-   "license": "mit",
-   "files": 9,
+   "license": "apache-2.0",
+   "files": 19,
    "signature": {
     "count": 0,
     "first": []
@@ -5765,15 +5718,20 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 5,
+   "safetensors": 1,
+   "gguf": 0,
    "pickle": {
-    "count": 0,
-    "first": []
+    "count": 2,
+    "first": [
+     "pytorch_model.bin",
+     "rust_model.ot"
+    ]
    },
    "otherContent": {
-    "count": 0,
-    "first": []
+    "count": 1,
+    "first": [
+     "coreml/text-generation/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin"
+    ]
    },
    "disguised": {
     "count": 0,
@@ -5784,29 +5742,30 @@
     "count": 0,
     "first": []
    },
-   "opened": 0,
+   "opened": 4,
    "notOpened": 0,
-   "leaveOut": []
+   "leaveOut": [
+    ".bin",
+    ".ot"
+   ]
   },
   {
-   "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-   "sha": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
-   "downloads": 1304816,
+   "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+   "sha": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+   "downloads": 1282622,
    "gated": false,
    "license": "apache-2.0",
-   "files": 28,
+   "files": 14,
    "signature": {
     "count": 0,
     "first": []
    },
    "python": {
-    "count": 1,
-    "first": [
-     "qwen3coder_tool_parser.py"
-    ]
+    "count": 0,
+    "first": []
    },
    "codeFrom": [],
-   "safetensors": 16,
+   "safetensors": 4,
    "gguf": 0,
    "pickle": {
     "count": 0,
@@ -5825,16 +5784,14 @@
     "count": 0,
     "first": []
    },
-   "opened": 16,
+   "opened": 4,
    "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
+   "leaveOut": []
   },
   {
    "id": "openai/gpt-oss-120b",
    "sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
-   "downloads": 1302413,
+   "downloads": 1267077,
    "gated": false,
    "license": "apache-2.0",
    "files": 37,
@@ -5872,6 +5829,49 @@
    "notOpened": 0,
    "leaveOut": [
     ".bin"
+   ]
+  },
+  {
+   "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "sha": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+   "downloads": 1253565,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 28,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 1,
+    "first": [
+     "qwen3coder_tool_parser.py"
+    ]
+   },
+   "codeFrom": [],
+   "safetensors": 16,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 16,
+   "notOpened": 0,
+   "leaveOut": [
+    ".py"
    ]
   },
   {
@@ -5953,12 +5953,12 @@
    "leaveOut": []
   },
   {
-   "id": "nvidia/Gemma-4-26B-A4B-NVFP4",
-   "sha": "a19cfe00be84568a6867111c9a68c9c44fdcffe6",
-   "downloads": 1123564,
+   "id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "sha": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+   "downloads": 1177201,
    "gated": false,
    "license": "apache-2.0",
-   "files": 12,
+   "files": 33,
    "signature": {
     "count": 0,
     "first": []
@@ -5968,8 +5968,8 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 2,
-   "gguf": 0,
+   "safetensors": 0,
+   "gguf": 28,
    "pickle": {
     "count": 0,
     "first": []
@@ -5987,7 +5987,7 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 0,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -6039,9 +6039,48 @@
    ]
   },
   {
+   "id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+   "sha": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+   "downloads": 1117444,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 12,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 2,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
    "sha": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
-   "downloads": 1118328,
+   "downloads": 1112030,
    "gated": false,
    "license": "apache-2.0",
    "files": 25,
@@ -6082,9 +6121,9 @@
    ]
   },
   {
-   "id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
-   "sha": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
-   "downloads": 1117261,
+   "id": "nvidia/Gemma-4-26B-A4B-NVFP4",
+   "sha": "a19cfe00be84568a6867111c9a68c9c44fdcffe6",
+   "downloads": 1089847,
    "gated": false,
    "license": "apache-2.0",
    "files": 12,
@@ -6123,7 +6162,7 @@
   {
    "id": "Qwen/Qwen3-8B-Base",
    "sha": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
-   "downloads": 1093516,
+   "downloads": 1088447,
    "gated": false,
    "license": "apache-2.0",
    "files": 14,
@@ -6246,12 +6285,12 @@
    ]
   },
   {
-   "id": "Qwen/Qwen2.5-0.5B",
-   "sha": "060db6499f32faf8b98477b0a26969ef7d8b9987",
-   "downloads": 1062114,
+   "id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+   "sha": "9217f5db79a29953eb74d5343926648285ec7e67",
+   "downloads": 1064659,
    "gated": false,
    "license": "apache-2.0",
-   "files": 10,
+   "files": 12,
    "signature": {
     "count": 0,
     "first": []
@@ -6261,8 +6300,8 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
+   "safetensors": 0,
+   "gguf": 9,
    "pickle": {
     "count": 0,
     "first": []
@@ -6280,7 +6319,7 @@
     "count": 0,
     "first": []
    },
-   "opened": 1,
+   "opened": 0,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -6320,84 +6359,6 @@
     "first": []
    },
    "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
-   "sha": "9217f5db79a29953eb74d5343926648285ec7e67",
-   "downloads": 1050715,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 12,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 9,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen2.5-Coder-14B-Instruct",
-   "sha": "aedcc2d42b622764e023cf882b6652e646b95671",
-   "downloads": 1049725,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 16,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 6,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 6,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -6446,9 +6407,130 @@
    ]
   },
   {
+   "id": "bigscience/bloomz-560m",
+   "sha": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05",
+   "downloads": 1043103,
+   "gated": false,
+   "license": "bigscience-bloom-rail-1.0",
+   "files": 14,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
+   "id": "Qwen/Qwen2.5-0.5B",
+   "sha": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+   "downloads": 1042188,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 10,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "bartowski/Qwen4-35B-A3B-GGUF",
+   "sha": "beca70cfdea28322e3ed11e224848936fb0ccfc6",
+   "downloads": 1038178,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 78,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 33,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "deepseek-ai/DeepSeek-V3",
    "sha": "e815299b0bcbac849fa540c768ef21845365c9eb",
-   "downloads": 1045835,
+   "downloads": 1033420,
    "gated": false,
    "license": null,
    "files": 185,
@@ -6495,45 +6577,6 @@
    ]
   },
   {
-   "id": "bartowski/Qwen4-35B-A3B-GGUF",
-   "sha": "beca70cfdea28322e3ed11e224848936fb0ccfc6",
-   "downloads": 1038178,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 78,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 33,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "Cactus-Compute/needle3",
    "sha": "c95d25b4efa1e9601e785d92438e4ade0dbddbf8",
    "downloads": 1026499,
@@ -6573,12 +6616,12 @@
    "leaveOut": []
   },
   {
-   "id": "bigscience/bloomz-560m",
-   "sha": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05",
-   "downloads": 1015719,
+   "id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+   "sha": "aedcc2d42b622764e023cf882b6652e646b95671",
+   "downloads": 989713,
    "gated": false,
-   "license": "bigscience-bloom-rail-1.0",
-   "files": 14,
+   "license": "apache-2.0",
+   "files": 16,
    "signature": {
     "count": 0,
     "first": []
@@ -6588,13 +6631,11 @@
     "first": []
    },
    "codeFrom": [],
-   "safetensors": 1,
+   "safetensors": 6,
    "gguf": 0,
    "pickle": {
-    "count": 1,
-    "first": [
-     "pytorch_model.bin"
-    ]
+    "count": 0,
+    "first": []
    },
    "otherContent": {
     "count": 0,
@@ -6609,11 +6650,48 @@
     "count": 0,
     "first": []
    },
-   "opened": 2,
+   "opened": 6,
    "notOpened": 0,
-   "leaveOut": [
-    ".bin"
-   ]
+   "leaveOut": []
+  },
+  {
+   "id": "ggml-org/gpt-oss-120b-GGUF",
+   "sha": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+   "downloads": 975429,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 7,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 3,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
   },
   {
    "id": "unsloth/GLM-5.3-Flash-GGUF",
@@ -6694,12 +6772,12 @@
    "leaveOut": []
   },
   {
-   "id": "ggml-org/gpt-oss-120b-GGUF",
-   "sha": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
-   "downloads": 972735,
+   "id": "unsloth/Qwen3-1.7B-GGUF",
+   "sha": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+   "downloads": 956360,
    "gated": false,
    "license": "apache-2.0",
-   "files": 7,
+   "files": 32,
    "signature": {
     "count": 0,
     "first": []
@@ -6710,7 +6788,7 @@
    },
    "codeFrom": [],
    "safetensors": 0,
-   "gguf": 3,
+   "gguf": 26,
    "pickle": {
     "count": 0,
     "first": []
@@ -6782,7 +6860,7 @@
   {
    "id": "openai-community/gpt2-large",
    "sha": "32b71b12589c2f8d625668d2335a01cac3249519",
-   "downloads": 935082,
+   "downloads": 918606,
    "gated": false,
    "license": "mit",
    "files": 29,
@@ -6825,48 +6903,9 @@
    ]
   },
   {
-   "id": "unsloth/Qwen3-1.7B-GGUF",
-   "sha": "d7f544eead698dbd1f15126ef60b45a1e1933222",
-   "downloads": 930694,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 32,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 26,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "prism-ml/Ternary-Bonsai-27B-mlx-2bit",
    "sha": "70f75f3ad081ab840a42f3304c02c27e7f89bfb7",
-   "downloads": 915128,
+   "downloads": 915210,
    "gated": false,
    "license": "apache-2.0",
    "files": 16,
@@ -6942,9 +6981,48 @@
    "leaveOut": []
   },
   {
+   "id": "ggml-org/gpt-oss-20b-GGUF",
+   "sha": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+   "downloads": 911754,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 7,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 3,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "prism-ml/Bonsai-27B-mlx-1bit",
    "sha": "ef22f239c670078e1507f9769bcaa66657332b96",
-   "downloads": 911148,
+   "downloads": 911293,
    "gated": false,
    "license": "apache-2.0",
    "files": 16,
@@ -7020,9 +7098,48 @@
    "leaveOut": []
   },
   {
+   "id": "unsloth/Qwen3-4B-GGUF",
+   "sha": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+   "downloads": 891927,
+   "gated": false,
+   "license": "apache-2.0",
+   "files": 32,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 26,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 0,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Qwen/Qwen3-4B-Base",
    "sha": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
-   "downloads": 889311,
+   "downloads": 880263,
    "gated": false,
    "license": "apache-2.0",
    "files": 13,
@@ -7055,84 +7172,6 @@
     "first": []
    },
    "opened": 3,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "ggml-org/gpt-oss-20b-GGUF",
-   "sha": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
-   "downloads": 885753,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 7,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 3,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "erwanf/gpt2-mini",
-   "sha": "f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a",
-   "downloads": 876008,
-   "gated": false,
-   "license": "mit",
-   "files": 9,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
    "notOpened": 0,
    "leaveOut": []
   },
@@ -7176,48 +7215,9 @@
    "leaveOut": []
   },
   {
-   "id": "unsloth/Qwen3-4B-GGUF",
-   "sha": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
-   "downloads": 867314,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 32,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 26,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 0,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
    "id": "zai-org/GLM-5.2",
    "sha": "cf457fa734ab149ffef225f80893eb38c6ff5cdc",
-   "downloads": 853515,
+   "downloads": 868382,
    "gated": false,
    "license": "mit",
    "files": 295,
@@ -7254,9 +7254,87 @@
    "leaveOut": []
   },
   {
+   "id": "erwanf/gpt2-mini",
+   "sha": "f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a",
+   "downloads": 843167,
+   "gated": false,
+   "license": "mit",
+   "files": 9,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "trl-internal-testing/tiny-Qwen3MoeForCausalLM",
+   "sha": "c3314bf03b67c8e547516e9c5fda87c08a88d480",
+   "downloads": 842771,
+   "gated": false,
+   "license": null,
+   "files": 12,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
    "id": "Qwen/Qwen3-30B-A3B",
    "sha": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
-   "downloads": 847058,
+   "downloads": 836148,
    "gated": false,
    "license": "apache-2.0",
    "files": 26,
@@ -7291,49 +7369,6 @@
    "opened": 16,
    "notOpened": 0,
    "leaveOut": []
-  },
-  {
-   "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
-   "sha": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
-   "downloads": 835411,
-   "gated": false,
-   "license": "apache-2.0",
-   "files": 16,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 1,
-    "first": [
-     "qwen3coder_tool_parser.py"
-    ]
-   },
-   "codeFrom": [],
-   "safetensors": 4,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 4,
-   "notOpened": 0,
-   "leaveOut": [
-    ".py"
-   ]
   },
   {
    "id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
@@ -7375,67 +7410,28 @@
    "leaveOut": []
   },
   {
-   "id": "trl-internal-testing/tiny-Qwen3MoeForCausalLM",
-   "sha": "c3314bf03b67c8e547516e9c5fda87c08a88d480",
-   "downloads": 829008,
+   "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+   "sha": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+   "downloads": 824847,
    "gated": false,
-   "license": null,
-   "files": 12,
+   "license": "apache-2.0",
+   "files": 16,
    "signature": {
     "count": 0,
     "first": []
    },
    "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "sshleifer/tiny-gpt2",
-   "sha": "5f91d94bd9cd7190a9f3216ff93cd1dd95f2c7be",
-   "downloads": 822145,
-   "gated": false,
-   "license": null,
-   "files": 9,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 0,
-   "gguf": 0,
-   "pickle": {
     "count": 1,
     "first": [
-     "pytorch_model.bin"
+     "qwen3coder_tool_parser.py"
     ]
+   },
+   "codeFrom": [],
+   "safetensors": 4,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
    },
    "otherContent": {
     "count": 0,
@@ -7450,10 +7446,10 @@
     "count": 0,
     "first": []
    },
-   "opened": 1,
+   "opened": 4,
    "notOpened": 0,
    "leaveOut": [
-    ".bin"
+    ".py"
    ]
   },
   {
@@ -7504,9 +7500,52 @@
    ]
   },
   {
+   "id": "sshleifer/tiny-gpt2",
+   "sha": "5f91d94bd9cd7190a9f3216ff93cd1dd95f2c7be",
+   "downloads": 810492,
+   "gated": false,
+   "license": null,
+   "files": 9,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 0,
+   "gguf": 0,
+   "pickle": {
+    "count": 1,
+    "first": [
+     "pytorch_model.bin"
+    ]
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": [
+    ".bin"
+   ]
+  },
+  {
    "id": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
    "sha": "f340a9ed70277b23c0644107e7f7145ddf4d16ef",
-   "downloads": 808011,
+   "downloads": 805865,
    "gated": false,
    "license": "other",
    "files": 27,
@@ -7545,7 +7584,7 @@
   {
    "id": "mistralai/Mistral-7B-Instruct-v0.2",
    "sha": "f34bdf28eac2f42ef39caa783a0790ca99ba9bc8",
-   "downloads": 803997,
+   "downloads": 798945,
    "gated": false,
    "license": "apache-2.0",
    "files": 17,
@@ -7586,84 +7625,6 @@
    "leaveOut": [
     ".bin"
    ]
-  },
-  {
-   "id": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
-   "sha": "edca82771e1fad8f0b7ce110ffe770c682043fec",
-   "downloads": 799339,
-   "gated": false,
-   "license": null,
-   "files": 12,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 1,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 1,
-   "notOpened": 0,
-   "leaveOut": []
-  },
-  {
-   "id": "hugging-quants/gemma-2-9b-it-AWQ-INT4",
-   "sha": "6e62725da8e92309167814dad7aacc0ed8cb2484",
-   "downloads": 798324,
-   "gated": false,
-   "license": "gemma",
-   "files": 11,
-   "signature": {
-    "count": 0,
-    "first": []
-   },
-   "python": {
-    "count": 0,
-    "first": []
-   },
-   "codeFrom": [],
-   "safetensors": 2,
-   "gguf": 0,
-   "pickle": {
-    "count": 0,
-    "first": []
-   },
-   "otherContent": {
-    "count": 0,
-    "first": []
-   },
-   "disguised": {
-    "count": 0,
-    "first": []
-   },
-   "unreadable": 0,
-   "unknown": {
-    "count": 0,
-    "first": []
-   },
-   "opened": 2,
-   "notOpened": 0,
-   "leaveOut": []
   },
   {
    "id": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -7707,6 +7668,84 @@
    "leaveOut": [
     ".py"
    ]
+  },
+  {
+   "id": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
+   "sha": "edca82771e1fad8f0b7ce110ffe770c682043fec",
+   "downloads": 797000,
+   "gated": false,
+   "license": null,
+   "files": 12,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 1,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 1,
+   "notOpened": 0,
+   "leaveOut": []
+  },
+  {
+   "id": "hugging-quants/gemma-2-9b-it-AWQ-INT4",
+   "sha": "6e62725da8e92309167814dad7aacc0ed8cb2484",
+   "downloads": 794325,
+   "gated": false,
+   "license": "gemma",
+   "files": 11,
+   "signature": {
+    "count": 0,
+    "first": []
+   },
+   "python": {
+    "count": 0,
+    "first": []
+   },
+   "codeFrom": [],
+   "safetensors": 2,
+   "gguf": 0,
+   "pickle": {
+    "count": 0,
+    "first": []
+   },
+   "otherContent": {
+    "count": 0,
+    "first": []
+   },
+   "disguised": {
+    "count": 0,
+    "first": []
+   },
+   "unreadable": 0,
+   "unknown": {
+    "count": 0,
+    "first": []
+   },
+   "opened": 2,
+   "notOpened": 0,
+   "leaveOut": []
   }
  ]
 }
