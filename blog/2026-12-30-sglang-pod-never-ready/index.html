@@ -90,8 +90,8 @@
     <pre><code>Readiness probe failed: Get "http://10.244.0.6:30000/health":
 context deadline exceeded
 (Client.Timeout exceeded while awaiting headers)</code></pre>
-    <p>If it says <code>connection refused</code> instead, the server has not started listening yet. If it says <code>503</code>, the server is still starting,
-      shutting down, or its engine does not answer. A longer timeout does not solve either.</p>
+    <p>If it says <code>connection refused</code> instead, the server has not started listening yet. If it says <code>503</code>, the server is still starting
+      or shutting down. A longer timeout does not help then.</p>
     <p>Then time the health check from inside the pod:</p>
     <pre><code>kubectl exec &lt;pod&gt; -- curl -s -o /dev/null \
   -w '%{http_code} %{time_total}\n' localhost:30000/health</code></pre>
@@ -162,7 +162,7 @@ livenessProbe:
   | select($c[$p].httpGet.path // "" | test("^/health"))
   | "\($d.metadata.namespace)/\($d.metadata.name) \($p)"
     + " \($c[$p].timeoutSeconds)"'</code></pre>
-    <p>Every line whose timeout is <code>1</code> has the problem.</p>
+    <p>A line whose timeout is <code>1</code> has the problem, unless that server is older than 0.5 or has the one-token check switched off (see below).</p>
 
     <h2>Do not make the check faster</h2>
     <p>There is a shortcut: with <code>SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false</code>, <code>/health</code> skips the one-token question and answers at once.
