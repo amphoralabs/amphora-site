@@ -19,6 +19,15 @@
   </entry>
   -->
   <entry>
+    <title>SGLang on Kubernetes: why the pod never becomes Ready</title>
+    <id>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</id>
+    <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
+    <summary>SGLang's /health always takes just over one second. A Kubernetes probe gives up after one second by default. So a healthy server gets no traffic. The fix is one line.</summary>
+  </entry>
+  <entry>
     <title>Temperature 0 is not always deterministic: same question, different answer</title>
     <id>https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/</id>
     <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/"/>

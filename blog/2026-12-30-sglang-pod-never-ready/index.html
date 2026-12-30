@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGLang on Kubernetes: why the pod never becomes Ready · Amphora</title>
+  <meta name="description" content="SGLang's /health always takes just over one second. A Kubernetes probe gives up after one second by default. So a healthy server gets no traffic. The fix is one line." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/">
+  <meta property="og:title" content="SGLang on Kubernetes: why the pod never becomes Ready">
+  <meta property="og:description" content="SGLang's /health always takes just over one second. A Kubernetes probe gives up after one second by default. So a healthy server gets no traffic. The fix is one line.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SGLang on Kubernetes: why the pod never becomes Ready">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-30">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=cde1950f">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://fazli.ai/",
+      "sameAs": [
+        "https://fazli.ai/",
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/#post",
+      "headline": "SGLang on Kubernetes: why the pod never becomes Ready",
+      "description": "SGLang's /health always takes just over one second. A Kubernetes probe gives up after one second by default. So a healthy server gets no traffic. The fix is one line.",
+      "url": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/",
+      "image": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/card.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=5e15585f"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-30">30 December 2026</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
+    <h1>SGLang on Kubernetes: why the pod never becomes Ready</h1>
+    <p class="intro">You start SGLang on Kubernetes. The log says <code>The server is fired up and ready to roll!</code>, but the pod stays at <code>0/1</code>
+      and gets no requests. Often nothing is wrong with the server. Its health check always takes just over one second, and Kubernetes stops waiting
+      after one second unless you tell it otherwise. Set <code>timeoutSeconds: 10</code> on the probe.</p>
+
+    <h2>Is this your problem?</h2>
+    <p>Look at the pod's events:</p>
+    <pre><code>kubectl describe pod &lt;pod&gt;</code></pre>
+    <p>This is the message to look for:</p>
+    <pre><code>Readiness probe failed: Get "http://10.244.0.6:30000/health":
+context deadline exceeded
+(Client.Timeout exceeded while awaiting headers)</code></pre>
+    <p>If it says <code>connection refused</code> instead, the server has not started listening yet. If it says <code>503</code>, the server is still starting,
+      shutting down, or its engine does not answer. A longer timeout does not solve either.</p>
+    <p>Then time the health check from inside the pod:</p>
+    <pre><code>kubectl exec &lt;pod&gt; -- curl -s -o /dev/null \
+  -w '%{http_code} %{time_total}\n' localhost:30000/health</code></pre>
+    <p>We got <code>200</code> and just over one second, every time (if you get <code>503</code> after 20 seconds, the engine is stuck, and that is a real fault):</p>
+    <table class="spec">
+      <thead><tr><th>Request to SGLang</th><th>Time to answer</th></tr></thead>
+      <tbody>
+        <tr><td><code>/health</code>, idle server, 20 times</td><td>1.002 to 1.004 seconds</td></tr>
+        <tr><td><code>/health</code>, busy server, 8 times</td><td>1.002 to 1.034 seconds</td></tr>
+        <tr><td><code>/model_info</code>, for comparison</td><td>0.004 seconds</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Why does it take one second?</h2>
+    <p>SGLang's health check does more than say "I am running". It asks the model for one token, to see whether the engine really answers. That is
+      a good check. But <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/entrypoints/http_server.py#L785-L862">the code</a> sleeps for one
+      second before it first looks for the result:</p>
+    <pre><code>while time.time() &lt; tic + HEALTH_CHECK_TIMEOUT:
+    await asyncio.sleep(1)
+    if ...last_receive_tstamp &gt; tic:
+        ...
+        return Response(status_code=200)</code></pre>
+    <p>So a faster GPU or a smaller model does not help. On the other side, a Kubernetes probe
+      <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">without <code>timeoutSeconds</code></a> waits one second. The answer always comes a few
+      thousandths of a second too late.</p>
+    <p>In the versions we looked at, <code>/health</code> has worked this way since 0.5.0. Up to 0.4.10 it answered at once, so an old probe can stop working after an update.</p>
+
+    <h2>What happens with each setting</h2>
+    <p>We started the same server four times on a test cluster and changed only the health check:</p>
+    <table class="spec">
+      <thead><tr><th>Setting</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Readiness probe, no <code>timeoutSeconds</code></td><td>Never Ready</td></tr>
+        <tr><td>Readiness probe, <code>timeoutSeconds: 5</code></td><td>Ready</td></tr>
+        <tr><td>Liveness probe, no <code>timeoutSeconds</code></td><td>Healthy server restarted again and again</td></tr>
+        <tr><td>SGLang's one-token check switched off, no <code>timeoutSeconds</code></td><td>Ready, but see below</td></tr>
+      </tbody>
+    </table>
+    <p>The third row is the worst one. A failed readiness probe only keeps requests away. A failed liveness probe makes Kubernetes stop the container, so the
+      model loads again, the check fails again, and so on.</p>
+
+    <h2>The fix</h2>
+    <p>Give every probe on <code>/health</code> ten seconds. That is also the value in
+      <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/docker/k8s-sglang-service.yaml">SGLang's own example</a>:</p>
+    <pre><code>startupProbe:            <span class="c"># up to 10 minutes to load the model</span>
+  httpGet: {path: /health, port: 30000}
+  periodSeconds: 10
+  timeoutSeconds: 10
+  failureThreshold: 60
+readinessProbe:
+  httpGet: {path: /health, port: 30000}
+  periodSeconds: 15
+  timeoutSeconds: 10
+livenessProbe:
+  httpGet: {path: /health, port: 30000}
+  periodSeconds: 15
+  timeoutSeconds: 10</code></pre>
+    <p>Kubernetes runs the other two probes only after the startup probe has passed. If your model needs longer than ten minutes to load, raise <code>failureThreshold</code>.</p>
+    <p>To change only the readiness timeout of a Deployment that already runs (this starts a new pod, so you need a free GPU, or the new pod waits):</p>
+    <pre><code>kubectl patch deployment &lt;name&gt; --type json -p '[{"op": "add",
+  "path": "/spec/template/spec/containers/0/readinessProbe/timeoutSeconds",
+  "value": 10}]'</code></pre>
+    <p>To find every SGLang Deployment and StatefulSet with a health check on <code>/health</code>, and its timeout (needs <code>jq</code>):</p>
+    <pre><code>kubectl get deploy,sts -A -o json | jq -r '.items[] | . as $d
+  | .spec.template.spec.containers[]
+  | select(.image | test("sglang"; "i")) | . as $c
+  | ("readinessProbe", "livenessProbe") as $p
+  | select($c[$p].httpGet.path // "" | test("^/health"))
+  | "\($d.metadata.namespace)/\($d.metadata.name) \($p) \($c[$p].timeoutSeconds)"'</code></pre>
+    <p>Every line that ends in <code>1</code> has the problem.</p>
+
+    <h2>Do not make the check faster</h2>
+    <p>There is a shortcut: with <code>SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false</code>, <code>/health</code> skips the one-token question and answers at once.
+      The pod becomes Ready with the default timeout. But then the check no longer notices when the engine is stuck.</p>
+    <p>We tested that too. We froze the engine process in two running pods, so neither could answer a question any more:</p>
+    <table class="spec">
+      <thead><tr><th>Engine frozen</th><th><code>/health</code></th><th>Pod</th></tr></thead>
+      <tbody>
+        <tr><td>Normal check, <code>timeoutSeconds: 5</code></td><td>503 after 20 seconds</td><td>Not Ready: no more requests</td></tr>
+        <tr><td>One-token check switched off</td><td>200 in 0.002 seconds</td><td>Ready: requests keep coming and get no answer</td></tr>
+      </tbody>
+    </table>
+    <p>A slow check that tells the truth is better than a fast one that does not.</p>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>How we ran it.</strong> The tables are from SGLang 1.0.0 with Qwen2.5-0.5B-Instruct on a processor, in a local kind cluster with Kubernetes 1.37. SGLang's
+        processor image needs AVX-512, which our computer does not have, so we replaced its library of fast math functions with an empty one and let PyTorch do the work. The server
+        code was unchanged. On a slice of an NVIDIA A100 with SGLang 1.0.1 we saw the same: 1.001 seconds, never Ready with one second, Ready with five.</li>
+      <li><strong>Other reasons for <code>0/1</code>.</strong> A wrong port, a server that listens only on <code>127.0.0.1</code> (start it with
+        <code>--host 0.0.0.0</code>), or a model that is still loading look similar in <code>kubectl get pods</code>. The event message tells them apart.</li>
+      <li><strong>Other servers.</strong> vLLM's <code>/health</code> asks for no token and has no such wait in its code (0.34.0).</li>
+    </ul>
+
+    <h2>Where Amphora fits</h2>
+    <p>We found this because it hit us. <a href="https://github.com/amphoralabs/amphora">Amphora</a> starts model servers on Kubernetes and sends them requests only after they pass a check. Its
+      readiness probe had no timeout set, so SGLang never became Ready. We <a href="https://github.com/amphoralabs/amphora/pull/216">fixed it</a> the way this post describes, with five seconds. The fix is
+      merged but not in a release yet: the current one, 0.1.0-beta.1, still has the problem. Amphora's own check before traffic also needs a longer limit for SGLang:
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md"><code>timeoutMillis: 5000</code></a>. Amphora is in beta and has not
+      had an independent security review; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Has a health check ever kept a healthy server of yours offline? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
+        Next: <a href="/blog/2026-12-23-exposed-model-server/">is your AI model server exposed?</a></p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

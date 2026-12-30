@@ -41,6 +41,7 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 
 ## Blog
 
+- [SGLang on Kubernetes: why the pod never becomes Ready](https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/): SGLang's /health always takes just over 1 second and a probe without timeoutSeconds gives up after 1; measured times, the event message, probe settings that work, and why switching the one-token check off hides a stuck engine
 - [Temperature 0 is not always deterministic: same question, different answer](https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/): 20 questions asked again at temperature 0; 9 answers changed on one llama.cpp code path because of the prompt cache, none with the cache off; what else changes answers (model file, server program) and how to write tests that cope
 - [Same AI model, wrong answers: a hidden instruction in the chat template](https://amphora.sh/blog/2026-12-28-chat-template-hidden-instruction/): three lines added to a model's chat template, weights unchanged; ordinary answers identical, 3 of 10 invoice answers wrong; how to read, compare, replace and sign the template
 - [Self-hosted doesn't mean private: 7 places your prompts can end up](https://amphora.sh/blog/2026-12-27-self-hosted-not-private/): one marked prompt, seven places it was found (chat database, command history, traces, memory, server log, recorded requests, proxy log), which keep it by default and how to stop each
