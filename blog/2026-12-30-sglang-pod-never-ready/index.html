@@ -154,15 +154,15 @@ livenessProbe:
     <pre><code>kubectl patch deployment &lt;name&gt; --type json -p '[{"op": "add",
   "path": "/spec/template/spec/containers/0/readinessProbe/timeoutSeconds",
   "value": 10}]'</code></pre>
-    <p>To find every SGLang Deployment and StatefulSet with a health check on <code>/health</code>, and its timeout (needs <code>jq</code>):</p>
+    <p>To list the Deployments and StatefulSets with "sglang" in the image name that have a probe on <code>/health</code>, with its timeout (needs <code>jq</code>):</p>
     <pre><code>kubectl get deploy,sts -A -o json | jq -r '.items[] | . as $d
   | .spec.template.spec.containers[]
   | select(.image | test("sglang"; "i")) | . as $c
-  | ("readinessProbe", "livenessProbe") as $p
+  | ("startupProbe", "readinessProbe", "livenessProbe") as $p
   | select($c[$p].httpGet.path // "" | test("^/health"))
   | "\($d.metadata.namespace)/\($d.metadata.name) \($p)"
     + " \($c[$p].timeoutSeconds)"'</code></pre>
-    <p>Every line that ends in <code>1</code> has the problem.</p>
+    <p>Every line whose timeout is <code>1</code> has the problem.</p>
 
     <h2>Do not make the check faster</h2>
     <p>There is a shortcut: with <code>SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false</code>, <code>/health</code> skips the one-token question and answers at once.
