@@ -117,7 +117,7 @@ context deadline exceeded
     <p>So a faster GPU or a smaller model does not help. On the other side, a Kubernetes probe
       <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">without <code>timeoutSeconds</code></a> waits one second. The answer always comes a few
       thousandths of a second too late.</p>
-    <p>In the versions we looked at, <code>/health</code> has worked this way since 0.5.0. Up to 0.4.10 it answered at once, so an old probe can stop working after an update.</p>
+    <p>In the versions we looked at, <code>/health</code> has worked this way since the first test version of 0.5 (0.5.0rc0). Up to 0.4.10 it answered at once, so an old probe can stop working after an update.</p>
 
     <h2>What happens with each setting</h2>
     <p>We started the same server four times on a test cluster and changed only the health check:</p>
