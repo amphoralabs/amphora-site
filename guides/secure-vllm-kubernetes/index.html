@@ -175,7 +175,7 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
       <a href="/blog/2026-12-31-guess-ai-prompts-vllm-cache/">check a guess about another user's prompt</a>, unless your app sets a salt per user.</p>
 
     <h2>Already running vLLM?</h2>
-    <p>You do not have to move it. For a vLLM Deployment, KServe or OpenShift AI predictor that Amphora does not
+    <p>You do not have to move it. For a vLLM Deployment or KServe predictor that Amphora does not
       create, label the namespace and the pod gate checks every new pod there: signed images, the allowed regions
       and, if you declare them, signed model files.</p>
     <pre><code>kubectl label namespace team-a amphora.amphora.sh/gate=enforce
