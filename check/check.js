@@ -1,4 +1,4 @@
-import { HUB, inspect, modelName, parse, refusals } from "/check/rules.js?v=e8b4bcca";
+import { HUB, inspect, modelName, parse, refusals } from "/check/rules.js?v=0ff65dd4";
 
 const form = document.getElementById("check"), input = document.getElementById("model"), out = document.getElementById("result");
 const MAX_FILES = 200;

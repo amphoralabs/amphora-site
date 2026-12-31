@@ -84,7 +84,7 @@ export async function inspect(name, hub, maxFiles = Infinity) {
   };
 }
 
-// Why Amphora's model file check would refuse the whole folder even if it were signed. As in v0.1.0-beta.2: pickle by name and content.
+// Why Amphora's model file check would refuse the whole folder even if it were signed. As in v0.1.0-beta.2: pickle by name and content. Any zip counts as pickle here; Amphora looks inside it.
 export function refusals(r) {
   const reasons = [];
   if (r.python.length) reasons.push(`${r.python.length} Python file${r.python.length > 1 ? "s" : ""}`);
