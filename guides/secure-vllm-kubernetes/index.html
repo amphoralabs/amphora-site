@@ -171,7 +171,8 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
       goes into a signed, hash-chained <a href="/guides/ai-model-audit-trail/">audit record</a>.</p>
 
     <p>Your own logs and tools may keep the prompts themselves:
-      <a href="/blog/2026-12-27-self-hosted-not-private/">seven places to check</a>.</p>
+      <a href="/blog/2026-12-27-self-hosted-not-private/">seven places to check</a>. And vLLM's shared cache can let one user
+      <a href="/blog/2026-12-31-guess-ai-prompts-vllm-cache/">check a guess about another user's prompt</a>, unless your app sets a salt per user.</p>
 
     <h2>Already running vLLM?</h2>
     <p>You do not have to move it. For a vLLM Deployment, KServe or OpenShift AI predictor that Amphora does not
