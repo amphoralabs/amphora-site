@@ -132,7 +132,7 @@
           "name": "Which GPUs has it been tested on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 and one NVIDIA A100 split into MIG slices, and two nodes with one L4 or one A100 (MIG) each. Other GPUs, several GPUs per node and three or more nodes are not validated: GPU validation."
+            "text": "With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 and one NVIDIA A100 split into MIG slices, one machine with two A100, and two nodes with one L4 or one A100 (MIG) each. Other GPUs, more than two GPUs per node, several nodes with several GPUs each and three or more nodes are not validated: GPU validation."
           }
         },
         {
@@ -357,7 +357,7 @@ cd amphora && make demo</code></pre>
         <p class="kicker">Status</p>
         <h2>Beta, and honest about it</h2>
         <p class="intro">Every check runs end to end in CI with a stub model server, and has passed the GPU validation
-          suite with vLLM on one NVIDIA L4 (time-sliced), one RTX PRO 6000 (MIG), one A100 (MIG) and two nodes with one L4
+          suite with vLLM on one NVIDIA L4 (time-sliced), one RTX PRO 6000 (MIG), one A100 (MIG), one machine with two A100 and two nodes with one L4
           or one A100 (MIG) each. Larger clusters and other GPUs are not validated: try it on a
           non-critical cluster first.</p>
         <div class="links">
@@ -407,7 +407,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>Which GPUs has it been tested on?</summary>
-          <p>With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 and one NVIDIA A100 split into MIG slices, and two nodes with one L4 or one A100 (MIG) each. Other GPUs, several GPUs per node and three or more nodes are not validated: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>.</p>
+          <p>With vLLM: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 and one NVIDIA A100 split into MIG slices, one machine with two A100, and two nodes with one L4 or one A100 (MIG) each. Other GPUs, more than two GPUs per node, several nodes with several GPUs each and three or more nodes are not validated: <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">GPU validation</a>.</p>
         </details>
         <details>
           <summary>Where is the audit record kept, and can it be changed?</summary>
