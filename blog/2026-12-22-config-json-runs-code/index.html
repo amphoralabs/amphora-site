@@ -162,7 +162,7 @@ the operator allows it (--allow-model-remote-code)</code></pre></li>
         <code>Rejected</code> and its pod never starts the server.</li>
       <li><strong>Pickle beside safetensors.</strong> A folder with pickle weights next to safetensors ones fails
         the check too, with a message to remove the pickle copies before signing. Since v0.1.0-beta.2 the check also
-        looks inside the files: pickle under another name counts, and a <code>.safetensors</code> file that is something
+        looks inside the files: pickle in PyTorch's usual formats counts under any name, and a <code>.safetensors</code> file that is something
         else is refused.</li>
     </ul>
     <p>The check fails closed: if it cannot read the files, nothing starts. Model servers Amphora does not run,
@@ -174,9 +174,10 @@ the operator allows it (--allow-model-remote-code)</code></pre></li>
       Python files it held, so you can see later which models ran code shipped with them.</p>
 
     <h2>What it does not catch</h2>
-    <p>The folder check recognises Python files by their ending only, so Python code under
-        another name, or a file whose parser can be made to run code, is caught only by the signature: you signed what you
-      reviewed. Remote-code settings are found in a deployment's args and inline env values, not in values read
+    <p>The folder check recognises Python files by their ending only, and pickle by its ending or by how
+      it starts (protocol 2 or later, or PyTorch's zip format). Python code under another name, a pickle without that
+      start under another name, or a file whose parser can be made to run code, is caught only by the signature: you
+      signed what you reviewed. Remote-code settings are found in a deployment's args and inline env values, not in values read
       from a ConfigMap, a Secret or a file. Without Python files in the folder, such a setting finds no local code
       to run, and the shipped network policies, where your network plugin enforces them, block downloading it from another repository.
       <code>--allow-model-remote-code</code> applies to the whole cluster, not to one deployment. The full list is
