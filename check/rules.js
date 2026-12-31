@@ -2,7 +2,7 @@
 // Used by the checker page in the browser and by tools/collect.mjs in the daily job, so both apply the same rules.
 export const HUB = "https://huggingface.co";
 const PICKLE_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt|ot|ptl|joblib)$/i;
-const REFUSED_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt)$/i; // the endings Amphora's released file check goes by
+const REFUSED_NAME = /\.(bin|pt|pth|pkl|pickle|ckpt)$/i; // pickle to Amphora's file check whatever they hold
 const CONFIGS = ["config.json", "tokenizer_config.json", "processor_config.json", "preprocessor_config.json"]; // may name custom code
 const CODE_NAME = /\.(py|pyc)$/i;
 const SIGNATURE_NAME = /signature|sigstore|\.(sig|bundle|asc|p7s|minisig|intoto\.jsonl)$/i;
@@ -84,11 +84,13 @@ export async function inspect(name, hub, maxFiles = Infinity) {
   };
 }
 
-// Why Amphora's model file check would refuse the whole folder even if it were signed. Goes by file name, as released.
+// Why Amphora's model file check would refuse the whole folder even if it were signed. As in v0.1.0-beta.2: pickle by name and content.
 export function refusals(r) {
   const reasons = [];
   if (r.python.length) reasons.push(`${r.python.length} Python file${r.python.length > 1 ? "s" : ""}`);
-  const byName = [...r.pickle, ...r.otherContent, ...r.unknown].filter((f) => REFUSED_NAME.test(f)).length;
-  if (byName && r.safetensors + r.disguised.length) reasons.push(`${byName} file${byName > 1 ? "s" : ""} with a pickle ending beside safetensors`);
+  const pickle = r.pickle.length + [...r.otherContent, ...r.unknown].filter((f) => REFUSED_NAME.test(f)).length;
+  if (pickle && r.safetensors + r.disguised.length) reasons.push(`${pickle} pickle file${pickle > 1 ? "s" : ""} (by content or ending) beside safetensors`);
+  const other = r.disguised.length;
+  if (other) reasons.push(`${other} file${other > 1 ? "s" : ""} named .safetensors that ${other > 1 ? "are" : "is"} something else`);
   return reasons;
 }

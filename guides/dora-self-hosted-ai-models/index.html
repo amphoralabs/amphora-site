@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/dora-self-hosted-ai-models/",
       "image": "https://amphora.sh/guides/dora-self-hosted-ai-models/card.png",
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -138,7 +138,7 @@
       the record before users can reach the new version.</p>
     <p><strong>What you add:</strong> who requested and who approved the change. A version that passes its checks
       goes live without a person's approval; Amphora asks an operator only after repeated failures, and then records
-      that approval was given, not by whom. Keep names and independent approval in your ticket system or Git
+      the Kubernetes account that approved (from v0.1.0-beta.2 on). Keep names and independent approval in your ticket system or Git
       reviews, and turn on the Kubernetes API server's own audit log to see which account made each change.</p>
 
     <h2>3. Who can use the model, and who did?</h2>
@@ -156,7 +156,7 @@
       unauthorised access, detect when logging fails, set a retention period and synchronise clocks
       (2024/1774, Article 12).</p>
     <p><strong>What the record shows:</strong> entries are hash-chained and signed, and stored in an S3-compatible bucket
-      with Object Lock in compliance mode, so nobody can delete them before the retention you set ends (one year by
+      with Object Lock in compliance mode or in an Azure Blob Storage container with version-level immutability, so nobody can delete them before the retention you set ends (one year by
       default). Anyone with the public key and read access can check this without trusting the cluster:</p>
     <pre><code>amphora-audit verify -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com \
   -public-key audit.pub

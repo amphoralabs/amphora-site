@@ -64,7 +64,7 @@
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/",
       "image": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -161,7 +161,9 @@ the operator allows it (--allow-model-remote-code)</code></pre></li>
         even if the signature is valid, and even for files the signature leaves out. The deployment becomes
         <code>Rejected</code> and its pod never starts the server.</li>
       <li><strong>Pickle beside safetensors.</strong> A folder with pickle weights next to safetensors ones fails
-        the check too, with a message to remove the pickle copies before signing.</li>
+        the check too, with a message to remove the pickle copies before signing. Since v0.1.0-beta.2 the check also
+        looks inside the files: pickle under another name counts, and a <code>.safetensors</code> file that is something
+        else is refused.</li>
     </ul>
     <p>The check fails closed: if it cannot read the files, nothing starts. Model servers Amphora does not run,
       such as a vLLM Deployment or KServe predictor, get the same checks from the
