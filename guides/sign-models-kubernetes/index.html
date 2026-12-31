@@ -168,7 +168,7 @@ spec:
       <li>The check runs in a newly created pod before the server. If the files do not match the signature, the
         server never starts: the deployment becomes <code>Rejected</code> and the check is retried after 5
         minutes. If the check cannot run at all, nothing starts.</li>
-      <li>The folder is also refused if it holds Python files or pickle weights beside safetensors, whatever their names, even with a
+      <li>The folder is also refused if it holds Python files or pickle weights beside safetensors, recognised by their ending or by what they hold, even with a
         valid signature, and so is a setting that turns on remote code.</li>
       <li>So the server cannot be pointed past the verified files, a deployment that names object storage
         (<code>s3://</code>, <code>gs://</code> and similar) in its args or env is refused.</li>

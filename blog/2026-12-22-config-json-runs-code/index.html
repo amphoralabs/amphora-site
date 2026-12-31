@@ -119,7 +119,7 @@
     <pre><code>cd models/llm
 grep -n '"auto_map"' config.json tokenizer_config.json   <span class="c"># names a module to import</span>
 find . -name '*.py' -o -name '*.pyc'                      <span class="c"># the code it would import</span>
-find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name '*.ckpt'</code></pre>
+find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name '*.pickle' -o -name '*.ckpt' -o -name '*.ot'</code></pre>
     <p>The last line finds pickle-format weights, the other way a model folder runs code: loading a pickle file
       can execute code. If a folder has both <code>.safetensors</code> and pickle copies, delete the pickle copies,
       so a server that picks a format by itself cannot load them. Then search your deployments for the flag:</p>
