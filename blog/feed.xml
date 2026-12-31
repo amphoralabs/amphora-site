@@ -4,7 +4,7 @@
   <id>https://amphora.sh/blog/</id>
   <link rel="alternate" type="text/html" href="https://amphora.sh/blog/"/>
   <link rel="self" type="application/atom+xml" href="https://amphora.sh/blog/feed.xml"/>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Amphora</name></author>
   <icon>https://amphora.sh/favicon.png</icon>
   <!-- Newest first. One <entry> per post; set <updated> above to the newest post's date:
@@ -18,6 +18,15 @@
     <summary>One-sentence summary.</summary>
   </entry>
   -->
+  <entry>
+    <title>Can other users guess your AI prompts? What vLLM's cache gives away</title>
+    <id>https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/</id>
+    <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/"/>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
+    <summary>vLLM answers faster when someone already sent the same text. In our test, a second user found the right name in 20 of 20 rounds. How it works and how to stop it.</summary>
+  </entry>
   <entry>
     <title>SGLang on Kubernetes: why the pod never becomes Ready</title>
     <id>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</id>

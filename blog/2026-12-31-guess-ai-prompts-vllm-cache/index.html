@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can other users guess your AI prompts? What vLLM's cache gives away · Amphora</title>
+  <meta name="description" content="vLLM answers faster when someone already sent the same text. In our test, a second user found the right name in 20 of 20 rounds. How it works and how to stop it." />
+  <link rel="canonical" href="https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/">
+  <meta property="og:title" content="Can other users guess your AI prompts? What vLLM's cache gives away">
+  <meta property="og:description" content="vLLM answers faster when someone already sent the same text. In our test, a second user found the right name in 20 of 20 rounds. How it works and how to stop it.">
+  <meta property="og:image" content="https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can other users guess your AI prompts?">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2026-12-31">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=cde1950f">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png",
+      "email": "hello@amphora.sh",
+      "sameAs": [
+        "https://github.com/amphoralabs",
+        "https://www.linkedin.com/company/amphora-hq",
+        "https://x.com/amphoralabs"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://fazli.ai/",
+      "sameAs": [
+        "https://fazli.ai/",
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/#post",
+      "headline": "Can other users guess your AI prompts? What vLLM's cache gives away",
+      "description": "vLLM answers faster when someone already sent the same text. In our test, a second user found the right name in 20 of 20 rounds. How it works and how to stop it.",
+      "url": "https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/",
+      "image": "https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/card.png",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=5e15585f"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-31">31 December 2026</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
+    <h1>Can other users guess your AI prompts? What vLLM's cache gives away</h1>
+    <p class="intro">Many teams share one AI model server. Nobody can open the questions of the others, but the server can still give something away: it answers faster
+      when somebody has already sent the same text. In our test, that was enough for a second user to find out whose termination letter a colleague had asked for,
+      in 20 of 20 rounds. One setting stops it.</p>
+
+    <h2>What we did</h2>
+    <p>Picture an app for the personnel department. You type a name, and the app puts it into a fixed text: "Write a termination letter for
+      <em>name</em>. Follow these rules ...". We played two users of the same model server:</p>
+    <ol>
+      <li>The first user sent the text with one name in it. All names were invented.</li>
+      <li>The second user did not see that. They had a list of 10 names, sent the same text once with each, and measured how long the first word took.</li>
+      <li>They picked the fastest name.</li>
+    </ol>
+    <p>Both used the same API key, as happens when one app calls the server for all its users.</p>
+    <p>This is one of the 20 rounds, five of the ten names:</p>
+    <table class="spec">
+      <thead><tr><th>Name tried</th><th>Time to the first word</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ida Conrad</strong></td><td><strong>0.16 seconds</strong></td></tr>
+        <tr><td>Noah Jung</td><td>0.77 seconds</td></tr>
+        <tr><td>Ben Vogel</td><td>0.80 seconds</td></tr>
+        <tr><td>Leon Thoma</td><td>0.88 seconds</td></tr>
+        <tr><td>Tara Nolte</td><td>0.95 seconds</td></tr>
+      </tbody>
+    </table>
+    <p>The first user had asked about Ida Conrad.</p>
+
+    <h2>Why is the right name faster?</h2>
+    <p>Before a model writes anything, it has to work through the whole prompt. vLLM, a widely used model server, keeps that work for a while. If the next prompt
+      <strong>starts</strong> with the same text, it skips the part it has already done. This is called prefix caching. It is on by default, it saves a lot of computing,
+      and it is shared by everyone who uses the server.</p>
+    <p>A wrong name means the text is new from that name on, and the rules after it have to be worked through again. With the right name, almost everything is already there.</p>
+    <p>This is known: vLLM published a
+      <a href="https://github.com/vllm-project/vllm/security/advisories/GHSA-4qjh-9fv9-r85r">security notice</a> about it in 2025 and added a setting against it. But you have to use that setting. Without it,
+      vLLM 0.36.0 shared the cache between our two users.</p>
+
+    <h2>How often did the guess work?</h2>
+    <p>By pure luck, the second user would be right about 2 times in 20.</p>
+    <table class="spec">
+      <thead><tr><th>Setup</th><th>Right guesses</th></tr></thead>
+      <tbody>
+        <tr><td>vLLM's default</td><td><strong>20 of 20</strong></td></tr>
+        <tr><td>The same, with four other clients keeping the server busy</td><td>18 of 20</td></tr>
+        <tr><td>A separate <code>cache_salt</code> for each user</td><td>3 of 20</td></tr>
+        <tr><td>Cache switched off</td><td>0 of 20</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What the second user needs</h2>
+    <p>This is guessing, not reading. The second user never sees your prompt or the answer. They need all of this:</p>
+    <ul>
+      <li><strong>Access to the same model server,</strong> for example as a user of the same app.</li>
+      <li><strong>The exact text before the secret.</strong> In an app with a fixed form, that is easy: the app writes it. In our test the second user knew everything except the name.</li>
+      <li><strong>A short list of possible secrets:</strong> names, customers, illnesses, amounts. A freely written question is much harder to guess.</li>
+      <li><strong>Enough text after the secret.</strong> vLLM remembers text only in whole blocks, in our test 128 word pieces each (other setups use other sizes). When we moved the name to the very end of the prompt, the second user was right in only
+        3 of 20 rounds.</li>
+      <li><strong>A first try.</strong> Each guess is remembered too, so trying the same name a second time is always fast.</li>
+    </ul>
+
+    <h2>There is also a public counter</h2>
+    <p>vLLM reports numbers about itself on a page called <code>/metrics</code>. One of them, <code>vllm:prefix_cache_hits_total</code>, counts how much text came from the cache. We had set an API key, but
+      this page <a href="/blog/2026-12-23-exposed-model-server/">does not ask for it</a>.</p>
+    <p>On our otherwise quiet server the counter went up by 256 for the name that had been sent and by 0 for a wrong one, five times out of five. No stopwatch needed.</p>
+
+    <h2>Check your own server</h2>
+    <p>This sends a long text as one user, then a different text and the same text as another user. Put in your address, your model name in place of <code>m</code>, and the keys or logins of two test users:</p>
+    <pre><code>URL=http://localhost:8000/v1/chat/completions
+TEXT="Test $(date +%s): $(seq -s ' ' 1 300)"
+
+ask() {
+  jq -n --arg t "$1" '{model: "m", max_tokens: 1,
+      messages: [{role: "user", content: $t}]}' |
+    curl -s -o /dev/null -w '%{http_code}  %{time_total} s\n' "$URL" \
+      -H "Authorization: Bearer $2" \
+      -H 'Content-Type: application/json' -d @-
+}
+
+ask "$TEXT" "$KEY_USER_1"         # first user sends a text
+ask "Another $TEXT" "$KEY_USER_2" # second user, different text
+ask "$TEXT" "$KEY_USER_2"         # second user, same text</code></pre>
+    <p>We got this (our test server had only one key, so both users sent it):</p>
+    <pre><code>200  3.800854 s
+200  3.612786 s
+200  0.533279 s</code></pre>
+    <p>If the third line is clearly faster than the second, run it again. If it stays that way, your users share a cache. On a fast GPU the gap is smaller, so use a longer text and repeat it several times.</p>
+
+    <h2>How to stop it</h2>
+    <h3>Give each user their own part of the cache</h3>
+    <p>A request to vLLM can carry a <a href="https://docs.vllm.ai/en/stable/design/prefix_caching/"><code>cache_salt</code></a>. Only requests with the same salt share the cache. With one salt per user, the
+      right name was as slow as the wrong ones, and a user's own repeated text was still fast: 0.17 seconds instead of 0.92.</p>
+    <p>The salt works like a password. When our second user knew the first one's salt, they were right 10 times out of 10. So do not let the browser or the user choose it. Set it in your app or gateway:</p>
+    <pre><code>import hashlib, hmac, os
+
+SECRET = os.environ["CACHE_SALT_SECRET"].encode()  # long and random
+
+def with_salt(body, user_id):
+    """Call this on the server, with the user ID from the login."""
+    salt = hmac.new(SECRET, user_id.encode(), hashlib.sha256).hexdigest()
+    return {**body, "cache_salt": salt}  # replaces a salt the user sent</code></pre>
+    <p>We tested it with a user who claimed somebody else's salt: it was replaced, and the answer was slow, five times out of five. <code>openssl rand -hex 32</code> makes a good secret.</p>
+    <p>The price: text that all users have in common, such as a long system prompt, is now worked through once per user instead of once for all. If colleagues in one team may know what the others ask, use one
+      salt per team or per customer.</p>
+
+    <h3>Or choose something simpler</h3>
+    <ul>
+      <li><strong>Switch the cache off</strong> with <code>--no-enable-prefix-caching</code>. Safe and easy, but every prompt is worked through from the start, also in a long chat.</li>
+      <li><strong>Run a separate model server per customer.</strong> Separate servers have separate caches.</li>
+    </ul>
+
+    <h3>In both cases</h3>
+    <ul>
+      <li><strong>Close <code>/metrics</code></strong> to everyone but your monitoring.</li>
+      <li><strong>Keep vLLM up to date.</strong> Versions before 0.30.0 <a href="https://github.com/vllm-project/vllm/security/advisories/GHSA-935w-9g4m-p28p">lost the salt</a> in one case: gpt-oss models using tools
+        through <code>/v1/responses</code>.</li>
+    </ul>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>A GPU.</strong> We ran vLLM 0.36.0 on a normal computer's processor, with a very small model (Qwen2.5-0.5B-Instruct). A GPU works through a prompt much faster, so the gap is smaller and harder to
+        measure.</li>
+      <li><strong>The internet in between.</strong> Our second user was on the same computer. A slow or uneven connection hides small differences.</li>
+      <li><strong>A very busy server.</strong> With only four other clients, the gap was already much less clear, and 2 of 20 guesses were wrong.</li>
+      <li><strong>Other model servers and online AI services.</strong> We tested only vLLM. Others also cache prompts, so ask who shares the cache.</li>
+    </ul>
+
+    <h2>Where Amphora fits</h2>
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> controls who may use which model on Kubernetes. With its caller check switched on (certificates or login tokens), and its network policies in force in every namespace so that
+      nobody can go around the check, a customer, called a tenant, reaches only the models in its own namespace. Those run in pods of their own, so two tenants do not share a cache. Amphora does <strong>not</strong> set <code>cache_salt</code>. Users inside one tenant who use the same model share its cache
+      unless your app sets the salt. Amphora is in beta; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>Who shares a model server with you, and would it matter if they could check a guess? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
+        Next: <a href="/blog/2026-12-27-self-hosted-not-private/">7 places your prompts can end up</a>.</p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>
