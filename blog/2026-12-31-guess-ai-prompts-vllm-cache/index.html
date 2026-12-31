@@ -97,6 +97,7 @@
       <li>The second user did not see that. They had a list of 10 names, sent the same text once with each, and measured how long the first word took.</li>
       <li>They picked the fastest name.</li>
     </ol>
+    <p>Both used the same API key, as happens when one app calls the server for all its users.</p>
     <p>This is one of the 20 rounds, five of the ten names:</p>
     <table class="spec">
       <thead><tr><th>Name tried</th><th>Time to the first word</th></tr></thead>
@@ -137,7 +138,7 @@
       <li><strong>Access to the same model server,</strong> for example as a user of the same app.</li>
       <li><strong>The exact text before the secret.</strong> In an app with a fixed form, that is easy: the app writes it. In our test the second user knew everything except the name.</li>
       <li><strong>A short list of possible secrets:</strong> names, customers, illnesses, amounts. A freely written question is much harder to guess.</li>
-      <li><strong>Enough text after the secret.</strong> vLLM remembers text in blocks, in this version 64 word pieces each. When we moved the name to the very end of the prompt, the second user was right in only
+      <li><strong>Enough text after the secret.</strong> vLLM remembers text only in whole blocks, in our test 128 word pieces each (other setups use other sizes). When we moved the name to the very end of the prompt, the second user was right in only
         3 of 20 rounds.</li>
       <li><strong>A first try.</strong> Each guess is remembered too, so trying the same name a second time is always fast.</li>
     </ul>
@@ -163,7 +164,7 @@ ask() {
 ask "$TEXT" "$KEY_USER_1"         # first user sends a text
 ask "Another $TEXT" "$KEY_USER_2" # second user, different text
 ask "$TEXT" "$KEY_USER_2"         # second user, same text</code></pre>
-    <p>We got:</p>
+    <p>We got this (our test server had only one key, so both users sent it):</p>
     <pre><code>200  3.800854 s
 200  3.612786 s
 200  0.533279 s</code></pre>
@@ -209,8 +210,8 @@ def with_salt(body, user_id):
     </ul>
 
     <h2>Where Amphora fits</h2>
-    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> controls who may use which model on Kubernetes. With its caller check switched on (certificates or login tokens), a customer, called a tenant, reaches
-      only the models in its own namespace. Those run in pods of their own, so two tenants do not share a cache. Amphora does <strong>not</strong> set <code>cache_salt</code>. Users inside one tenant who use the same model share its cache
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> controls who may use which model on Kubernetes. With its caller check switched on (certificates or login tokens), and its network policies in force in every namespace so that
+      nobody can go around the check, a customer, called a tenant, reaches only the models in its own namespace. Those run in pods of their own, so two tenants do not share a cache. Amphora does <strong>not</strong> set <code>cache_salt</code>. Users inside one tenant who use the same model share its cache
       unless your app sets the salt. Amphora is in beta; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">
