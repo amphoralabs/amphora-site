@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- One <url> per public page; set <lastmod> to the date the page last changed. -->
   <url><loc>https://amphora.sh/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://amphora.sh/check/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://amphora.sh/check/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/signed/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-28-chat-template-hidden-instruction/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-27-self-hosted-not-private/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-26-test-new-model-version/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-25-block-model-server-egress/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-23-exposed-model-server/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://amphora.sh/blog/2026-12-22-config-json-runs-code/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2026-12-22-config-json-runs-code/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-21-amphora-beta/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

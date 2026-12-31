@@ -57,7 +57,7 @@
       "description": "A security and release gate for the AI models you run on your own Kubernetes GPU clusters. It can stop anything unsigned, untested or out of region before it serves, and record every decision.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Kubernetes",
-      "softwareVersion": "0.1.0-beta.1",
+      "softwareVersion": "0.1.0-beta.2",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
       "offers": {
@@ -140,7 +140,7 @@
           "name": "Where is the audit record kept, and can it be changed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In an S3 bucket with Object Lock that you provide. Entries are signed and hash-chained, segments locked in the bucket cannot be changed, and amphora-audit verifies the record independently of the components that wrote it."
+            "text": "In an S3 bucket with Object Lock, or an Azure Blob Storage container with version-level immutability, that you provide. Entries are signed and hash-chained, segments locked there cannot be changed, and amphora-audit verifies the record independently of the components that wrote it."
           }
         },
         {
@@ -212,6 +212,7 @@ turns on remote code</span>
         <li>OpenSSF Model Signing</li>
         <li>NVIDIA NGC</li>
         <li>S3 Object Lock</li>
+        <li>Azure Blob Storage</li>
       </ul>
     </div>
   </div>
@@ -263,7 +264,7 @@ turns on remote code</span>
           <p>Health probe, canary prompts and your own tests before traffic; gradual rollout with automatic
             rollback.</p></div>
         <div><span class="tag">Record</span><h3>Every decision is on record</h3>
-          <p>Signed, hash-chained entries in S3 Object Lock storage, verified by <code>amphora-audit</code>.</p></div>
+          <p>Signed, hash-chained entries in S3 Object Lock or Azure Blob immutable storage, verified by <code>amphora-audit</code>.</p></div>
       </div>
       <div class="diagram" tabindex="0" aria-label="How it works diagram; scrolls sideways on small screens">
         <img src="/how-it-works.svg" width="1230" height="640" loading="lazy"
@@ -280,7 +281,7 @@ turns on remote code</span>
         <li><strong>Models run on GPU nodes in allowed regions</strong> with no outbound connections.
           <span><em>Connect</em></span></li>
         <li><strong>Every decision and request goes to the audit record</strong>: signed, hash-chained, locked against
-          edits (S3 Object Lock). <code>amphora-audit</code> verifies it and writes a report and an inventory for an
+          edits (S3 Object Lock or Azure Blob Storage). <code>amphora-audit</code> verifies it and writes a report and an inventory for an
           auditor or customer.</li>
       </ol>
     </div>
@@ -411,7 +412,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>Where is the audit record kept, and can it be changed?</summary>
-          <p>In an S3 bucket with Object Lock that you provide. Entries are signed and hash-chained, segments locked in the bucket cannot be changed, and <code>amphora-audit</code> verifies the record independently of the components that wrote it.</p>
+          <p>In an S3 bucket with Object Lock, or an Azure Blob Storage container with version-level immutability, that you provide. Entries are signed and hash-chained, segments locked there cannot be changed, and <code>amphora-audit</code> verifies the record independently of the components that wrote it.</p>
         </details>
         <details>
           <summary>What happens when Amphora cannot decide?</summary>

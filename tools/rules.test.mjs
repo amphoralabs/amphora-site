@@ -42,7 +42,7 @@ test("a model with every finding", async () => {
   assert.deepEqual([r.pickle, r.otherContent, r.disguised, r.python, r.signature, r.codeFrom],
     [["pytorch_model.bin"], ["openvino/m.bin"], ["x #1.safetensors"], ["code/m.py"], ["model.sig"], ["a/b", "other/repo"]]);
   assert.deepEqual([r.safetensors, r.gguf, r.unreadable, r.opened, r.notOpened, r.gated, r.license], [1, 1, 1, 4, 0, true, "mit"]);
-  assert.deepEqual(refusals(r), ["1 Python file", "3 files with a pickle ending beside safetensors"]);
+  assert.deepEqual(refusals(r), ["1 Python file", "3 pickle files (by content or ending) beside safetensors", "1 file named .safetensors that is something else"]);
   assert.deepEqual(r.unknown, ["locked.pt"]);
 });
 
@@ -57,5 +57,5 @@ test("limits, unreadable config and missing models", async () => {
 test("pickle under .ot, and custom code named by the tokenizer", async () => {
   const hub = fakeHub({ "tokenizer_config.json": "", "model.safetensors": SAFE, "rust_model.ot": ZIP }, { auto_map: { AutoTokenizer: ["a.T", null] } });
   const r = await inspect("a/b", hub);
-  assert.deepEqual([r.pickle, r.codeFrom, refusals(r)], [["rust_model.ot"], ["a/b"], []]);
+  assert.deepEqual([r.pickle, r.codeFrom, refusals(r)], [["rust_model.ot"], ["a/b"], ["1 pickle file (by content or ending) beside safetensors"]]);
 });

@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/sign-models-kubernetes/",
       "image": "https://amphora.sh/guides/sign-models-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -130,7 +130,7 @@ model_signing sign key models/llm --private_key model.key --signature models/llm
     <p>For a model from Hugging Face, step by step: <a href="/blog/2026-12-24-sign-hugging-face-model/">How to sign a Hugging Face model and
       check it before it loads</a>.</p>
     <p>Sign only what the server needs to load. Delete pickle copies of the weights (<code>.bin</code>,
-      <code>.pt</code>, <code>.pth</code>, <code>.ckpt</code>) if safetensors are there, and do not ship Python
+      <code>.pt</code>, <code>.pth</code>, <code>.ckpt</code>, <code>.ot</code>) if safetensors are there, and do not ship Python
       files unless the model really needs its own code (see
       <a href="/blog/2026-12-22-config-json-runs-code/">When config.json runs code</a>). To see what a Hugging Face model holds before you download it, use the
       <a href="/check/">model check</a>.</p>
@@ -168,8 +168,8 @@ spec:
       <li>The check runs in a newly created pod before the server. If the files do not match the signature, the
         server never starts: the deployment becomes <code>Rejected</code> and the check is retried after 5
         minutes. If the check cannot run at all, nothing starts.</li>
-      <li>The folder is also refused if it holds Python files or pickle weights beside safetensors, even with a
-        valid signature, and so is a setting that turns on remote code.</li>
+      <li>The folder is also refused if it holds Python files (recognised by their ending) or pickle weights beside
+        safetensors (recognised by their ending or how they start), even with a valid signature, and so is a setting that turns on remote code.</li>
       <li>So the server cannot be pointed past the verified files, a deployment that names object storage
         (<code>s3://</code>, <code>gs://</code> and similar) in its args or env is refused.</li>
       <li>The result is the <code>ModelFilesVerified</code> condition and <code>status.modelFilesDigest</code>.

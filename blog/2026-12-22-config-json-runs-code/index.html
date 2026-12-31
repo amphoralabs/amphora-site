@@ -64,7 +64,7 @@
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/",
       "image": "https://amphora.sh/blog/2026-12-22-config-json-runs-code/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -119,7 +119,7 @@
     <pre><code>cd models/llm
 grep -n '"auto_map"' config.json tokenizer_config.json   <span class="c"># names a module to import</span>
 find . -name '*.py' -o -name '*.pyc'                      <span class="c"># the code it would import</span>
-find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name '*.ckpt'</code></pre>
+find . -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -name '*.pkl' -o -name '*.pickle' -o -name '*.ckpt' -o -name '*.ot'</code></pre>
     <p>The last line finds pickle-format weights, the other way a model folder runs code: loading a pickle file
       can execute code. If a folder has both <code>.safetensors</code> and pickle copies, delete the pickle copies,
       so a server that picks a format by itself cannot load them. Then search your deployments for the flag:</p>
@@ -161,7 +161,9 @@ the operator allows it (--allow-model-remote-code)</code></pre></li>
         even if the signature is valid, and even for files the signature leaves out. The deployment becomes
         <code>Rejected</code> and its pod never starts the server.</li>
       <li><strong>Pickle beside safetensors.</strong> A folder with pickle weights next to safetensors ones fails
-        the check too, with a message to remove the pickle copies before signing.</li>
+        the check too, with a message to remove the pickle copies before signing. Since v0.1.0-beta.2 the check also
+        looks inside the files: pickle in PyTorch's usual formats counts under any name, and a <code>.safetensors</code> file that is something
+        else is refused.</li>
     </ul>
     <p>The check fails closed: if it cannot read the files, nothing starts. Model servers Amphora does not run,
       such as a vLLM Deployment or KServe predictor, get the same checks from the
@@ -172,9 +174,10 @@ the operator allows it (--allow-model-remote-code)</code></pre></li>
       Python files it held, so you can see later which models ran code shipped with them.</p>
 
     <h2>What it does not catch</h2>
-    <p>The folder check recognises code by file name. It does not read file contents, so code under another name,
-      or a file whose parser can be made to run code, is caught only by the signature: you signed what you
-      reviewed. Remote-code settings are found in a deployment's args and inline env values, not in values read
+    <p>The folder check recognises Python files by their ending only, and pickle by its ending or by how
+      it starts (protocol 2 or later, or PyTorch's zip format). Python code under another name, a pickle without that
+      start under another name, or a file whose parser can be made to run code, is caught only by the signature: you
+      signed what you reviewed. Remote-code settings are found in a deployment's args and inline env values, not in values read
       from a ConfigMap, a Secret or a file. Without Python files in the folder, such a setting finds no local code
       to run, and the shipped network policies, where your network plugin enforces them, block downloading it from another repository.
       <code>--allow-model-remote-code</code> applies to the whole cluster, not to one deployment. The full list is

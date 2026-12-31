@@ -125,7 +125,7 @@ cosign sign --key cosign.key registry.example/vllm-openai@sha256:&lt;digest&gt;<
     <ul>
       <li>Serve from a folder you reviewed and signed with
         <a href="/guides/sign-models-kubernetes/">OpenSSF Model Signing</a>, not from a hub name resolved at start.</li>
-      <li>Keep only safetensors weights; delete pickle copies (<code>.bin</code>, <code>.pt</code>).
+      <li>Keep only safetensors weights; delete pickle copies (<code>.bin</code>, <code>.pt</code>, <code>.ot</code>).
         <a href="/models/">What the most downloaded models contain</a>.</li>
       <li>Leave <code>--trust-remote-code</code> off. It lets <code>config.json</code> import Python files shipped
         with the model (<a href="/blog/2026-12-22-config-json-runs-code/">how that works</a>).</li>

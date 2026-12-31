@@ -1,6 +1,6 @@
 # Amphora
 
-> Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It can stop anything unsigned, untested or out of region before it serves, and record every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.1); known limitations: https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md
+> Amphora is an open-source (Apache 2.0) security and release gate for the AI models you run on your own Kubernetes GPU clusters. It can stop anything unsigned, untested or out of region before it serves, and record every decision in a signed, tamper-evident audit record. Status: beta (v0.1.0-beta.2); known limitations: https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md
 
 Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks five things, and every check you turn on fails closed. Placement, tenancy and release checks work out of the box; signature checks, caller identity, the network policies and the audit record need setting up first:
 
@@ -10,7 +10,7 @@ Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks 
 - Location: models run only on nodes in their allowed regions.
 - Release: a new version must pass a health probe, canary prompts and optional custom tests; it can take traffic gradually and is rolled back automatically.
 
-Every decision goes into a hash-chained, signed record in S3 Object Lock storage. `amphora-audit` verifies it and produces reports and a CycloneDX inventory.
+Every decision goes into a hash-chained, signed record in S3 Object Lock or Azure Blob immutable storage. `amphora-audit` verifies it and produces reports and a CycloneDX inventory.
 
 Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway mode), KServe and OpenShift AI (per-namespace pod gate), cert-manager and Helm. Validated on GPUs with vLLM on one NVIDIA L4 (time-sliced), one NVIDIA RTX PRO 6000 (MIG), one NVIDIA A100 (MIG), one machine with two A100 and two nodes with one L4 or one A100 (MIG) each.
 
@@ -36,7 +36,7 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 - [How to sign AI models and verify them on Kubernetes](https://amphora.sh/guides/sign-models-kubernetes/): OpenSSF Model Signing with your own key, NVIDIA NGC certificates or keyless Sigstore, verified before the server starts
 - [Securing vLLM on Kubernetes: a checklist](https://amphora.sh/guides/secure-vllm-kubernetes/): signed images and model files, no remote code, no egress, caller identity, TLS, tested releases, audit record
 - [Isolating tenants on shared GPUs](https://amphora.sh/guides/multi-tenant-gpu-isolation/): MIG, time-slicing, tenancy classes and keeping tenants from reaching each other's models
-- [An audit trail for AI models on Kubernetes](https://amphora.sh/guides/ai-model-audit-trail/): signed, hash-chained record in S3 Object Lock; verify, report, CycloneDX inventory
+- [An audit trail for AI models on Kubernetes](https://amphora.sh/guides/ai-model-audit-trail/): signed, hash-chained record in S3 Object Lock or Azure Blob Storage; verify, report, CycloneDX inventory
 - [DORA and the AI models you host yourself](https://amphora.sh/guides/dora-self-hosted-ai-models/): questions on ICT assets, changes, access and logs, what the audit record answers and what it does not
 
 ## Blog

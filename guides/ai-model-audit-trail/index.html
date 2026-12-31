@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>An audit trail for AI models on Kubernetes · Amphora</title>
-  <meta name="description" content="What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory." />
+  <meta name="description" content="What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock or Azure Blob immutable storage is verified, reported and exported as a CycloneDX inventory." />
   <link rel="canonical" href="https://amphora.sh/guides/ai-model-audit-trail/">
   <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://amphora.sh/guides/ai-model-audit-trail/">
   <meta property="og:title" content="An audit trail for AI models on Kubernetes">
-  <meta property="og:description" content="What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory.">
+  <meta property="og:description" content="What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock or Azure Blob immutable storage is verified, reported and exported as a CycloneDX inventory.">
   <meta property="og:image" content="https://amphora.sh/guides/ai-model-audit-trail/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -53,12 +53,12 @@
       "@type": "TechArticle",
       "@id": "https://amphora.sh/guides/ai-model-audit-trail/#article",
       "headline": "An audit trail for AI models on Kubernetes",
-      "description": "What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory.",
+      "description": "What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock or Azure Blob immutable storage is verified, reported and exported as a CycloneDX inventory.",
       "url": "https://amphora.sh/guides/ai-model-audit-trail/",
       "mainEntityOfPage": "https://amphora.sh/guides/ai-model-audit-trail/",
       "image": "https://amphora.sh/guides/ai-model-audit-trail/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -107,7 +107,7 @@
   <article class="wrap narrow post">
     <p class="post-meta"><a href="/guides/">Guide</a> · <time datetime="2026-12-22">22 December 2026</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
     <h1>An audit trail for AI models on Kubernetes</h1>
-    <p class="intro">What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock storage is verified, reported and exported as a CycloneDX inventory.</p>
+    <p class="intro">What an audit trail for self-hosted AI models must show, and how a signed, hash-chained record in S3 Object Lock or Azure Blob immutable storage is verified, reported and exported as a CycloneDX inventory.</p>
 
     <p>Settings show what should happen. An auditor, a customer or a regulator asks what did happen: which model
       ran, where, who called it, and which checks each release passed. Kubernetes alone does not keep that: Events last
@@ -130,7 +130,8 @@
         segments, each signed with an Ed25519 key, so a changed, removed or reordered entry breaks verification.</li>
       <li>Segments go to an S3-compatible bucket with Object Lock in compliance mode, for a retention you choose
         (one year by default). Nobody can delete locked entries, or the bucket, before their retention ends. A
-        component refuses to start against a bucket without Object Lock.</li>
+        component refuses to start against a bucket without Object Lock. An Azure Blob Storage container with
+        version-level immutability and a locked policy works too.</li>
       <li>Entries hold metadata only, never request or response content.</li>
       <li>A promotion is written and confirmed before traffic may reach the new version. If the record cannot be
         written, the new version waits; models already serving keep serving.</li>
@@ -149,6 +150,7 @@ amphora-audit report -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com -pu
 amphora-audit inventory -s3-bucket &lt;bucket&gt; -s3-endpoint s3.amazonaws.com -public-key audit.pub \
   -since 2026-01-01 -until 2026-04-01 -o q1-inventory.cdx.json</code></pre>
     <ul>
+      <li>For Azure, replace the two <code>-s3-*</code> flags with <code>-azure-container-url</code>.</li>
       <li><code>verify</code> reports any segment that was overwritten, marked deleted or not locked.</li>
       <li><code>report</code> verifies first, then lists every decision about each deployment in time order,
         requests per model (allowed, refused by reason, callers) and the pod gate's decisions. Markdown for people,
@@ -173,8 +175,8 @@ aws s3api create-bucket --bucket &lt;bucket&gt; --object-lock-enabled-for-bucket
     <ul>
       <li>The signing key is a file each component reads (no KMS or HSM). Anyone holding it can sign new segments,
         though not change ones already locked in the bucket.</li>
-      <li>An operator's approval is recorded, but not who gave it: the Kubernetes API server's audit log, if you turn
-        it on, shows which account made the change.</li>
+      <li>An operator's approval is recorded with the Kubernetes account that gave it (from v0.1.0-beta.2 on). If several
+        people share an account, the record cannot tell them apart.</li>
       <li>The proxy records its decision to forward a request, not the model's response or its status code.</li>
       <li>Queued entries are held in memory; a chain that ends without its closing entry (after a crash) may be
         missing its last entries, and verification says so.</li>

@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/",
       "image": "https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/card.png",
       "datePublished": "2026-12-30",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -190,7 +190,7 @@ livenessProbe:
     <h2>Where Amphora fits</h2>
     <p>We found this because it hit us. <a href="https://github.com/amphoralabs/amphora">Amphora</a> starts model servers on Kubernetes and sends them requests only after they pass a check. Its
       readiness probe had no timeout set, so SGLang never became Ready. We <a href="https://github.com/amphoralabs/amphora/pull/216">fixed it</a> the way this post describes, with five seconds. The fix is
-      merged but not in a release yet: the current one, 0.1.0-beta.1, still has the problem. Amphora's own check before traffic also needs a longer limit for SGLang:
+      in v0.1.0-beta.2; earlier versions still have the problem. Amphora's own check before traffic also needs a longer limit for SGLang:
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md"><code>timeoutMillis: 5000</code></a>. Amphora is in beta; see the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
     <div class="post-end">

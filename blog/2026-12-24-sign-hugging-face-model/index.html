@@ -64,7 +64,7 @@
       "mainEntityOfPage": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/",
       "image": "https://amphora.sh/blog/2026-12-24-sign-hugging-face-model/card.png",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -120,7 +120,7 @@ hf download Qwen/Qwen2.5-0.5B-Instruct --revision $REV --local-dir models/qwen</
     <p>Then look for files that can run code: Python files, pickle-format weights, and configuration that names
       Python to import (<a href="/blog/2026-12-22-config-json-runs-code/">why that matters</a>):</p>
     <pre><code>find models/qwen -name '*.py' -o -name '*.pyc' -o -name '*.bin' -o -name '*.pt' \
-  -o -name '*.pth' -o -name '*.pkl' -o -name '*.pickle' -o -name '*.ckpt'
+  -o -name '*.pth' -o -name '*.pkl' -o -name '*.pickle' -o -name '*.ckpt' -o -name '*.ot'
 grep -l '"auto_map"' models/qwen/*.json</code></pre>
     <p>For this model both print nothing. Older repositories often carry the same weights in several formats. If
       safetensors are there, skip the rest when you download, and repeat <code>--exclude</code> for each pattern:
@@ -167,7 +167,7 @@ model_signing sign key models/qwen --private_key model.key --signature models/qw
       <code>models/qwen</code> and <code>models/qwen.sig</code>:</p>
     <pre><code>initContainers:
 - name: verify-model
-  image: ghcr.io/amphoralabs/amphora-modelverify:v0.1.0-beta.1@sha256:953a4f00fa9012f3ba2c30f9ae333d23b9cef06b9ad582710ddaf0b3270388d6
+  image: ghcr.io/amphoralabs/amphora-modelverify:v0.1.0-beta.2@sha256:ee0702f57f6111b30a4d0f1d3bcebb93f971a065ecf3e75f1deefeae93f05dba
   args:
   - -model-dir=/store/models/qwen
   - -signature=/store/models/qwen.sig
@@ -183,7 +183,7 @@ volumes:
 - {name: models, persistentVolumeClaim: {claimName: model-store}}
 - {name: signer, configMap: {name: model-signer}}</code></pre>
     <p>The server has to load <code>/models</code>, not a model name, or it downloads files nobody checked. We ran
-      this on a local kind cluster, with a small stand-in container instead of a model server. With the signed
+      this on a local kind cluster with the v0.1.0-beta.1 image, and a small stand-in container instead of a model server; v0.1.0-beta.2 gives the same messages. With the signed
       folder, the pod started. With the changed and the added file, the pod showed <code>Init:Error</code> and the server never started.
       <code>kubectl logs deploy/&lt;name&gt; -c verify-model</code> said why (shortened):</p>
     <pre><code>"result":"refused", "error":"model files do not match the signature: 1 changed (config.json)"
