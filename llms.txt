@@ -12,7 +12,7 @@ Amphora is a Kubernetes operator and proxy. Before a model may serve, it checks 
 
 Every decision goes into a hash-chained, signed record in S3 Object Lock or Azure Blob immutable storage. `amphora-audit` verifies it and produces reports and a CycloneDX inventory.
 
-Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway mode), KServe (per-namespace pod gate), OpenShift (tested on 4.22, without a GPU), cert-manager and Helm. Validated on GPUs with vLLM on one NVIDIA L4 (time-sliced), one NVIDIA RTX PRO 6000 (MIG), one NVIDIA A100 (MIG), one machine with two A100, two nodes with one L4 or one A100 (MIG) each, and Azure Kubernetes Service with up to three A100 nodes (without MIG).
+Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway mode), KServe (per-namespace pod gate), OpenShift (tested on 4.22, also with an NVIDIA A100), cert-manager and Helm. Validated on GPUs with vLLM on one NVIDIA L4 (time-sliced), one NVIDIA RTX PRO 6000 (MIG), one NVIDIA A100 (MIG), one machine with two A100, two nodes with one L4 or one A100 (MIG) each, and Azure Kubernetes Service with up to three A100 nodes (without MIG).
 
 ## Docs
 
