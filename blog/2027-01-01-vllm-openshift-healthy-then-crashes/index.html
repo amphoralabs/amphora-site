@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vLLM on OpenShift: healthy until the first question · Amphora</title>
+  <meta name="description" content="vLLM says it is healthy on OpenShift, then the first question stops it: Permission denied: '/.triton'. It restarts and looks ready again. One line fixes it." />
+  <link rel="canonical" href="https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/">
+  <meta property="og:title" content="vLLM on OpenShift: healthy until the first question">
+  <meta property="og:description" content="vLLM says it is healthy on OpenShift, then the first question stops it: Permission denied: '/.triton'. It restarts and looks ready again. One line fixes it.">
+  <meta property="og:image" content="https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vLLM on OpenShift: healthy until the first question">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2027-01-01">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=cde1950f">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://fazli.ai/",
+      "sameAs": [
+        "https://fazli.ai/",
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/#post",
+      "headline": "vLLM on OpenShift: healthy until the first question",
+      "description": "vLLM says it is healthy on OpenShift, then the first question stops it: Permission denied: '/.triton'. It restarts and looks ready again. One line fixes it.",
+      "url": "https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/",
+      "image": "https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/card.png",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=5e15585f"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2027-01-01">1 January 2027</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
+    <h1>vLLM on OpenShift: healthy until the first question</h1>
+    <p class="intro">You start vLLM on OpenShift. The pod is Ready, the health check says 200, the model is listed. Then someone asks the first question, and
+      the server stops. It restarts, looks ready again, and the next question stops it again. The cause is a home folder that vLLM may not write to. Set
+      <code>HOME=/tmp</code> for the container.</p>
+
+    <h2>Is this your problem?</h2>
+    <p>Look at the log of the container that stopped:</p>
+    <pre><code>kubectl logs &lt;pod&gt; --previous | grep 'Permission denied'</code></pre>
+    <p>These are the messages to look for:</p>
+    <pre><code>PermissionError: [Errno 13] Permission denied: '/.triton'
+PermissionError: [Errno 13] Permission denied: '/.cache'</code></pre>
+    <p>You can also check a running pod before anyone asks it something:</p>
+    <pre><code>kubectl exec &lt;pod&gt; -- sh -c 'echo "HOME=$HOME"
+  test -w "$HOME" &amp;&amp; echo writable || echo "NOT writable"'</code></pre>
+    <p>A pod with the problem answers <code>HOME=/</code> and <code>NOT writable</code>. On OpenShift, <code>oc</code> works in place of <code>kubectl</code>.</p>
+    <p>One more trap: Kubernetes shows the stopped container as <code>Completed</code> with exit code 0, as if all had gone well.</p>
+
+    <h2>Why does it happen?</h2>
+    <p>By default OpenShift does not run a container as the user its image was built for. It
+      <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/develop-images_create_guide_openshift">picks a user number</a>, such as
+      1000780000. That is good for security. But the number has no home folder of its own, so its home was <code>/</code>, the top folder, where it may not write.</p>
+    <p>vLLM 0.36.0 starts without it. At the first real question it compiles a small program with a tool called Triton, and Triton wants to keep the result in
+      <code>.triton</code> in the home folder. That fails, and vLLM shuts down.</p>
+    <p>You do not need OpenShift for this. We got the same result in plain Docker with <code>--user 1000680000:0</code>, and on ordinary Kubernetes with that number as
+      <code>runAsUser</code>.</p>
+
+    <h2>Which health checks notice it?</h2>
+    <p>We asked vLLM 0.36.0 itself, running as such a user:</p>
+    <table class="spec">
+      <thead><tr><th>Check</th><th>Without a writable home</th><th>With <code>HOME=/tmp</code></th></tr></thead>
+      <tbody>
+        <tr><td><code>/health</code></td><td>200</td><td>200</td></tr>
+        <tr><td><code>/v1/models</code></td><td>200</td><td>200</td></tr>
+        <tr><td><code>/health_generate</code></td><td>200</td><td>200</td></tr>
+        <tr><td>One real question</td><td><strong>500, and the server stops</strong></td><td>200, "Paris"</td></tr>
+      </tbody>
+    </table>
+    <p>The third row surprised us. <code>/health_generate</code> is vLLM's newer and deeper check: it
+      <a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/serve/instrumentator/health.py">tests whether the engine can run the model</a>. It is a better check than
+      <code>/health</code>, but it did not hit this fault, twice in a row. The real question right after it did.</p>
+
+    <h2>What Kubernetes makes of it</h2>
+    <p>We started the same server in three pods on a test cluster:</p>
+    <table class="spec">
+      <thead><tr><th>Pod</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Readiness probe on <code>/health</code></td><td>Ready. One question: error and restart. Ready again 66 seconds later. Next question: the same.</td></tr>
+        <tr><td>Startup probe that asks a question</td><td>Never Ready in the three minutes we watched, with two restarts. So it gets no requests</td></tr>
+        <tr><td>The same probe, and <code>HOME=/tmp</code></td><td>Ready, and it answers</td></tr>
+      </tbody>
+    </table>
+    <p>The first row is the bad one. Between two questions everything looks fine, and every user who comes at the wrong moment gets an error.</p>
+
+    <h2>The fix</h2>
+    <p>Give the container a home it can write to:</p>
+    <pre><code>env:
+  - name: HOME
+    value: /tmp</code></pre>
+    <p>To change a Deployment that already runs (this starts a new pod, so you need a free GPU, or the new pod waits):</p>
+    <pre><code>kubectl set env deployment/&lt;name&gt; HOME=/tmp</code></pre>
+    <p>Do not give the pod more rights to get around this, for example by letting it run as root. It does not need them.</p>
+
+    <h2>Let the pod answer a question before it is Ready</h2>
+    <p>The fix removes this fault. A startup probe that asks a real question can also catch the next one of its kind. This is the one we tested:</p>
+    <pre><code>startupProbe:      <span class="c"># about 5 minutes to load the model</span>
+  exec:
+    command:
+      - curl
+      - -sf
+      - -H
+      - "Content-Type: application/json"
+      - -d
+      - '{"model":"&lt;name&gt;","max_tokens":1,"prompt":"Hi"}'
+      - http://127.0.0.1:8000/v1/completions
+  periodSeconds: 10
+  timeoutSeconds: 120
+  failureThreshold: 30
+readinessProbe:
+  httpGet: {path: /health, port: 8000}
+  periodSeconds: 5</code></pre>
+    <p>Replace <code>&lt;name&gt;</code> with the name your server lists under <code>/v1/models</code>. Kubernetes runs the readiness probe only after the startup probe has passed. If your model takes
+      longer to load, raise <code>failureThreshold</code>. If your server wants an API key, the probe must send it too.</p>
+    <p>The first question can be slow, so the probe gets two minutes. That wait then happens before your users arrive, not while they watch.</p>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>How we ran it.</strong> The tables are from vLLM 0.36.0, its build for processors, with Qwen2.5-0.5B-Instruct, in Docker and in a local kind cluster with Kubernetes 1.37. We saw
+        the same crash with the same image on OpenShift 4.22.14.</li>
+      <li><strong>GPUs.</strong> On OpenShift 4.22.27 with an NVIDIA A100 we ran an older version, 0.34.0. Without a writable home it did not even start
+        (<code>Permission denied: '/.cache'</code>). With <code>HOME=/tmp</code> it started and answered. We have not run 0.36.0 on a GPU, and not tried the probe above with the GPU image.</li>
+      <li><strong>Shared memory.</strong> On OpenShift this image first stopped with <code>Insufficient space in /dev/shm</code>. That is a different problem, on any Kubernetes: mount an
+        <code>emptyDir</code> with <code>medium: Memory</code> at <code>/dev/shm</code>.</li>
+      <li><strong>Read-only containers.</strong> With <code>readOnlyRootFilesystem</code>, <code>/tmp</code> is not writable either unless you mount a volume there. We did not test that.</li>
+    </ul>
+
+    <h2>Where Amphora fits</h2>
+    <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> starts model servers on Kubernetes and sends them requests only after they pass a check. By default that check is
+      <code>/health</code>, so Amphora fell for this too: it put the broken server into service. With a
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">test question and its expected answer</a> set, it held the server back and sent it nothing. Amphora does not set
+      <code>HOME</code> for you; its <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md#on-openshift">OpenShift notes</a> say what to add. Amphora is in beta; see the
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
+
+    <div class="post-end">
+      <p>What does your health check really test? Tell us: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
+        Next: <a href="/blog/2026-12-30-sglang-pod-never-ready/">the opposite problem, a healthy SGLang server that never becomes Ready</a>.</p>
+      <p>Running AI models on your own GPUs? We're looking for two or three teams to test Amphora with: free, with direct help from the founder.
+        <a href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=blog-vllm-openshift">Book a call</a>.</p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

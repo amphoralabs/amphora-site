@@ -4,13 +4,14 @@
   <url><loc>https://amphora.sh/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/sign-models-kubernetes/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://amphora.sh/guides/secure-vllm-kubernetes/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://amphora.sh/guides/multi-tenant-gpu-isolation/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/ai-model-audit-trail/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/check/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/signed/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://amphora.sh/blog/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://amphora.sh/blog/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-29-temperature-0-not-deterministic/</loc><lastmod>2026-12-30</lastmod></url>

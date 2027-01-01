@@ -58,7 +58,7 @@
       "mainEntityOfPage": "https://amphora.sh/guides/secure-vllm-kubernetes/",
       "image": "https://amphora.sh/guides/secure-vllm-kubernetes/card.png",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "author": {
         "@id": "https://amphora.sh/#ramin-fazli"
@@ -161,7 +161,8 @@ kubectl apply -n team-a -f config/networkpolicy/model-pod-ingress.yaml</code></p
       serving one and promotes it only after a health probe, canary prompts with expected answers and, optionally,
       your own test service. With a rollout, it takes traffic in steps and is rolled back when its error rate goes
       over your limit; the old version keeps serving. You can also
-      <a href="/blog/2026-12-26-test-new-model-version/">do the same steps by hand</a>. Do not count on the
+      <a href="/blog/2026-12-26-test-new-model-version/">do the same steps by hand</a>. A health probe alone is not enough:
+      <a href="/blog/2027-01-01-vllm-openshift-healthy-then-crashes/">vLLM can be healthy until the first question</a>. Do not count on the
       same words twice: <a href="/blog/2026-12-29-temperature-0-not-deterministic/">temperature 0 is not always deterministic</a>. If the server is
       SGLang, <a href="/blog/2026-12-30-sglang-pod-never-ready/">give its health check more than one second</a>.</p>
 
