@@ -176,7 +176,7 @@ readinessProbe:
     <h2>Where Amphora fits</h2>
     <p><a href="https://github.com/amphoralabs/amphora">Amphora</a> starts model servers on Kubernetes and sends them requests only after they pass a check. By default that check is
       <code>/health</code>, so Amphora fell for this too: it put the broken server into service. With a
-      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">test question and its expected answer</a> set and switched on (<code>evalGate.enabled: true</code>), it held the server back and sent it nothing. Amphora does not set
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md">test question and its expected answer</a> set and switched on (<code>evalGate.enabled: true</code>), it held the server back and sent it no user requests. Amphora does not set
       <code>HOME</code> for you; its <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md#on-openshift">OpenShift notes</a> say what to add. Amphora is in beta; see the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>.</p>
 
