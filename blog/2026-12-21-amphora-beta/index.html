@@ -113,7 +113,7 @@
       CycloneDX inventory of what ran. When Amphora cannot decide, it says no: every check you turn on fails closed.</p>
 
     <h2>What "beta" means here</h2>
-    <p>CI runs each of the five checks end to end on a real Kubernetes cluster with a stub model server; some parts, such as container image signatures, have automated tests without a cluster. On GPU hardware,
+    <p>CI runs each of the five checks end to end on a real Kubernetes cluster with a stub model server; some parts, such as keyless signatures, have automated tests without a cluster. On GPU hardware,
       the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md">validation suite</a>
       has passed with vLLM on three setups: one NVIDIA L4 shared by time-slicing, one NVIDIA RTX PRO 6000 split
       into MIG slices, and two nodes with one L4 each.</p>

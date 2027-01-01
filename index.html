@@ -117,7 +117,7 @@
           "name": "Is it ready for production?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is in beta. CI tests each of the five checks end to end on Kubernetes, and the GPU validation suite has passed on several setups. Some parts, such as container image signatures, are not in these cluster tests. It has not had an independent security review. Try it on a non-critical cluster first and read the known limitations. Only the latest release receives security fixes."
+            "text": "It is in beta. CI tests each of the five checks end to end on Kubernetes, and the GPU validation suite has passed on several setups. Some parts, such as keyless signatures, are not in these cluster tests. It has not had an independent security review. Try it on a non-critical cluster first and read the known limitations. Only the latest release receives security fixes."
           }
         },
         {
@@ -358,7 +358,7 @@ cd amphora && make demo</code></pre>
       <div>
         <p class="kicker">Status</p>
         <h2>Beta, and honest about it</h2>
-        <p class="intro">CI runs each of the five checks end to end with a stub model server; some parts, such as container image signatures, are tested without a cluster. The GPU validation
+        <p class="intro">CI runs each of the five checks end to end with a stub model server; some parts, such as keyless signatures, are tested without a cluster. The GPU validation
           suite has passed with vLLM on one NVIDIA L4 (time-sliced), one RTX PRO 6000 (MIG), one A100 (MIG), one machine with two A100, two nodes with one L4
           or one A100 (MIG) each, and Azure Kubernetes Service with up to three A100 nodes (without MIG). Larger clusters and other GPUs are not validated: try it on a
           non-critical cluster first.</p>
@@ -401,7 +401,7 @@ cd amphora && make demo</code></pre>
         </details>
         <details>
           <summary>Is it ready for production?</summary>
-          <p>It is in beta. CI tests each of the five checks end to end on Kubernetes, and the GPU validation suite has passed on several setups. Some parts, such as container image signatures, are not in these cluster tests. It has not had an independent security review. Try it on a non-critical cluster first and read the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>. Only the latest release receives security fixes.</p>
+          <p>It is in beta. CI tests each of the five checks end to end on Kubernetes, and the GPU validation suite has passed on several setups. Some parts, such as keyless signatures, are not in these cluster tests. It has not had an independent security review. Try it on a non-critical cluster first and read the <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a>. Only the latest release receives security fixes.</p>
         </details>
         <details>
           <summary>What do I need to run it?</summary>
