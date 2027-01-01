@@ -118,6 +118,8 @@
       that digest, with cosign v3.1 or newer:</p>
     <pre><code>cosign generate-key-pair
 cosign sign --key cosign.key registry.example/vllm-openai@sha256:&lt;digest&gt;</code></pre>
+    <p>By default cosign also enters each signature in the public Rekor log. The
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/install.md">install guide</a> shows how to sign without it.</p>
     <p>With <code>--image-signing-public-key</code> on the manager, Amphora refuses an image that is not pinned by
       digest, and a deployment whose image signature does not verify never starts a pod.</p>
 
