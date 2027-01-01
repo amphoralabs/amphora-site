@@ -25,7 +25,7 @@
     <published>2027-01-01T00:00:00Z</published>
     <updated>2027-01-01T00:00:00Z</updated>
     <author><name>Ramin Fazli</name></author>
-    <summary>vLLM says it is healthy on OpenShift, then the first question stops it: Permission denied: '/.triton'. It restarts and looks ready again. One line fixes it.</summary>
+    <summary>vLLM 0.36.0 says it is healthy on OpenShift, then the first question stops it: Permission denied: '/.triton'. It restarts and looks ready again. One line fixes it.</summary>
   </entry>
   <entry>
     <title>Can other users guess your AI prompts? What vLLM's cache gives away</title>
