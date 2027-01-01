@@ -38,6 +38,7 @@ def fill(path, text, partials):
     name = page.replace("/", "-") or "home"
     for marker, partial in zip(MARKERS, partials):
         partial = partial.replace("{{page}}", name).replace("{{root}}", "/" if page else "")
+        partial = partial.replace("{{year}}", str(datetime.now().year))
         text = text.replace(marker, partial)
     return text
 
