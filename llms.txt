@@ -21,6 +21,11 @@ Works with vLLM, Istio, agentgateway, llm-d and KServe inference pools (gateway 
 - [Quick start](https://github.com/amphoralabs/amphora/blob/main/docs/quickstart.md): Helm install on a test cluster with one NVIDIA GPU, a vLLM model behind the release gate
 - [Install](https://github.com/amphoralabs/amphora/blob/main/docs/install.md): install on your cluster, signing images and model files
 - [Security controls](https://github.com/amphoralabs/amphora/blob/main/docs/security-controls.md): what each check does
+- [Release gate](https://github.com/amphoralabs/amphora/blob/main/docs/release-gate.md): health probe, canary prompts, your own checker, gradual rollout and rollback
+- [Audit record](https://github.com/amphoralabs/amphora/blob/main/docs/audit.md): what is recorded, setting it up, verifying, reports and the CycloneDX inventory
+- [Install without internet](https://github.com/amphoralabs/amphora/blob/main/docs/offline-install.md): private registry, own CA, signing and auditing offline
+- [Uninstall](https://github.com/amphoralabs/amphora/blob/main/docs/uninstall.md)
+- [Benchmarks](https://github.com/amphoralabs/amphora/blob/main/docs/benchmarks.md): added proxy latency, reconcile time, audit write delay
 - [Known limitations](https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md)
 - [GPU validation](https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md)
 - [Helm chart on Artifact Hub](https://artifacthub.io/packages/helm/amphora/amphora)

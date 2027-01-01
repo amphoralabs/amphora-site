@@ -32,6 +32,8 @@ Static marketing site for [amphora.sh](https://amphora.sh), deployed via GitHub 
 - `social/` — `card.html` (source of the 1200x630 share images), `card.png` (the site's share image) and
   `render.sh` (renders a card with headless Chrome: `social/render.sh <out.png> [title] [kicker]`)
 - `sitemap.xml`, `robots.txt`, `llms.txt` — for search and AI engines: update them when a page is added
+- `media/` — `demo.gif`, the demo on the landing page, from the amphora README (`docs/images/demo.gif`)
+- `logos/` — logos of the projects in the "Works with what you run" strip, sources in `logos/README.md`
 - `how-it-works.svg` — the diagram from the amphora README (`docs/images/how-it-works.svg`)
 - `CNAME` — custom domain (`amphora.sh`)
 - `.nojekyll` — disables Jekyll processing of the static HTML
