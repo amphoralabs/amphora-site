@@ -96,7 +96,7 @@
     <table class="spec">
       <thead><tr><th></th><th>Time-slicing</th><th>MIG</th></tr></thead>
       <tbody>
-        <tr><td>What the container sees</td><td>the whole card, <code>A100 80GB</code></td><td>one slice, <code>MIG 1g.10gb</code></td></tr>
+        <tr><td>What the container sees</td><td>the whole card, <code>A100 80GB</code></td><td>the card's name and one slice, <code>MIG 1g.10gb</code></td></tr>
         <tr><td>Shares we made of one card</td><td>4 (you choose the number)</td><td>7 (fixed by the slice size)</td></tr>
         <tr><td>Memory of its own</td><td>no</td><td>yes, 9.5 GiB</td></tr>
         <tr><td>A new model answering after (image already on the node)</td><td>50 to 54 s</td><td>56 to 58 s</td></tr>
@@ -104,7 +104,7 @@
     </table>
     <p>NVIDIA says it plainly: with time-slicing <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">there
       is no memory or fault isolation</a> between the programs. That is fine for one team's test models, not for two customers.</p>
-    <p>Then two tenants, in two namespaces, each got a model on a slice. Their containers saw these and nothing else:</p>
+    <p>Then two tenants, in two namespaces, each got a model on a slice. Each container saw the card's name and one slice of its own, not the other's:</p>
     <pre><code>team-a:  MIG-73391897-80c2-5523-a776-e76c69feb322
 team-b:  MIG-e4f8030f-603a-5d9f-b810-23ab9a19747e</code></pre>
 
