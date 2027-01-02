@@ -123,7 +123,7 @@ team-b:  MIG-e4f8030f-603a-5d9f-b810-23ab9a19747e</code></pre>
 
     <h2>How to turn MIG on in AKS</h2>
     <p>AKS can create a node pool with a fixed slice size. We let NVIDIA's GPU Operator do it instead, because it also changes a node that already runs.
-      Stop everything that uses the GPU first: <strong>the node restarts</strong>.</p>
+      Stop everything that uses the GPU first. If the card does not take the change as it is, the operator restarts the node; ours did not need it.</p>
     <pre><code><span class="c"># a GPU node pool without AKS's own driver; the operator installs one</span>
 az aks nodepool add -g &lt;group&gt; --cluster-name &lt;cluster&gt; \
   -n gpu --node-count 1 \
@@ -138,7 +138,7 @@ helm upgrade --install gpu-operator nvidia/gpu-operator --version v26.7.3 \
 
 <span class="c"># once the nvidia-mig-manager pod is ready: seven slices of 10 GB</span>
 kubectl label node &lt;node&gt; nvidia.com/mig.config=all-1g.10gb --overwrite</code></pre>
-    <p>On our cluster, where the operator already ran without MIG, the seven slices were there in two minutes, restart included. Check with:</p>
+    <p>On our cluster, where the operator already ran without MIG, the seven slices were there within two minutes. Check with:</p>
     <pre><code><span class="c"># prints 7</span>
 kubectl get node &lt;node&gt; \
   -o jsonpath='{.status.allocatable.nvidia\.com/mig-1g\.10gb}'</code></pre>
@@ -156,8 +156,8 @@ kubectl get node &lt;node&gt; \
     </ul>
 
     <h2>How Amphora does this</h2>
-    <p>Amphora is the part around MIG. A model marked <code>RegulatedMultiTenant</code> must ask for a slice and name its allowed regions, or it is refused, and it only shares a node
-      with other models of that class. In the test, a model of a less strict class had to wait instead of landing beside the two tenants.
+    <p>Amphora is the part around MIG. A model marked <code>RegulatedMultiTenant</code> must name a slice size and its allowed regions, or it is refused, and it only shares a node
+      with other models of that class. Its container must still request the slice, as above: that is what makes the hardware separate it. In the test, a model of a less strict class had to wait instead of landing beside the two tenants.
       With client certificates turned on, a tenant calling another tenant's model gets <code>403</code>. The
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md#second-aks-run-2027-01-02">full results</a> are public.</p>
     <p>What it does not do: Amphora does not turn MIG on for you, and it does not make the slices stronger than NVIDIA's hardware does.</p>
