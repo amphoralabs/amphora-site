@@ -99,7 +99,7 @@
         <tr><td>What the container sees</td><td>the whole card, <code>A100 80GB</code></td><td>one slice, <code>MIG 1g.10gb</code></td></tr>
         <tr><td>Shares we made of one card</td><td>4 (you choose the number)</td><td>7 (fixed by the slice size)</td></tr>
         <tr><td>Memory of its own</td><td>no</td><td>yes, 9.5 GiB</td></tr>
-        <tr><td>A new model answering after</td><td>50 to 54 s</td><td>56 to 58 s</td></tr>
+        <tr><td>A new model answering after (image already on the node)</td><td>50 to 54 s</td><td>56 to 58 s</td></tr>
       </tbody>
     </table>
     <p>NVIDIA says it plainly: with time-slicing <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">there
@@ -109,7 +109,7 @@
 team-b:  MIG-e4f8030f-603a-5d9f-b810-23ab9a19747e</code></pre>
 
     <h2>Two hours side by side</h2>
-    <p>Both models then got steady traffic for two hours, four callers each, while a new version of one or the other was released about every ten minutes:</p>
+    <p>Both models then got steady traffic for two hours, four callers each (short questions, answers of at most 32 tokens), while a new version of one or the other was released about every ten minutes:</p>
     <table class="spec">
       <thead><tr><th></th><th>Tenant A</th><th>Tenant B</th></tr></thead>
       <tbody>
@@ -149,7 +149,7 @@ kubectl get node &lt;node&gt; \
     <h2>What MIG does not separate</h2>
     <ul>
       <li><strong>Who may ask which model.</strong> MIG knows nothing about requests. If tenant B can reach tenant A's address, vLLM answers.</li>
-      <li><strong>The network.</strong> In the same session a model's container could open connections to the internet, the Kubernetes API and Azure's metadata
+      <li><strong>The network.</strong> In the same session a test pod set up like a model's pod could open connections to the internet, the Kubernetes API and Azure's metadata
         service, until <a href="/blog/2026-12-25-block-model-server-egress/">a network policy stopped it</a>.</li>
       <li><strong>The machine.</strong> Both tenants still share one node: its kernel, its disk and its restarts. For the strongest separation, use a node each.</li>
       <li><strong>Who lands next to whom.</strong> Kubernetes gives a free slice to any pod that asks.</li>
