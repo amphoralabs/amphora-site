@@ -190,7 +190,7 @@ kubectl apply -n team-a -f config/networkpolicy/gated-namespace-egress.yaml</cod
     <h2>Limits</h2>
     <p>Amphora is in beta. On GPUs it has been validated with vLLM
       on one NVIDIA L4, one RTX PRO 6000 and one A100 with MIG, one machine with two A100, two nodes with one L4 or one A100 (MIG) each,
-      and Azure Kubernetes Service with up to three A100 nodes (without MIG).
+      and Azure Kubernetes Service with one A100 node (time-sliced and MIG) and three (time-sliced).
       Read the
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/limitations.md">known limitations</a> before
       relying on it.</p>
