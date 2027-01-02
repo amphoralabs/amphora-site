@@ -4,7 +4,7 @@
   <id>https://amphora.sh/blog/</id>
   <link rel="alternate" type="text/html" href="https://amphora.sh/blog/"/>
   <link rel="self" type="application/atom+xml" href="https://amphora.sh/blog/feed.xml"/>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Amphora</name></author>
   <icon>https://amphora.sh/favicon.png</icon>
   <!-- Newest first. One <entry> per post; set <updated> above to the newest post's date:
@@ -18,6 +18,15 @@
     <summary>One-sentence summary.</summary>
   </entry>
   -->
+  <entry>
+    <title>Can two customers share one GPU? MIG on AKS, tested with vLLM</title>
+    <id>https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/</id>
+    <link rel="alternate" type="text/html" href="https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/"/>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <author><name>Ramin Fazli</name></author>
+    <summary>We split one NVIDIA A100 on Azure Kubernetes Service into seven slices and gave two tenants one each. What each could see, two hours of traffic, and what MIG does not separate.</summary>
+  </entry>
   <entry>
     <title>vLLM on OpenShift: healthy until the first question</title>
     <id>https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/</id>

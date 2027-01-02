@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can two customers share one GPU? MIG on AKS, tested with vLLM · Amphora</title>
+  <meta name="description" content="We split one NVIDIA A100 on Azure Kubernetes Service into seven slices and gave two tenants one each. What each could see, two hours of traffic, and what MIG does not separate." />
+  <link rel="canonical" href="https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/">
+  <link rel="alternate" type="application/atom+xml" title="Amphora blog" href="/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/">
+  <meta property="og:title" content="Can two customers share one GPU? MIG on AKS, tested with vLLM">
+  <meta property="og:description" content="We split one NVIDIA A100 on Azure Kubernetes Service into seven slices and gave two tenants one each. What each could see, two hours of traffic, and what MIG does not separate.">
+  <meta property="og:image" content="https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can two customers share one GPU? MIG on AKS, tested with vLLM">
+  <meta property="og:site_name" content="Amphora">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@amphoralabs">
+  <meta property="article:published_time" content="2027-01-02">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=cde1950f">
+  <meta name="author" content="Ramin Fazli">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amphora.sh/#org",
+      "name": "Amphora",
+      "url": "https://amphora.sh/",
+      "logo": "https://amphora.sh/logo.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amphora.sh/#ramin-fazli",
+      "name": "Ramin Fazli",
+      "worksFor": {
+        "@id": "https://amphora.sh/#org"
+      },
+      "url": "https://fazli.ai/",
+      "sameAs": [
+        "https://fazli.ai/",
+        "https://github.com/ramin-fazli"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/#post",
+      "headline": "Can two customers share one GPU? MIG on AKS, tested with vLLM",
+      "description": "We split one NVIDIA A100 on Azure Kubernetes Service into seven slices and gave two tenants one each. What each could see, two hours of traffic, and what MIG does not separate.",
+      "url": "https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/",
+      "mainEntityOfPage": "https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/",
+      "image": "https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/card.png",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://amphora.sh/#ramin-fazli"
+      },
+      "publisher": {
+        "@id": "https://amphora.sh/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/consent.js?v=5e15585f"></script>
+</head>
+<body>
+<!-- header -->
+
+<main class="blog">
+  <article class="wrap narrow post">
+    <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2027-01-02">2 January 2027</time> · <a class="author" href="https://fazli.ai/" rel="author">Ramin Fazli</a></p>
+    <h1>Can two customers share one GPU? MIG on AKS, tested with vLLM</h1>
+    <p class="intro">We split one NVIDIA A100 on Azure Kubernetes Service into seven slices and gave two tenants one each. What each could see, two hours of traffic, and what MIG does not separate.</p>
+
+    <p>An A100 costs about 4 euros an hour on Azure, whether your model fills it or not. So the question comes up quickly: can two
+      customers, or two departments that must not see each other's data, share one card? The usual answer is "use MIG", NVIDIA's way
+      to cut a GPU into pieces. We rented an A100 on Azure Kubernetes Service (AKS) and tried it with real models.</p>
+
+    <h2>The short answer</h2>
+    <p>Yes for the GPU itself: each tenant got a piece of the card with its own memory and saw nothing of the other piece. But MIG separates
+      only the GPU. Who may call which model, and what a model may reach on the network, you have to settle yourself.</p>
+
+    <h2>What each tenant could see</h2>
+    <p>There are two common ways to share a card. With <strong>time-slicing</strong>, programs take turns on the whole card. With
+      <strong>MIG</strong> (Multi-Instance GPU), the card is cut into slices in hardware. We ran the same small model both ways and asked
+      the GPU from inside the model's container with <code>nvidia-smi -L</code>:</p>
+    <table class="spec">
+      <thead><tr><th></th><th>Time-slicing</th><th>MIG</th></tr></thead>
+      <tbody>
+        <tr><td>What the container sees</td><td>the whole card, <code>A100 80GB</code></td><td>one slice, <code>MIG 1g.10gb</code></td></tr>
+        <tr><td>Shares we made of one card</td><td>4 (you choose the number)</td><td>7 (fixed by the slice size)</td></tr>
+        <tr><td>Memory of its own</td><td>no</td><td>yes, 9.5 GiB</td></tr>
+        <tr><td>A new model answering after</td><td>50 to 54 s</td><td>56 to 58 s</td></tr>
+      </tbody>
+    </table>
+    <p>NVIDIA says it plainly: with time-slicing <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">there
+      is no memory or fault isolation</a> between the programs. That is fine for one team's test models, not for two customers.</p>
+    <p>Then two tenants, in two namespaces, each got a model on a slice. Their containers saw these and nothing else:</p>
+    <pre><code>team-a:  MIG-73391897-80c2-5523-a776-e76c69feb322
+team-b:  MIG-e4f8030f-603a-5d9f-b810-23ab9a19747e</code></pre>
+
+    <h2>Two hours side by side</h2>
+    <p>Both models then got steady traffic for two hours, four callers each, while a new version of one or the other was released about every ten minutes:</p>
+    <table class="spec">
+      <thead><tr><th></th><th>Tenant A</th><th>Tenant B</th></tr></thead>
+      <tbody>
+        <tr><td>Requests answered</td><td>49,079 of 49,079</td><td>49,114 of 49,114</td></tr>
+        <tr><td>99 of 100 answered within</td><td>0.63 s</td><td>0.63 s</td></tr>
+        <tr><td>New versions released</td><td>6</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <p>This shows that two models run well next to each other. It is not an attack test: neither tenant tried to disturb the other or to break out of
+      its slice.</p>
+
+    <h2>How to turn MIG on in AKS</h2>
+    <p>AKS can create a node pool with a fixed slice size. We let NVIDIA's GPU Operator do it instead, because it also changes a node that already runs.
+      Stop everything that uses the GPU first: <strong>the node restarts</strong>.</p>
+    <pre><code><span class="c"># a GPU node pool without AKS's own driver; the operator installs one</span>
+az aks nodepool add -g &lt;group&gt; --cluster-name &lt;cluster&gt; \
+  -n gpu --node-count 1 \
+  --node-vm-size Standard_NC24ads_A100_v4 --gpu-driver None
+
+helm repo add nvidia https://helm.ngc.nvidia.com/nvidia
+helm upgrade --install gpu-operator nvidia/gpu-operator --version v26.7.3 \
+  -n gpu-operator --create-namespace \
+  --set mig.strategy=mixed --set migManager.config.default= \
+  --set 'migManager.env[0].name=WITH_REBOOT' \
+  --set-string 'migManager.env[0].value=true'
+
+<span class="c"># once the nvidia-mig-manager pod is ready: seven slices of 10 GB</span>
+kubectl label node &lt;node&gt; nvidia.com/mig.config=all-1g.10gb --overwrite</code></pre>
+    <p>On our cluster, where the operator already ran without MIG, the seven slices were there in two minutes, restart included. Check with:</p>
+    <pre><code><span class="c"># prints 7</span>
+kubectl get node &lt;node&gt; \
+  -o jsonpath='{.status.allocatable.nvidia\.com/mig-1g\.10gb}'</code></pre>
+    <p>A pod asks for a slice with <code>nvidia.com/mig-1g.10gb: "1"</code> instead of <code>nvidia.com/gpu: "1"</code>.</p>
+    <p><strong>A trap with vLLM:</strong> <code>--gpu-memory-utilization</code> now counts from the slice, not from the card. Our 0.35 meant 3.3 GiB of the
+      slice's 9.5. A value you tuned on a whole A100 gives the model far less room here.</p>
+
+    <h2>What MIG does not separate</h2>
+    <ul>
+      <li><strong>Who may ask which model.</strong> MIG knows nothing about requests. If tenant B can reach tenant A's address, vLLM answers.</li>
+      <li><strong>The network.</strong> In the same session a model's container could open connections to the internet, the Kubernetes API and Azure's metadata
+        service, until <a href="/blog/2026-12-25-block-model-server-egress/">a network policy stopped it</a>.</li>
+      <li><strong>The machine.</strong> Both tenants still share one node: its kernel, its disk and its restarts. For the strongest separation, use a node each.</li>
+      <li><strong>Who lands next to whom.</strong> Kubernetes gives a free slice to any pod that asks.</li>
+    </ul>
+
+    <h2>How Amphora does this</h2>
+    <p>Amphora is the part around MIG. A model marked <code>RegulatedMultiTenant</code> must ask for a slice and name its allowed regions, or it is refused, and it only shares a node
+      with other models of that class. In the test, a model of a less strict class had to wait instead of landing beside the two tenants.
+      With client certificates turned on, a tenant calling another tenant's model gets <code>403</code>. The
+      <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md#second-aks-run-2027-01-02">full results</a> are public.</p>
+    <p>What it does not do: Amphora does not turn MIG on for you, and it does not make the slices stronger than NVIDIA's hardware does.</p>
+
+    <h2>What we did not test</h2>
+    <p>One A100 80 GB, vLLM 0.34.0 and a small model (Qwen2.5-0.5B), once, on 2 January 2027. Not tested: an H100, several MIG nodes on AKS, slices of other sizes, AKS's own MIG
+      node pools, and deliberate attacks between slices.</p>
+
+    <div class="post-end">
+      <p>Would you put two customers on one GPU? Tell us where you draw the line: <a href="mailto:hello@amphora.sh">hello@amphora.sh</a>.
+        Next: <a href="/guides/multi-tenant-gpu-isolation/">who may share a GPU, and how to keep tenants apart</a>.</p>
+      <p>Running AI models on your own GPUs? We're looking for two or three teams to test Amphora with: free, with direct help from the founder.
+        <a href="https://calendly.com/raminfazli/amphora-meeting?utm_source=amphora.sh&amp;utm_content=blog-mig-aks">Book a call</a>.</p>
+    </div>
+  </article>
+</main>
+
+<!-- footer -->
+</body>
+</html>

@@ -117,7 +117,8 @@
     <ul>
       <li><strong>A whole node.</strong> Nothing shared. The strongest isolation and the most expensive.</li>
       <li><strong>MIG (Multi-Instance GPU).</strong> On GPUs that support it, the GPU is split into slices with
-        their own memory and compute. A fault or a memory-hungry model in one slice does not affect the others.</li>
+        their own memory and compute. A fault or a memory-hungry model in one slice does not affect the others.
+        <a href="/blog/2027-01-02-mig-aks-two-tenants-one-gpu/">Two tenants on one A100 in AKS, tested</a>.</li>
       <li><strong>Time-slicing.</strong> Several models take turns on one GPU. There is no guaranteed memory or
         fault isolation between them, so only use it between tenants that trust each other.</li>
     </ul>
