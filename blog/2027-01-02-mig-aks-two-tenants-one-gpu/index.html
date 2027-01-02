@@ -158,7 +158,7 @@ kubectl get node &lt;node&gt; \
     <h2>How Amphora does this</h2>
     <p>Amphora is the part around MIG. A model marked <code>RegulatedMultiTenant</code> must name a slice size and its allowed regions, or it is refused, and it only shares a node
       with other models of that class. Its container must still request the slice, as above: that is what makes the hardware separate it. In the test, a model of a less strict class had to wait instead of landing beside the two tenants.
-      With client certificates turned on, a tenant calling another tenant's model gets <code>403</code>. The
+      With client certificates turned on, a tenant calling another tenant's model through Amphora's proxy gets <code>403</code>. The
       <a href="https://github.com/amphoralabs/amphora/blob/main/docs/gpu-validation.md#second-aks-run-2027-01-02">full results</a> are public.</p>
     <p>What it does not do: Amphora does not turn MIG on for you, and it does not make the slices stronger than NVIDIA's hardware does.</p>
 
