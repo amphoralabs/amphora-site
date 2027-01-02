@@ -10,7 +10,8 @@
   <url><loc>https://amphora.sh/guides/dora-self-hosted-ai-models/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/check/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/signed/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://amphora.sh/blog/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://amphora.sh/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://amphora.sh/blog/2027-01-02-mig-aks-two-tenants-one-gpu/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://amphora.sh/blog/2027-01-01-vllm-openshift-healthy-then-crashes/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-31-guess-ai-prompts-vllm-cache/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://amphora.sh/blog/2026-12-30-sglang-pod-never-ready/</loc><lastmod>2026-12-31</lastmod></url>
